@@ -1,0 +1,42 @@
+# Contributing to idiom
+
+Use the [local setup](README.md#run-the-docs-and-registry) to preview changes. Keep each contribution focused. Include the problem, the visible or behavioral change and the checks you ran.
+
+## Design and ownership
+
+- Study public interfaces for general patterns of hierarchy, density and interaction. Implement them independently. Never port source, even from an open-source reference design system.
+- Use generic example data, original icons and illustrations, system fonts or open-licensed fonts. Leave company logos, proprietary fonts, screenshots and other brand assets out of the repository.
+- Describe each collection as inspired by the product. Include an explicit independence and non-endorsement notice in the README and the collection's docs.
+- Keep the source easy to own. Use React and native HTML for basic controls, Base UI for complex interactive controls, and the shared class helper. Document the reason for any additional dependency. The shadcn CLI is only an installer.
+
+## Choosing components
+
+Start with a real task. Prefer an example that demonstrates a meaningful interaction, failure recovery or data visualization. Keep example navigation local so trying a control never changes the docs route. Keep actual navigation working for consumers.
+
+Idiom originals live in `registry/id/` with metadata in `originals`. Reuse existing controls, include their source in the registry item and check the install in isolation. Animate changes that help people follow an action. Respect reduced motion and preserve keyboard focus.
+
+## Add a component
+
+1. Write a typed named export and props type in `registry/<collection>/<slug>.tsx`. Follow the Button pattern for forwarded refs, native props and merged class names. Specify default values, use semantic HTML and cover focus, keyboard and disabled behavior.
+2. Import `./theme.css` and `../lib/utils`. Define tokens in the collection theme for both modes and expose them through the optional `semantic.css` Tailwind entry point. Use complete Tailwind v4 class strings so the scanner can find them in a consuming app.
+3. Run `pnpm registry:update` after adding or renaming a file or changing dependencies. The build derives each item from its filename and detects Base UI imports. List additional local source files in `supportingFiles` in `scripts/registry.mjs` to include them in both the CLI install and the Source tab. Commit the regenerated `registry.json`. Run `pnpm registry` after source edits to refresh install files and the Source view.
+4. Add a typed example to `docs/examples/<id>/<slug>.tsx` and a short gallery summary, description, group and prop table to `docs/catalog.ts`. The site renders the example and shows its source with the installed import path. Use native elements or the item’s own dependencies so the example works after a single install.
+5. Test the ref, class overrides, variants, interaction and axe results in Vitest. Exercise the built page and files in Playwright. Check keyboard-only use and narrow screens in each theme.
+
+## Add a collection
+
+Reserve exactly two lowercase letters in `collections.json` and include a display title and an array of any legacy aliases. The optional `logo` URL is only for the docs picker, which falls back to the collection ID. For example, Cloudflare uses `cf`. Create `registry/<id>/` and use the same ID for the theme prefix, such as `--cf-primary`. Match the existing component names, public props, defaults and keyboard behavior. Keep differences in tokens and styling. Register each item separately so an app can install one component at a time. Use the optional `--idiom-*` variables from [custom.css](registry/lib/custom.css) with collection-specific fallbacks in both modes. Leave that stylesheet out of component imports so the app controls whether it uses a custom theme.
+
+Run `pnpm registry:update`. Add the ID and corresponding examples to the `collections` array in `docs/collection.tsx`, using the metadata in `collections.json`. The picker uses these records for routing and preserves a shared component or guide. It opens the overview for components missing in the destination collection. Check the theme guide and disclaimer for the new collection. Extend the browser suite to exercise the new collection and run the component behavior tests against every implementation. Add a shared demonstration in `docs/compare.tsx` when a component has multiple implementations.
+
+## Verify the change
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm test:e2e
+```
+
+For registry changes, run `npx shadcn registry validate` in the repository as an extra compatibility check. Test an install from the local server in a fresh Tailwind v4 app using the [README instructions](README.md#add-a-component-to-your-app). Build the app and check both themes. Never commit generated `public/r/` items, build output or test traces.
