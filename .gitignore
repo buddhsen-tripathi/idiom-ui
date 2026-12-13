@@ -1,0 +1,13 @@
+.context/
+node_modules/
+dist/
+public/r/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env*
+test-results/
+playwright-report/
+.cloudflare/
+.wrangler/
+.dev.vars*
