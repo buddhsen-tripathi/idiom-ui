@@ -1,6 +1,6 @@
-/id/* /index.html 200
-/cf/* /index.html 200
-/vc/* /index.html 200
+/id/* / 200
+/cf/* / 200
+/vc/* / 200
 /idiom/* /id/:splat 301
 /cloudflare/* /cf/:splat 301
 /vercel/* /vc/:splat 301
