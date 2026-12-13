@@ -1,0 +1,3004 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "idiom",
+  "homepage": "https://github.com/buddhsen-tripathi/kumo-ui",
+  "items": [
+    {
+      "name": "id-api-key-manager",
+      "type": "registry:component",
+      "title": "ApiKeyManager",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/api-key-manager.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/api-key-manager.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/badge.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-button",
+      "type": "registry:component",
+      "title": "Button",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/button.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-card",
+      "type": "registry:component",
+      "title": "Card",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/card.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/checkbox.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-date-range-picker",
+      "type": "registry:component",
+      "title": "DateRangePicker",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/date-range-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/date-range-picker.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-deployment-timeline",
+      "type": "registry:component",
+      "title": "DeploymentTimeline",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/deployment-timeline.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/deployment-timeline.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dialog.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-dropdown",
+      "type": "registry:component",
+      "title": "Dropdown",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-environment-editor",
+      "type": "registry:component",
+      "title": "EnvironmentEditor",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/environment-editor.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/environment-editor.tsx"
+        },
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-filter-builder",
+      "type": "registry:component",
+      "title": "FilterBuilder",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/filter-builder.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/filter-builder.tsx"
+        },
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-inline-edit",
+      "type": "registry:component",
+      "title": "InlineEdit",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/inline-edit.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/inline-edit.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-input-area",
+      "type": "registry:component",
+      "title": "InputArea",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/input-area.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-input",
+      "type": "registry:component",
+      "title": "Input",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/input.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-radio",
+      "type": "registry:component",
+      "title": "Radio",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/radio.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/switch.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-table",
+      "type": "registry:component",
+      "title": "Table",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/table.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/tabs.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-autocomplete",
+      "type": "registry:component",
+      "title": "Autocomplete",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/autocomplete.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/autocomplete.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/badge.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/banner.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/banner.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-breadcrumbs",
+      "type": "registry:component",
+      "title": "Breadcrumbs",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/breadcrumbs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/breadcrumbs.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-button-group",
+      "type": "registry:component",
+      "title": "ButtonGroup",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/button-group.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/button-group.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-button",
+      "type": "registry:component",
+      "title": "Button",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/button.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-card",
+      "type": "registry:component",
+      "title": "Card",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/card.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-chart",
+      "type": "registry:component",
+      "title": "Chart",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/chart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/chart.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/checkbox.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-clipboard-text",
+      "type": "registry:component",
+      "title": "ClipboardText",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/clipboard-text.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/clipboard-text.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-code-highlighted",
+      "type": "registry:component",
+      "title": "CodeHighlighted",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/code-highlighted.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/code-highlighted.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-collapsible",
+      "type": "registry:component",
+      "title": "Collapsible",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/collapsible.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/collapsible.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/combobox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/combobox.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-command-palette",
+      "type": "registry:component",
+      "title": "CommandPalette",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/command-palette.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/command-palette.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-date-picker",
+      "type": "registry:component",
+      "title": "DatePicker",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/date-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/date-picker.tsx"
+        },
+        {
+          "path": "registry/cf/internal/calendar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/internal/calendar.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-date-range-picker",
+      "type": "registry:component",
+      "title": "DateRangePicker",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/date-range-picker.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/date-range-picker.tsx"
+        },
+        {
+          "path": "registry/cf/internal/calendar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/internal/calendar.tsx"
+        },
+        {
+          "path": "registry/cf/select.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/select.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-delete-resource",
+      "type": "registry:component",
+      "title": "DeleteResource",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/delete-resource.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/delete-resource.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/dialog.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-dropdown",
+      "type": "registry:component",
+      "title": "Dropdown",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/dropdown.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-empty",
+      "type": "registry:component",
+      "title": "Empty",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/empty.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/empty.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-field",
+      "type": "registry:component",
+      "title": "Field",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/field.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/field.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-inline-copy-text",
+      "type": "registry:component",
+      "title": "InlineCopyText",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/inline-copy-text.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/inline-copy-text.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-input-area",
+      "type": "registry:component",
+      "title": "InputArea",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/input-area.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-input-group",
+      "type": "registry:component",
+      "title": "InputGroup",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/input-group.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/input-group.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-input",
+      "type": "registry:component",
+      "title": "Input",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/input.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-layer-card",
+      "type": "registry:component",
+      "title": "LayerCard",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/layer-card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/layer-card.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-layer-dialog",
+      "type": "registry:component",
+      "title": "LayerDialog",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/layer-dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/layer-dialog.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-loader",
+      "type": "registry:component",
+      "title": "Loader",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/loader.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/loader.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/meter.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/meter.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/pagination.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/pagination.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/popover.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/popover.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-radio",
+      "type": "registry:component",
+      "title": "Radio",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/radio.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-resource-list",
+      "type": "registry:component",
+      "title": "ResourceList",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/resource-list.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/resource-list.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-sankey-chart",
+      "type": "registry:component",
+      "title": "SankeyChart",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/sankey-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/sankey-chart.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-select",
+      "type": "registry:component",
+      "title": "Select",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/select.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/select.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-sensitive-input",
+      "type": "registry:component",
+      "title": "SensitiveInput",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/sensitive-input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/sensitive-input.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/sidebar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/sidebar.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-skeleton-line",
+      "type": "registry:component",
+      "title": "SkeletonLine",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/skeleton-line.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/skeleton-line.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/slider.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/slider.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/switch.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-table-of-contents",
+      "type": "registry:component",
+      "title": "TableOfContents",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/table-of-contents.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/table-of-contents.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-table",
+      "type": "registry:component",
+      "title": "Table",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/table.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/tabs.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-tag-input",
+      "type": "registry:component",
+      "title": "TagInput",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/tag-input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/tag-input.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-timeseries-chart",
+      "type": "registry:component",
+      "title": "TimeseriesChart",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/timeseries-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/timeseries-chart.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/cf/toast.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/toast.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-toolbar",
+      "type": "registry:component",
+      "title": "Toolbar",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/toolbar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/toolbar.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "cf-tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/cf/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/tooltip.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/badge.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-button",
+      "type": "registry:component",
+      "title": "Button",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/button.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-card",
+      "type": "registry:component",
+      "title": "Card",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/card.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/checkbox.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/vc/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/dialog.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-dropdown",
+      "type": "registry:component",
+      "title": "Dropdown",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/vc/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/dropdown.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-input-area",
+      "type": "registry:component",
+      "title": "InputArea",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/input-area.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-input",
+      "type": "registry:component",
+      "title": "Input",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/input.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-radio",
+      "type": "registry:component",
+      "title": "Radio",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/radio.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/switch.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-table",
+      "type": "registry:component",
+      "title": "Table",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/vc/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/table.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "vc-tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/vc/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/tabs.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "idiom-kit",
+      "type": "registry:component",
+      "title": "Switchable UI kit",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/ui.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/ui.tsx"
+        },
+        {
+          "path": "registry/lib/kit.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/kit.tsx"
+        },
+        {
+          "path": "registry/project-settings.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/project-settings.tsx"
+        },
+        {
+          "path": "registry/id/index.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/index.ts"
+        },
+        {
+          "path": "registry/id/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/badge.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        },
+        {
+          "path": "registry/id/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/button.tsx"
+        },
+        {
+          "path": "registry/id/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/card.tsx"
+        },
+        {
+          "path": "registry/id/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/checkbox.tsx"
+        },
+        {
+          "path": "registry/id/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dialog.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/input.tsx"
+        },
+        {
+          "path": "registry/id/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/input-area.tsx"
+        },
+        {
+          "path": "registry/id/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/radio.tsx"
+        },
+        {
+          "path": "registry/id/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/switch.tsx"
+        },
+        {
+          "path": "registry/id/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/table.tsx"
+        },
+        {
+          "path": "registry/id/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/tabs.tsx"
+        },
+        {
+          "path": "registry/cf/index.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/index.ts"
+        },
+        {
+          "path": "registry/cf/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/badge.tsx"
+        },
+        {
+          "path": "registry/cf/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/theme.css"
+        },
+        {
+          "path": "registry/cf/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/semantic.css"
+        },
+        {
+          "path": "registry/cf/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/button.tsx"
+        },
+        {
+          "path": "registry/cf/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/card.tsx"
+        },
+        {
+          "path": "registry/cf/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/checkbox.tsx"
+        },
+        {
+          "path": "registry/cf/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/dialog.tsx"
+        },
+        {
+          "path": "registry/cf/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/dropdown.tsx"
+        },
+        {
+          "path": "registry/cf/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/input.tsx"
+        },
+        {
+          "path": "registry/cf/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/input-area.tsx"
+        },
+        {
+          "path": "registry/cf/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/radio.tsx"
+        },
+        {
+          "path": "registry/cf/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/switch.tsx"
+        },
+        {
+          "path": "registry/cf/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/table.tsx"
+        },
+        {
+          "path": "registry/cf/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/cf/tabs.tsx"
+        },
+        {
+          "path": "registry/vc/index.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/index.ts"
+        },
+        {
+          "path": "registry/vc/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/badge.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/vc/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/button.tsx"
+        },
+        {
+          "path": "registry/vc/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/card.tsx"
+        },
+        {
+          "path": "registry/vc/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/checkbox.tsx"
+        },
+        {
+          "path": "registry/vc/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/dialog.tsx"
+        },
+        {
+          "path": "registry/vc/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/dropdown.tsx"
+        },
+        {
+          "path": "registry/vc/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/input.tsx"
+        },
+        {
+          "path": "registry/vc/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/input-area.tsx"
+        },
+        {
+          "path": "registry/vc/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/radio.tsx"
+        },
+        {
+          "path": "registry/vc/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/switch.tsx"
+        },
+        {
+          "path": "registry/vc/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/table.tsx"
+        },
+        {
+          "path": "registry/vc/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/tabs.tsx"
+        }
+      ]
+    }
+  ]
+}

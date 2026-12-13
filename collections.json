@@ -1,0 +1,13 @@
+{
+  "id": { "title": "Idiom", "aliases": ["idiom"], "logo": "/mark.svg" },
+  "cf": {
+    "title": "Cloudflare",
+    "aliases": ["cloudflare"],
+    "logo": "https://cdn.simpleicons.org/cloudflare/F38020"
+  },
+  "vc": {
+    "title": "Vercel",
+    "aliases": ["vercel"],
+    "logo": "https://cdn.simpleicons.org/vercel/171717"
+  }
+}
