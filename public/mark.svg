@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>idiom</title>
+  <rect width="32" height="32" rx="7" fill="#111111"/>
+  <path d="M6 12 12 8v13l-6 4zm8-4 6-4v20l-6 4zm8 3 5-3v13l-5 3z" fill="white"/>
+</svg>

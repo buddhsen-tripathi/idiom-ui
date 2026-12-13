@@ -1,0 +1,543 @@
+import { lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { CodeHighlighted } from "../registry/cf/code-highlighted";
+import { type ComponentDoc, collections, useDocs } from "./collection";
+
+import cliConfig from "./components.json?raw";
+import { ThemeContext, ThemeEditor, useCustomCSS } from "./custom-theme";
+import ThemeExample from "./examples/semantic";
+import themeExampleSource from "./examples/semantic.tsx?raw";
+import { Icon } from "./icon";
+import { Outline, PageTitle, useCopy } from "./navigation";
+import { ThemeBrowser } from "./theme-picker";
+
+const Compare = lazy(() => import("./compare"));
+export function Snippet({ text }: { text: string }) {
+  const { feedback, copy } = useCopy();
+  return (
+    <div className="snippet">
+      {text.startsWith("npx ") || text.startsWith("npm ") ? (
+        <pre>
+          <code>{text}</code>
+        </pre>
+      ) : (
+        <CodeHighlighted code={text} />
+      )}
+      <button
+        type="button"
+        className="icon-button"
+        onClick={() => copy(text)}
+        aria-label="Copy code"
+        title="Copy code"
+      >
+        <Icon name={feedback === "Copied" ? "check" : "copy"} />
+      </button>
+      <span role="status">{feedback}</span>
+    </div>
+  );
+}
+
+function Sample({
+  Preview,
+  deferred = false,
+}: {
+  Preview: ComponentDoc["Preview"];
+  deferred?: boolean;
+}) {
+  const element = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(!deferred);
+  useEffect(() => {
+    if (visible || !element.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setVisible(true);
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(element.current);
+    return () => observer.disconnect();
+  }, [visible]);
+  return (
+    <div ref={element} className="sample">
+      {visible && (
+        <Suspense fallback={<span role="status">Loading preview…</span>}>
+          <Preview />
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
+export function Overview() {
+  const { collection, components, href } = useDocs();
+  const [list, setList] = useState(false);
+  const [category, setCategory] = useState("All");
+  const groups = [...new Set(components.map((item) => item.group ?? "Core"))];
+  const visible = groups.filter((group) => category === "All" || category === group);
+  return (
+    <>
+      <Outline slug="overview" key={category} />
+      <section className="page">
+        <PageTitle title="Components" section="Components" />
+        <p>
+          {collection.slug === "id"
+            ? "Original React components for dashboards and developer tools."
+            : `React components inspired by the ${collection.title} dashboard.`}
+        </p>
+        <div className="gallery-controls">
+          {groups.length > 1 && (
+            <select
+              aria-label="Filter components"
+              className="category"
+              value={category}
+              onChange={(event) => {
+                setCategory(event.target.value);
+                if (location.hash.split("/")[3]) {
+                  history.replaceState(history.state, "", href("overview"));
+                }
+              }}
+            >
+              <option value="All">All categories</option>
+              {groups.map((group) => (
+                <option key={group}>{group}</option>
+              ))}
+            </select>
+          )}
+          <div className="switch-group">
+            <button
+              type="button"
+              aria-label="Grid view"
+              aria-pressed={!list}
+              onClick={() => setList(false)}
+            >
+              <Icon name="overview" size={16} />
+            </button>
+            <button
+              type="button"
+              aria-label="List view"
+              aria-pressed={list}
+              onClick={() => setList(true)}
+            >
+              <Icon name="list" size={17} />
+            </button>
+          </div>
+        </div>
+        {visible.map((name) => (
+          <section
+            key={name}
+            className="component-group"
+            data-section={name}
+            id={name.toLowerCase().replaceAll(" ", "-")}
+          >
+            <div className="section-heading">
+              <h2>{name}</h2>
+            </div>
+            <div className={list ? "listing" : "gallery"}>
+              {components
+                .filter((item) => (item.group ?? "Core") === name)
+                .map(({ slug, title, Preview, group, summary }) => (
+                  <article key={slug} data-group={group}>
+                    {!list && (
+                      <div className="canvas">
+                        {group ? (
+                          <Sample Preview={Preview} deferred={group !== "Core"} />
+                        ) : (
+                          <Preview />
+                        )}
+                      </div>
+                    )}
+                    <h3>
+                      <a href={href(slug)}>
+                        {list && <Icon name={slug} />}
+                        {title}
+                      </a>
+                    </h3>
+                    <p>{summary}</p>
+                  </article>
+                ))}
+            </div>
+          </section>
+        ))}
+      </section>
+    </>
+  );
+}
+
+type SourceFile = { path: string; content: string };
+function Source({ url }: { url: string }) {
+  const [files, setFiles] = useState<SourceFile[]>([]);
+  const [index, setIndex] = useState(0);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal })
+      .then((response) => response.json())
+      .then((item) => setFiles(item.files))
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [url]);
+  if (failed)
+    return <p role="alert">Could not load source. Switch to Preview and back to retry.</p>;
+  if (!files.length) return <p role="status">Loading source…</p>;
+  return (
+    <>
+      <div className="file-tabs">
+        {files.map((file, i) => (
+          <button
+            type="button"
+            key={file.path}
+            onClick={() => setIndex(i)}
+            aria-pressed={i === index}
+          >
+            {file.path.endsWith("/lib/scope.tsx")
+              ? "lib/scope.tsx"
+              : file.path.includes("/internal/")
+                ? `internal/${file.path.split("/").pop()}`
+                : file.path.split("/").pop()}
+          </button>
+        ))}
+      </div>
+      <Snippet text={files[index]?.content ?? ""} />
+    </>
+  );
+}
+
+function InstallTheme() {
+  const { active } = useContext(ThemeContext);
+  const { collection } = useDocs();
+  const css = useCustomCSS();
+  const [include, setInclude] = useState(true);
+  if (!active) return null;
+  return (
+    <>
+      <p>
+        <label>
+          <input type="checkbox" checked={include} onChange={(e) => setInclude(e.target.checked)} />{" "}
+          Include {active.name} theme
+        </label>
+      </p>
+      {include ? (
+        <>
+          <p>
+            The command installs {collection.title} with its defaults. Paste this after the Tailwind
+            import in your global CSS to match the preview. Adjust the import path and load any
+            custom fonts. For manual installs, copy lib/custom.css from Source too.
+          </p>
+          <Snippet text={css} />
+        </>
+      ) : (
+        <p>Use the {collection.title} defaults without extra CSS.</p>
+      )}
+    </>
+  );
+}
+
+export function Detail({ item }: { item: ComponentDoc }) {
+  const { collection, href, endpoint, install } = useDocs();
+  const [view, setView] = useState<"preview" | "source" | "compare">("preview");
+  const shared = collections.some(
+    (site) =>
+      site !== collection && site.components.some((candidate) => candidate.slug === item.slug),
+  );
+  const { slug, title, description, Preview, props, usage } = item;
+  const names = slug === "dialog" ? "Dialog, DialogClose" : title;
+  return (
+    <>
+      <Outline slug={slug} />
+      <section className="page">
+        <PageTitle title={title} />
+        <p>{description}</p>
+        <div className="example" data-component={slug} data-section="Preview" id="preview">
+          <div className="file-tabs">
+            <button
+              type="button"
+              aria-pressed={view === "preview"}
+              onClick={() => setView("preview")}
+            >
+              <Icon name="eye" size={16} /> Preview
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === "source"}
+              onClick={() => setView("source")}
+            >
+              <Icon name="code" size={15} />
+              Source
+            </button>
+            {shared && (
+              <button
+                type="button"
+                aria-pressed={view === "compare"}
+                onClick={() => setView("compare")}
+              >
+                <Icon name="compare" size={15} /> Compare
+              </button>
+            )}
+          </div>
+          {view === "compare" ? (
+            <Suspense fallback="Loading previews…">
+              <Compare slug={slug} />
+            </Suspense>
+          ) : view === "source" ? (
+            <Source url={endpoint(slug)} />
+          ) : (
+            <div className="canvas">{item.group ? <Sample Preview={Preview} /> : <Preview />}</div>
+          )}
+        </div>
+        {collection.slug === "id" &&
+          (slug === "filter-builder" || slug === "environment-editor") && (
+            <p>
+              Built with <a href={href("dropdown")}>Dropdown</a>. The install command includes its
+              source.
+            </p>
+          )}
+        {collection.slug === "id" && slug === "dropdown" && (
+          <p>
+            See it in <a href={href("filter-builder")}>FilterBuilder</a> and{" "}
+            <a href={href("environment-editor")}>EnvironmentEditor</a>.
+          </p>
+        )}
+        <h2 data-section="" id="installation">
+          Installation
+        </h2>
+        <p>
+          Run in a <a href={href("installation")}>configured project</a> or copy the files from
+          Source.
+        </p>
+        <Snippet text={install(slug)} />
+        <InstallTheme />
+        <h2 data-section="" id="usage">
+          Usage
+        </h2>
+        <Snippet
+          text={
+            item.group
+              ? usage
+              : `import { ${names} } from "@/components/idiom/${collection.slug}/${slug}";\n\nexport function Example() {\n  return (\n    ${usage.replaceAll("\n", "\n    ")}\n  );\n}`
+          }
+        />
+        <h2 data-section="" id="props">
+          Props
+        </h2>
+        <p>
+          {slug === "dialog"
+            ? "The ref and className apply to the popup. Use DialogClose inside the modal to dismiss it."
+            : "Use className and the forwarded ref to customize the component. See Source for its complete TypeScript interface."}
+        </p>
+        <div className="props">
+          <table>
+            <thead>
+              <tr>
+                <th>Prop</th>
+                <th>Type</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ...props.filter(([name]) => name !== "className"),
+                ["className", "string", "—"],
+              ].map(([name, type, value]) => (
+                <tr key={name}>
+                  <th scope="row">
+                    <code>{name}</code>
+                  </th>
+                  <td>
+                    <code>{type}</code>
+                  </td>
+                  <td>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function Installation() {
+  const { collection, href, install } = useDocs();
+  const example = collection.components.find(
+    (item) => item.slug === "inline-edit" || item.slug === "button",
+  );
+  if (!example) throw new Error("Missing installation example");
+  return (
+    <>
+      <Outline slug="installation" />
+      <section className="page">
+        <PageTitle title="Installation" />
+        <p>
+          idiom gives you the React source to edit in your own project. Start with React 19,
+          TypeScript and Tailwind CSS v4.
+        </p>
+        <h2 data-section="" id="install-with-the-cli">
+          Install with the CLI
+        </h2>
+        <p>
+          Keep your existing <code>components.json</code> if you have one. In a fresh Next.js App
+          Router project, save this configuration as <code>components.json</code> at the project
+          root. Adjust the CSS path and aliases to match your app.
+        </p>
+        <Snippet text={cliConfig.trim()} />
+        <p>
+          Choose a component from the sidebar and run its install command. For example, to add{" "}
+          <a href={href(example.slug)}>{example.title}</a>, run
+        </p>
+        <Snippet text={install(example.slug)} />
+        <InstallTheme />
+        <p>
+          The installer writes to your configured components directory. Each item includes the theme
+          and class helper. Keep any local edits when the CLI asks about existing files. The
+          collection theme works immediately. You can also{" "}
+          <a href={href("theming/custom-theme")}>use your own theme</a>.
+        </p>
+        <h2 data-section="" id="copy-files-manually">
+          Copy files manually
+        </h2>
+        <p>Install the class helpers. Include @base-ui/react when the component imports it.</p>
+        <Snippet text="npm install clsx tailwind-merge" />
+        <p>
+          Open Source on a component page. Copy the component files and theme.css to{" "}
+          <code>components/idiom/{collection.slug}/</code> and place utils.ts and any scope.tsx
+          helper in <code>components/idiom/lib/</code>. Preserve the <code>internal/</code> folder
+          for shared calendar and icon files. For{" "}
+          <a href={href("theming")}>semantic Tailwind classes</a>, copy <code>semantic.css</code>{" "}
+          beside <code>theme.css</code>. Keep these folders within Tailwind’s scan path.
+        </p>
+        <h2 data-section="" id="use-it-in-your-app">
+          Use it in your app
+        </h2>
+        <Snippet
+          text={
+            collection.slug === "id"
+              ? example.usage
+              : `import { Button } from "@/components/idiom/${collection.slug}/button";\n\nexport function Action() {\n  return <Button>Save changes</Button>;\n}`
+          }
+        />
+        <p>
+          Adjust the import for your project alias. See <a href={href("theming")}>Theming</a> to
+          change colors, spacing or dark mode.
+        </p>
+      </section>
+    </>
+  );
+}
+
+export function Theming() {
+  const { collection, href } = useDocs();
+  const customCSS = useCustomCSS();
+  return (
+    <>
+      <Outline slug="theming" />
+      <section className="page">
+        <PageTitle title="Theming" />
+        <p>
+          Every {collection.title} component includes a default light and dark theme. Keep your
+          existing configuration or use your app’s colors.
+        </p>
+        <h2 data-section="" id="custom-theme">
+          Browse themes
+        </h2>
+        <p>
+          Collections change component implementations. Themes adjust colors, typography, shadows
+          and corners across all collections. Switch between light and dark in the header. Your
+          choice stays in this browser. Ratios flag primary button text contrast below 4.5:1 in the
+          current mode.
+        </p>
+        <ThemeBrowser />
+        <ThemeEditor />
+        <h2 data-section="" id="use-your-theme">
+          Use your theme
+        </h2>
+        <p>
+          The CLI includes <code>custom.css</code>. For manual installs, copy it from Source into{" "}
+          <code>components/idiom/lib/</code>. Add this import after Tailwind in your global CSS. If
+          your app already defines the theme variables, the import alone is enough.
+        </p>
+        <Snippet text={customCSS} />
+        <p>
+          The presets use <a href="/tweakcn-license.txt">tweakcn theme data</a>. You can also import
+          Tailwind v4 CSS or registry JSON. The preview reads literal colors, radius, shadow and
+          font family values from <code>:root</code> and <code>.dark</code>. Load any custom fonts
+          in your app. Use <code>class="dark"</code> on the html element for dark exports and
+          portalled dialogs. Remove the import to return to collection defaults.
+        </p>
+        <h2 data-section="" id="semantic-utilities">
+          Semantic Tailwind classes
+        </h2>
+        <p>
+          Each component loads <code>theme.css</code> automatically. To use classes like{" "}
+          <code>bg-primary</code> in your app, import <code>semantic.css</code> once in your
+          Tailwind v4 stylesheet. Adjust the relative path to match your project.
+        </p>
+        <Snippet
+          text={`@import "tailwindcss";\n@import "../components/idiom/${collection.slug}/semantic.css";`}
+        />
+        <p>
+          If your app already defines these names, keep your own <code>@theme</code> rules after the
+          imports. Use <code>bg-{collection.slug}-primary</code> or{" "}
+          <code>text-{collection.slug}-muted</code> to target this collection directly.
+        </p>
+        <h2 data-section="" id="color-tokens">
+          Color tokens
+        </h2>
+        <div className="swatches">
+          {[
+            ["primary", "bg-primary"],
+            ["on-primary", "text-primary-foreground"],
+            ["link", "text-link"],
+            ["background", "bg-background"],
+            ["surface", "bg-card"],
+            ["fg", "text-foreground"],
+            ["subtle", "bg-muted"],
+            ["muted", "text-muted-foreground"],
+            ["line", "border-border"],
+            ["focus", "ring-ring"],
+            ["success", "text-success"],
+            ["warning", "text-warning"],
+            ["danger", "bg-destructive"],
+            ["info-bg", "bg-accent"],
+          ].map(([name, utility]) => (
+            <div key={name}>
+              <span
+                aria-hidden="true"
+                style={{ background: `var(--${collection.slug}-${name})` }}
+              />
+              <code>{utility}</code>
+              <code>
+                --{collection.slug}-{name}
+              </code>
+            </div>
+          ))}
+        </div>
+        <h2 data-section="" id="example">
+          Example
+        </h2>
+        <div className="semantic-demo">
+          <ThemeExample />
+        </div>
+        <Snippet text={themeExampleSource.trim().replaceAll("-cf", `-${collection.slug}`)} />
+        <h2 data-section="" id="dark-mode">
+          Dark mode
+        </h2>
+        <p>
+          Set the class <code>dark</code> or <code>data-theme="dark"</code> on the html element so
+          dialogs rendered in a portal inherit the same colors. Try the theme button in the header.
+        </p>
+        <Snippet text={'document.documentElement.classList.toggle("dark");'} />
+        <h2 data-section="" id="local-overrides">
+          Local overrides
+        </h2>
+        <p>
+          Set variables on a wrapper to change just one area. For individual components, pass
+          Tailwind utilities through className.
+        </p>
+        <Snippet
+          text={`.settings {\n  --${collection.slug}-radius: 10px;\n  --${collection.slug}-space: 1.5rem;\n}`}
+        />
+      </section>
+    </>
+  );
+}
