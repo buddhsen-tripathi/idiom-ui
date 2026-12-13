@@ -1,0 +1,106 @@
+# idiom
+
+React components for dashboards and developer tools. Try the same form in three designs, bring your own colors, and take the TypeScript source into your app.
+
+[Browse components](https://idiom.buddhsen.com/#/components) · [Open the playground](https://idiom.buddhsen.com/#/cf/playground) · [Installation guide](https://idiom.buddhsen.com/#/id/installation)
+
+## Start with one component
+
+Use React 19, TypeScript and Tailwind CSS v4. The shadcn CLI copies source files into your project. There is no idiom runtime or dependency on shadcn/ui components.
+
+Keep your existing `components.json`, or adapt the [example configuration](docs/components.json) to your app’s aliases. Run this in your app to add the Cloudflare-inspired button.
+
+```sh
+npx shadcn add https://idiom.buddhsen.com/r/cf/button.json
+```
+
+```tsx
+import { Button } from "@/components/idiom/cf/button";
+
+export function Save() {
+  return <Button type="submit">Save changes</Button>;
+}
+```
+
+To install manually, open **Source** on the component page. Copy the files into the paths listed under `target` in the [registry](registry.json), replacing `@components` with your components directory. Preserve the `lib` and `internal` folders. Install the listed dependencies and ensure Tailwind scans those files. Each component imports its collection’s stylesheet.
+
+## Switch designs with one import
+
+Open the [playground](https://idiom.buddhsen.com/#/cf/playground) and edit the project settings form. Switch collections to compare layout, controls and interactions without losing your draft. Pick a theme or import CSS or JSON. **Use only colors** keeps the original typography, corners and shadows. You can also adjust individual colors, texture, corners, font and shadow.
+
+Install the optional kit once to get all three designs for 12 shared controls.
+
+```sh
+npx shadcn add https://idiom.buddhsen.com/r/kit.json
+```
+
+Download `ui.tsx` from the playground and replace `components/idiom/ui.tsx` with it. To change the design later, edit only the two-letter ID in that file’s import.
+
+```ts
+import * as design from "./vc/index";
+```
+
+Keep the same imports in your screens. Pass your app’s dark mode setting to `Theme`. It scopes the palette to its children and their menus and dialogs. No global CSS edits are required.
+
+```tsx
+import { Theme } from "@/components/idiom/ui";
+import { ProjectSettings } from "@/components/idiom/project-settings";
+
+export function Settings({ dark = false }) {
+  return (
+    <Theme dark={dark}>
+      <ProjectSettings initial={{ name: "Atlas" }} />
+    </Theme>
+  );
+}
+```
+
+The [settings form](registry/project-settings.tsx) keeps edits in memory. Pass an `onSave` callback from a client component to persist changes. Examples use fictional data. Masking an example key only changes its display. Keep real credentials on your server.
+
+## Collections
+
+| Collection                                                      | ID   | Examples                                                                    |
+| --------------------------------------------------------------- | ---- | --------------------------------------------------------------------------- |
+| [Idiom](https://idiom.buddhsen.com/#/id/overview)               | `id` | Environment editor, deployment timeline, API key manager and filter builder |
+| [Cloudflare-inspired](https://idiom.buddhsen.com/#/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists            |
+| [Vercel-inspired](https://idiom.buddhsen.com/#/vc/overview)     | `vc` | Deployment controls, dialogs, tables and tabs                               |
+
+The shared kit includes Badge, Button, Card, Checkbox, Dialog, Dropdown, Input, InputArea, Radio, Switch, Table and Tabs. Install collection-specific components separately. For example, the [filter builder](https://idiom.buddhsen.com/#/id/filter-builder) includes its dropdown dependency.
+
+The [theme browser](https://idiom.buddhsen.com/#/id/theming) includes three original palettes and 42 community presets. A palette changes appearance across collections. A collection determines which implementation you use. Check contrast in both modes and load any custom fonts in your app.
+
+For individual installs, follow the [theme guide](https://idiom.buddhsen.com/#/cf/theming/use-your-theme) to connect your existing theme variables through `lib/custom.css`. The optional [semantic utilities](https://idiom.buddhsen.com/#/cf/theming/semantic-utilities) map Tailwind classes such as `bg-primary` and `text-muted-foreground` to collection tokens.
+
+## Run locally
+
+Use Node.js 22.24 or 24.22 and pnpm 10.30.1. Run these commands from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open the URL printed by Vite, normally [localhost:5173](http://localhost:5173). The docs generate install links from the current origin, so local previews use your local registry.
+
+| Command                                    | Purpose                                                                       |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| `pnpm registry:update`                     | Refresh the tracked manifest after adding components or changing dependencies |
+| `pnpm registry`                            | Validate the manifest and generate install files under `public/r/`            |
+| `pnpm lint`, `pnpm typecheck`, `pnpm test` | Check formatting, TypeScript, behavior and accessibility                      |
+| `pnpm build`                               | Build the docs and registry into `dist/`                                      |
+| `pnpm preview`                             | Serve the production build locally                                            |
+| `pnpm test:e2e`                            | Test the production build in Chromium                                         |
+
+Before your first browser run, install Chromium with `pnpm exec playwright install --only-shell chromium`. Run `pnpm build` before `pnpm test:e2e`.
+
+## Deploy to Cloudflare Workers
+
+The site runs as a static-assets Worker. Its name comes from `package.json`. If you are deploying a fork, choose an unused name in your account. Sign in with `pnpm dlx cf@1.1.0 auth login`, preview the deployment with `pnpm run deploy --dry-run`, then run `pnpm run deploy` to publish the build. The docs and the JSON registry share the same origin.
+
+The production Worker, `idiom-ui`, serves [idiom.buddhsen.com](https://idiom.buddhsen.com) through a Workers Custom Domain. Cloudflare manages the hostname separately from the build. For a fork, attach your own hostname under **Settings → Domains & Routes** in the Workers dashboard.
+
+## Contributing and licensing
+
+Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). idiom is an independent project. Cloudflare and Vercel are design references. Neither company sponsors or endorses this project.
+
+Original code is available under the [MIT License](LICENSE). Bundled theme data retains the [tweakcn Apache 2.0 notice](public/tweakcn-license.txt). DM Sans is distributed under the [SIL Open Font License](public/dm-sans-license.txt). The build includes [third-party dependency notices](https://idiom.buddhsen.com/third-party-licenses.md).
