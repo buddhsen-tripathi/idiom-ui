@@ -1,0 +1,314 @@
+import { expect, test } from "@playwright/test";
+import { audit } from "./accessibility";
+
+test("root and logo open the docs dashboard without an extra history entry", async ({ page }) => {
+  await page.goto("/#/cf/button/usage");
+  await page.goto("/?ref=docs#/");
+  await expect(page).toHaveURL("/?ref=docs#/id/overview");
+  await expect(page.getByRole("navigation", { name: "Documentation" })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL("/#/cf/button/usage");
+  await page.getByRole("link", { name: "idiom", exact: true }).press("Enter");
+  await expect(page).toHaveURL("/#/id/overview");
+  await page.goBack();
+  await expect(page).toHaveURL("/#/cf/button/usage");
+});
+
+test("docs dashboard supports discovery across collections and keyboard editing on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  await expect(page).toHaveURL("/#/id/overview");
+  await expect(page.getByRole("heading", { level: 1, name: "Components" })).toBeVisible();
+  await page.locator('article:has(a[href="#/id/inline-edit"])').scrollIntoViewIfNeeded();
+  const open = page.getByRole("button", { name: /Edit Workspace name/ });
+  await expect(open).toBeVisible();
+  await audit(page);
+  await open.press("Enter");
+  const input = page.getByRole("textbox", { name: "Workspace name" });
+  await expect(input).toBeFocused();
+  await input.fill("admin");
+  await input.press("Enter");
+  await expect(page.getByRole("alert")).toContainText("unchanged");
+  await input.fill("New studio");
+  await input.press("Enter");
+  await expect(open).toContainText("New studio");
+  await expect(open).toBeFocused();
+  await open.press("Enter");
+  await input.fill("discard");
+  await input.press("Escape");
+  await expect(open).toContainText("New studio");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await page.addStyleTag({ content: "* {transition:none!important}" });
+  await audit(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("textbox", { name: "Find a page" });
+  await search.fill("date range");
+  await search.press("Enter");
+  await expect(page).toHaveURL("/#/id/date-range-picker");
+  await page.keyboard.press("Control+k");
+  await search.fill("breadcrumbs");
+  await search.press("Enter");
+  await expect(page).toHaveURL("/#/cf/breadcrumbs");
+});
+
+test("environment rows mask, validate and discard changes without affecting saved rows", async ({
+  page,
+}) => {
+  await page.goto("/#/id/environment-editor");
+  const panel = page.locator("#preview");
+  await panel.getByText("Bulk paste").click();
+  const paste = panel.getByLabel("Paste variables");
+  await paste.fill("BROKEN");
+  await panel.getByText("Add rows").click();
+  await expect(panel.getByRole("alert")).toContainText("NAME=value");
+  await paste.fill("# sample\nREGION=a=b");
+  await panel.getByText("Add rows").click();
+  await panel.getByText("Save changes").click();
+  await expect(panel.getByRole("alert")).toContainText("unique");
+  const value = panel.getByLabel("Variable value 3");
+  await expect(value).toHaveAttribute("type", "password");
+  await panel.getByText("Reveal").click();
+  await expect(value).toHaveValue("a=b");
+  await panel.getByLabel("Variable name 3").fill("EXTRA");
+  await panel.getByText("Save changes").click();
+  await expect(value).toHaveAttribute("type", "password");
+  await panel.getByRole("button", { name: "Remove EXTRA" }).click();
+  await panel.getByText("Discard").click();
+  await expect(value).toHaveValue("a=b");
+});
+
+test("key actions require confirmation, copy only on request and allow recovery", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/#/id/api-key-manager");
+  const panel = page.locator("#preview");
+  await panel.getByLabel("Reveal key").click();
+  await expect(panel.locator("code")).toHaveText("demo_47f31a6b");
+  await panel.getByLabel("Copy key").click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("demo_47f31a6b");
+  await panel.getByText("Rotate key").click();
+  await panel.getByText("Cancel").click();
+  await panel.getByText("Rotate key").click();
+  await panel.getByText("Confirm rotate").click();
+  await panel.getByLabel("Reveal key").click();
+  await expect(panel.locator("code")).not.toHaveText("demo_47f31a6b");
+  await panel.getByText("Revoke", { exact: true }).click();
+  await panel.getByText("Confirm revoke").click();
+  await expect(panel.locator("code")).toHaveCount(0);
+  await panel.getByText("Create key").click();
+  await expect(panel.getByLabel("Reveal key")).toBeVisible();
+});
+
+test("deployment stages expose logs and resume after a retry", async ({ page }) => {
+  await page.goto("/#/id/deployment-timeline");
+  const panel = page.locator("#preview");
+  await panel.getByText("Redeploy").press("Enter");
+  await panel.locator("summary").nth(1).press("Enter");
+  const chevron = panel.locator("summary").nth(1).locator(".id-disclosure");
+  await expect(chevron).toHaveCSS("rotate", "90deg");
+  await expect(panel.getByText(/Build timed out/)).toBeVisible();
+  await panel.getByText("Retry Build application").click();
+  await expect(panel.getByRole("status")).toContainText("Deploy to edge Complete");
+  await expect(panel.getByText("Compiled 21 routes")).toBeVisible();
+  await panel.locator("summary").nth(1).press("Enter");
+  await expect(chevron).toHaveCSS("rotate", "none");
+});
+
+test("multiple filters combine and removing a condition restores results", async ({ page }) => {
+  await page.goto("/#/id/filter-builder");
+  const panel = page.locator("#preview");
+  await panel.getByText("Add filter").click();
+  await panel.getByRole("button", { name: "Field 2, Status" }).press("ArrowDown");
+  await page.getByRole("menuitem", { name: "Branch" }).click();
+  const results = panel.locator("[aria-live]");
+  await expect(results).toHaveText("Web");
+  await panel.getByRole("button", { name: "Operator 2, is" }).press("Enter");
+  await page.getByRole("menuitem", { name: "is not" }).click();
+  await expect(results).toHaveText("API");
+  await panel.getByLabel("Remove filter 2").click();
+  await expect(results).toHaveText("Web · API");
+});
+
+test("custom dates validate, and comparison syncs values without swapping collections", async ({
+  page,
+}) => {
+  await page.goto("/#/id/date-range-picker");
+  const preview = page.locator("#preview");
+  await preview.getByRole("button", { name: "Last 7 days" }).press("Enter");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Start").fill("2026-04-14");
+  await dialog.getByLabel("End").fill("2026-04-13");
+  await expect(dialog.getByText("Apply dates")).toBeDisabled();
+  await dialog.getByLabel("End").fill("2026-04-16");
+  await dialog.getByText("Apply dates").press("Enter");
+  await expect(preview).toContainText("2026-04-14");
+  await preview.getByText("Compare", { exact: true }).click();
+  await preview.getByRole("region", { name: "Idiom" }).getByRole("button").click();
+  await page.getByRole("button", { name: "Last 7 days", exact: true }).click();
+  await expect(preview.getByRole("region", { name: "Cloudflare" })).toContainText("Last 7 days");
+  await preview.getByRole("link", { name: /Cloudflare/ }).click();
+  await expect(page).toHaveURL("/#/cf/date-range-picker/installation");
+  await page.goto("/#/vc/input");
+  await preview.getByText("Compare").click();
+  await preview.getByRole("textbox").first().fill("new.example");
+  await expect(preview.getByRole("textbox").last()).toHaveValue("new.example");
+});
+
+test("original theme selection is separate from installation and searchable by original name", async ({
+  page,
+}) => {
+  await page.goto("/#/id/inline-edit");
+  const picker = page.getByRole("button", { name: /Browse themes/ });
+  await picker.click();
+  await page.getByRole("searchbox").fill("vercel");
+  await page.getByRole("button", { name: "Monochrome" }).click();
+  await expect(page).toHaveURL("/#/id/inline-edit");
+  await expect(page.getByText(/npx shadcn add .*id\/inline-edit.json/)).toBeVisible();
+  const toggle = page.getByRole("checkbox", { name: "Include Monochrome theme" });
+  const css = page.locator(".snippet").filter({ hasText: "lib/custom.css" });
+  await expect(css).toContainText("--primary:");
+  await toggle.uncheck();
+  await expect(css).toHaveCount(0);
+  for (const name of ["Kiln", "Tide", "Blueprint"]) {
+    await picker.click();
+    await page.getByRole("button", { name, exact: true }).click();
+    await page.reload();
+    await expect(picker).toHaveAccessibleName(new RegExp(name));
+    await expect(css).toContainText(".dark");
+    await audit(page);
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await audit(page);
+    await page.getByRole("button", { name: "Switch to light mode" }).click();
+  }
+});
+
+test("the directory groups shared implementations and the mode follows the system", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "All components" }).click();
+  await expect(page).toHaveURL("/#/components");
+  const query = page.getByRole("searchbox", { name: "Find components" });
+  await query.fill("date range");
+  await expect(page.getByRole("link", { name: "Idiom DateRangePicker" })).toBeVisible();
+  await page.getByRole("link", { name: "Cloudflare DateRangePicker" }).click();
+  await expect(page).toHaveURL("/#/cf/date-range-picker");
+  await page.getByRole("button", { name: /Browse themes/ }).click();
+  await page.getByRole("combobox", { name: "Color mode" }).selectOption("system");
+  await page.keyboard.press("Escape");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveClass("dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass("dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).not.toHaveClass("dark");
+});
+
+test("Dropdown is shared, keyboard operable and respects reduced motion", async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 360, height: 750 });
+  await page.goto("/#/id/dropdown");
+  const trigger = page.locator("#preview .id-dropdown");
+  await trigger.press("ArrowDown");
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveCSS("transition-property", "opacity, filter");
+  await expect(menu).toHaveCSS("transform", "none");
+  await expect(menu).toHaveCSS("opacity", "1");
+  await audit(page);
+  await menu.evaluate((element) => {
+    element.addEventListener("transitionrun", (event) => {
+      if (
+        event.target === element &&
+        event instanceof TransitionEvent &&
+        event.propertyName === "opacity"
+      ) {
+        document.body.dataset.menuExit = getComputedStyle(element).transform;
+      }
+    });
+  });
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("body")).toHaveAttribute("data-menu-exit", "none");
+  await expect(menu).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveText("Yearly");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await trigger.press("Enter");
+  await expect(menu).toHaveCSS("transition-duration", "0s");
+  await expect(menu.locator("svg[data-check]")).toHaveCSS("animation-name", "none");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  const standalone = await (await request.get("/r/id/dropdown.json")).json();
+  for (const slug of ["filter-builder", "environment-editor"]) {
+    const item = await (await request.get(`/r/id/${slug}.json`)).json();
+    expect(item.files).toContainEqual(standalone.files[0]);
+    expect(item.dependencies).toContain("@base-ui/react");
+    await page.goto(`/#/id/${slug}`);
+    await page.getByRole("button", { name: "Source", exact: true }).click();
+    await page.getByRole("button", { name: "dropdown.tsx" }).click();
+    await expect(page.locator("#preview")).toContainText("export const Dropdown");
+  }
+});
+
+test("switching environments keeps each saved value and protects unsaved drafts", async ({
+  page,
+}) => {
+  await page.goto("/#/id/environment-editor");
+  const preview = page.locator("#preview");
+  const switcher = preview.locator(".id-dropdown");
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "Preview", exact: true }).click();
+  await preview.getByLabel("Variable value 1").fill("updated.example");
+  await expect(switcher).toBeDisabled();
+  await preview.getByText("Save changes").click();
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "Production" }).click();
+  await expect(preview.getByLabel("Variable value 1")).toHaveValue("api.example.com");
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "Preview" }).click();
+  await expect(preview.getByLabel("Variable value 1")).toHaveValue("updated.example");
+});
+
+test("inline editing keeps its position and hands focus back during the fade", async ({ page }) => {
+  await page.goto("/#/id/inline-edit");
+  const panel = page.locator("#preview .id-panel");
+  const edit = panel.getByRole("button", { name: /Edit Workspace/ });
+  const before = await panel.boundingBox();
+  await edit.press("Enter");
+  const input = panel.getByRole("textbox");
+  await expect(input).toBeFocused();
+  await expect(panel.locator("[inert]")).toHaveCSS("opacity", "0");
+  expect(await panel.boundingBox()).toEqual(before);
+  await input.press("Escape");
+  await expect(edit).toBeFocused();
+  await expect(panel.locator("[inert]")).toHaveCSS("visibility", "hidden");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await edit.press("Enter");
+  await expect(input).toBeFocused();
+  await expect(panel.locator(".id-switch > div")).toHaveCSS("transition-duration", "0s");
+});
+
+test("hiding a key replaces the secret immediately, even during a reveal", async ({ page }) => {
+  await page.goto("/#/id/api-key-manager");
+  const panel = page.locator("#preview");
+  await panel.getByLabel("Reveal key").press("Enter");
+  const secret = panel.locator("code");
+  await expect(secret).toHaveCSS("transition-property", "opacity, filter");
+  await panel.getByLabel("Hide key").press("Enter");
+  expect(await secret.textContent()).toBe("•••• •••• ••••");
+  await panel.getByText("Rotate key").press("Enter");
+  const note = panel.locator(".id-fold");
+  await expect(note).toHaveCSS("opacity", "1");
+  await panel.getByText("Cancel").press("Enter");
+  await expect(note).toBeHidden();
+});
