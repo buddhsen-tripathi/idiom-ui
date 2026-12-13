@@ -2,7 +2,7 @@
 
 React components for dashboards and developer tools. Try the same form in three designs, bring your own colors, and take the TypeScript source into your app.
 
-[Browse components](https://idiom.buddhsen.com/#/components) · [Open the playground](https://idiom.buddhsen.com/#/cf/playground) · [Installation guide](https://idiom.buddhsen.com/#/id/installation)
+[Browse components](https://idiom.buddhsen.com/#/id/overview) · [Open the playground](https://idiom.buddhsen.com/#/cf/playground) · [Installation guide](https://idiom.buddhsen.com/#/id/installation)
 
 ## Start with one component
 

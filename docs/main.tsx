@@ -4,7 +4,6 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "re
 import { createRoot } from "react-dom/client";
 import { CollectionContext, collections, useDocs } from "./collection";
 import { PreviewTheme } from "./custom-theme";
-import { Directory } from "./directory";
 import { Icon } from "./icon";
 import { Detail, Installation, Overview, Theming } from "./pages";
 import { searchDocs } from "./search";
@@ -12,7 +11,6 @@ import { ThemePicker } from "./theme-picker";
 
 const Playground = lazy(() => import("./playground"));
 const dashboardHref = "#/id/overview";
-const directoryHref = "#/components";
 const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
 const guides = [
   { slug: "overview", title: "Components", Page: Overview },
@@ -33,7 +31,6 @@ function currentRoute() {
     collection,
     page,
     section: section?.replaceAll("%20", "-"),
-    directory: collectionSlug === "components",
   };
 }
 
@@ -151,10 +148,6 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
           </div>
         )}
       </fieldset>
-      <a className="all-components" href={directoryHref} onClick={dismiss}>
-        <Icon name="list" size={16} />
-        All components
-      </a>
       <h2>Getting started</h2>
       {links(guides)}
       {groups.map((group) => {
@@ -200,7 +193,7 @@ function Search() {
   const [query, setQuery] = useState("");
   const matches = searchDocs(query);
   const results = navigation.filter((item) =>
-    matches(item.title, [item.site], item.slug === "theming" ? "themes" : ""),
+    matches(item.title, item.site, item.slug === "theming" ? "themes" : ""),
   );
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -283,7 +276,7 @@ function Search() {
 
 function App() {
   const [route, setRoute] = useState(currentRoute);
-  const { collection, page, directory } = route;
+  const { collection, page } = route;
   const [mode, setMode] = useState(() => localStorage.getItem("idiom-theme") ?? "light");
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches,
@@ -310,7 +303,7 @@ function App() {
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
   useLayoutEffect(() => {
-    if (!location.hash || location.hash === "#/") {
+    if (!location.hash || location.hash === "#/" || /^#\/components\/?$/.test(location.hash)) {
       history.replaceState(history.state, "", dashboardHref);
     }
     const target = route.section ? document.getElementById(route.section) : null;
@@ -325,12 +318,11 @@ function App() {
         current.getBoundingClientRect().top < 150)
     )
       current.scrollIntoView({ block: "nearest" });
-    document.title = directory
-      ? "Components · idiom"
-      : collection.slug === "id"
+    document.title =
+      collection.slug === "id"
         ? `${page.title} · idiom`
         : `${page.title} · ${collection.title} · idiom`;
-  }, [page, collection, directory]);
+  }, [page, collection]);
   function toggleTheme() {
     setMode(dark ? "light" : "dark");
   }
@@ -340,7 +332,7 @@ function App() {
         value={collection}
         key={page.slug === "playground" ? "playground" : collection.slug}
       >
-        <header className={directory ? "directory-header" : undefined}>
+        <header>
           <div className="topbar">
             <button
               className="icon-button menu"
@@ -362,13 +354,6 @@ function App() {
               </svg>
               idiom
             </a>
-            {directory && (
-              <nav className="directory-links" aria-label="Browse">
-                <a href={dashboardHref}>Components</a>
-                <a href="#/id/installation">Installation</a>
-                <a href="#/id/theming">Theming</a>
-              </nav>
-            )}
             <div className="actions">
               <svg className="corner" width="62" height="54" viewBox="0 0 62 54" aria-hidden="true">
                 <path d="M0 8.5C25 8.5 36 53.5 62 53.5V0H0Z" fill="var(--shell)" />
@@ -401,27 +386,21 @@ function App() {
           </button>
           <Sidebar active={page.slug} dismiss={() => drawer.current?.close()} />
         </dialog>
-        {directory ? (
-          <main ref={main} className="directory-main" data-collection="id" tabIndex={-1}>
-            <Directory />
+        <div className="layout">
+          <aside>
+            <Sidebar active={page.slug} />
+          </aside>
+          <main data-collection={collection.slug} ref={main} tabIndex={-1}>
+            <Suspense fallback={<p role="status">Loading…</p>}>
+              {"Page" in page ? <page.Page /> : <Detail item={page} key={page.slug} />}
+            </Suspense>
+            <footer>
+              {collection.slug === "id"
+                ? "Original idiom components · MIT licensed"
+                : `idiom is an independent project. This collection is inspired by ${collection.title} and is not affiliated with or endorsed by ${collection.title}.`}
+            </footer>
           </main>
-        ) : (
-          <div className="layout">
-            <aside>
-              <Sidebar active={page.slug} />
-            </aside>
-            <main data-collection={collection.slug} ref={main} tabIndex={-1}>
-              <Suspense fallback={<p role="status">Loading…</p>}>
-                {"Page" in page ? <page.Page /> : <Detail item={page} key={page.slug} />}
-              </Suspense>
-              <footer>
-                {collection.slug === "id"
-                  ? "Original idiom components · MIT licensed"
-                  : `idiom is an independent project. This collection is inspired by ${collection.title} and is not affiliated with or endorsed by ${collection.title}.`}
-              </footer>
-            </main>
-          </div>
-        )}
+        </div>
       </CollectionContext.Provider>
     </PreviewTheme>
   );

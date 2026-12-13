@@ -197,17 +197,20 @@ test("original theme selection is separate from installation and searchable by o
   }
 });
 
-test("the directory groups shared implementations and the mode follows the system", async ({
+test("old component directory links open the dashboard without adding history", async ({
   page,
 }) => {
+  await page.goto("/#/vc/button");
+  await page.goto("/#/components");
+  await expect(page).toHaveURL("/#/id/overview");
+  await expect(page.locator('a[href="#/components"]')).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Documentation" })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL("/#/vc/button");
+});
+
+test("the color mode follows the system", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "All components" }).click();
-  await expect(page).toHaveURL("/#/components");
-  const query = page.getByRole("searchbox", { name: "Find components" });
-  await query.fill("date range");
-  await expect(page.getByRole("link", { name: "Idiom DateRangePicker" })).toBeVisible();
-  await page.getByRole("link", { name: "Cloudflare DateRangePicker" }).click();
-  await expect(page).toHaveURL("/#/cf/date-range-picker");
   await page.getByRole("button", { name: /Browse themes/ }).click();
   await page.getByRole("combobox", { name: "Color mode" }).selectOption("system");
   await page.keyboard.press("Escape");

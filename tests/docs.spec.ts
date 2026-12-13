@@ -324,10 +324,9 @@ test("search supports collection names, IDs and keyboard result selection", asyn
   await page.keyboard.press("Enter");
   await expect(modal).toBeHidden();
   await expect(page).toHaveURL("/#/cf/date-range-picker");
-  await page.getByRole("link", { name: "All components" }).click();
-  const directory = page.getByRole("searchbox", { name: "Find components" });
-  await directory.fill("date range cloudflare");
-  await expect(page.getByRole("link", { name: "Cloudflare DateRangePicker" })).toBeVisible();
-  await directory.fill("vc date range");
-  await expect(page.getByRole("status")).toContainText("No matching components");
+  await page.keyboard.press("Control+k");
+  await search.fill("date range cloudflare");
+  await expect(results).toHaveAttribute("href", "#/cf/date-range-picker");
+  await search.fill("vc date range");
+  await expect(modal).toContainText("No pages found.");
 });

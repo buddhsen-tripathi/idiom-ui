@@ -7,13 +7,12 @@ export function searchDocs(query: string) {
     .toLowerCase()
     .split(/[\s-]+/)
     .filter(Boolean);
-  return (title: string, collections: Site[], description = "") => {
+  return (title: string, site: Site, description = "") => {
     const text = [title, description].map((field) => field.toLowerCase().replace(/[\s-]/g, ""));
     return terms.every((term) =>
       Object.hasOwn(sites, term)
-        ? collections.some((site) => site.slug === term)
-        : collections.some((site) => site.title.toLowerCase().includes(term)) ||
-          text.some((field) => field.includes(term)),
+        ? site.slug === term
+        : site.title.toLowerCase().includes(term) || text.some((field) => field.includes(term)),
     );
   };
 }
