@@ -5,3 +5,9 @@
   Cache-Control: no-cache
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
+
+/SKILL.md
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff

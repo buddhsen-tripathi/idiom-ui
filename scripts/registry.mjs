@@ -132,12 +132,39 @@ outputs.set("public/r/kit.json", {
     ),
   },
 });
+const skillPath = "skills/idiom-ui/SKILL.md";
+const skill = await readFile(skillPath, "utf8");
+const sites = Object.entries(collections).map(([id, { title }]) => ({
+  id,
+  title,
+  slugs: manifest.items
+    .filter((item) => item.name.startsWith(`${id}-`))
+    .map((item) => item.name.slice(id.length + 1))
+    .sort(),
+}));
+const shared = sites[0].slugs.filter((slug) => sites.every((site) => site.slugs.includes(slug)));
+const catalog = [
+  `- All collections share ${shared.join(", ")}.`,
+  ...sites.map(({ id, title, slugs }) => {
+    const other = slugs.filter((slug) => !shared.includes(slug));
+    const description = other.length ? `also has ${other.join(", ")}` : "has the shared controls";
+    return `- ${title} (\`${id}\`) ${description}.`;
+  }),
+].join("\n");
+const updatedSkill = skill.replace(
+  /## Component slugs\n[\s\S]*?(?=## Add a component)/,
+  `## Component slugs\n\n${catalog}\n\n`,
+);
+assert(updatedSkill.includes(catalog), "Missing component list in SKILL.md");
 if (process.argv.includes("--write")) {
+  await writeFile(skillPath, updatedSkill);
   await writeFile("registry.json", `${JSON.stringify(manifest, null, 2)}\n`);
 } else {
+  assert.equal(skill, updatedSkill, "SKILL.md is out of date. Run pnpm registry:update");
   const checkedIn = JSON.parse(await readFile("registry.json", "utf8"));
   assert.deepEqual(checkedIn, manifest, "Registry is out of date. Run pnpm registry:update");
 }
+await writeFile("public/SKILL.md", updatedSkill);
 await rm("public/r", { recursive: true, force: true });
 for (const [output, { folder, data }] of outputs) {
   await mkdir(folder, { recursive: true });

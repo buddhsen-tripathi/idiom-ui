@@ -2,6 +2,7 @@
 node_modules/
 dist/
 public/r/
+public/SKILL.md
 coverage/
 *.tsbuildinfo
 .DS_Store
