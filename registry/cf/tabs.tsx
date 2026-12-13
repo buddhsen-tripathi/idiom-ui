@@ -41,7 +41,11 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         ))}
       </Base.List>
       {items.map((item) => (
-        <Base.Panel key={item.id} value={item.id} className="cf-focus pt-3">
+        <Base.Panel
+          key={item.id}
+          value={item.id}
+          className="data-[ending-style]:hidden cf-focus pt-3"
+        >
           {item.content}
         </Base.Panel>
       ))}

@@ -123,6 +123,13 @@ for (const width of [1600, 360]) {
     await expect(toolbar).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const bounds = await toolbar.boundingBox();
+    const positions = await toolbar.evaluateHandle((node) => {
+      const tops = new Set<number>();
+      new ResizeObserver(() => tops.add(node.getBoundingClientRect().top)).observe(
+        node.parentElement ?? node,
+      );
+      return tops;
+    });
     for (const title of ["Cloudflare", "Vercel", "Idiom"]) {
       const link = designs.getByRole("link", { name: title });
       await link.click();
@@ -131,6 +138,8 @@ for (const width of [1600, 360]) {
       await page.getByRole("tab", { name: "Access" }).click();
       await expect(page.getByLabel("Release notes")).toBeVisible();
       expect(await toolbar.boundingBox()).toEqual(bounds);
+      await page.getByRole("tab", { name: "General" }).click();
     }
+    expect(await positions.evaluate((tops) => [...tops])).toEqual([bounds?.y]);
   });
 }

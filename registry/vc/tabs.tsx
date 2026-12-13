@@ -46,7 +46,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         <Base.Panel
           key={item.id}
           value={item.id}
-          className="pt-4 focus-visible:outline-(--vc-focus)"
+          className="data-[ending-style]:hidden pt-4 focus-visible:outline-(--vc-focus)"
         >
           {item.content}
         </Base.Panel>
