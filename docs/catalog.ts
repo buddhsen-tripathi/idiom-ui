@@ -544,6 +544,22 @@ export const catalog: Omit<ComponentDoc, "Preview" | "usage">[] = [
   },
 ];
 
+export const vercelOnly: Omit<ComponentDoc, "Preview" | "usage">[] = [
+  {
+    slug: "status-filter",
+    title: "StatusFilter",
+    group: "Deployments",
+    summary: "Filter deployments by one or more statuses.",
+    description:
+      "Toggle statuses without closing the menu. Use the arrow keys and Space to change the selection, then Escape to return to the trigger. An empty selection hides every deployment.",
+    props: [
+      ["value", "DeploymentStatus[]", "Required"],
+      ["onValueChange", "(statuses) => void", "Required"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+];
+
 export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
   {
     slug: "parallel-run",

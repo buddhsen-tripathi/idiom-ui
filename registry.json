@@ -2801,6 +2801,44 @@
       ]
     },
     {
+      "name": "vc-status-filter",
+      "type": "registry:component",
+      "title": "StatusFilter",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/vc/status-filter.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/status-filter.tsx"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/vc/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/theme.css"
+        },
+        {
+          "path": "registry/vc/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/vc/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
       "name": "vc-switch",
       "type": "registry:component",
       "title": "Switch",

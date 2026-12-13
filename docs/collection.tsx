@@ -6,7 +6,7 @@ import { Card } from "../registry/cf/card";
 import { Dialog, DialogClose } from "../registry/cf/dialog";
 import { Input } from "../registry/cf/input";
 import { Table } from "../registry/cf/table";
-import { catalog, originals } from "./catalog";
+import { catalog, originals, vercelOnly } from "./catalog";
 import { Icon } from "./icon";
 
 function Buttons() {
@@ -294,7 +294,10 @@ const shared = [
 const vercel = {
   slug: "vc",
   ...sites.vc,
-  components: shared.map((item) => example("vc", { ...item, group: "Core" })),
+  components: [
+    ...vercelOnly.map((item) => example("vc", item)),
+    ...shared.map((item) => example("vc", { ...item, group: "Core" })),
+  ],
 };
 const idiom = {
   slug: "id",

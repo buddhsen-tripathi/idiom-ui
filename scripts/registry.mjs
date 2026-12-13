@@ -56,7 +56,7 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
       entry,
       ...(supportingFiles.get(entry) ?? []),
       ...(id === "id" ? ["id/internal/icon.tsx"] : []),
-      ...(["dialog", "dropdown"].includes(slug) ||
+      ...(["dialog", "dropdown", "status-filter"].includes(slug) ||
       supportingFiles.get(entry)?.includes("id/dropdown.tsx")
         ? ["lib/scope.tsx"]
         : []),
