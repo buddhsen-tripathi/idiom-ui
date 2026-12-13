@@ -68,7 +68,7 @@ function Sample({
 }
 
 export function Overview() {
-  const { collection, components, href } = useDocs();
+  const { components, href } = useDocs();
   const [list, setList] = useState(false);
   const [category, setCategory] = useState("All");
   const groups = [...new Set(components.map((item) => item.group ?? "Core"))];
@@ -78,11 +78,7 @@ export function Overview() {
       <Outline slug="overview" key={category} />
       <section className="page">
         <PageTitle title="Components" section="Components" />
-        <p>
-          {collection.slug === "id"
-            ? "Original React components for dashboards and developer tools."
-            : `React components inspired by the ${collection.title} dashboard.`}
-        </p>
+        <p>Open a component to try it, copy its source, or install it.</p>
         <div className="gallery-controls">
           {groups.length > 1 && (
             <select

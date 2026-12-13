@@ -113,3 +113,24 @@ test("shared controls remain accessible on narrow screens", async ({ page, reque
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
 });
+
+for (const width of [1600, 360]) {
+  test(`playground controls stay in place across designs at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 960 });
+    await page.goto("/id/playground");
+    const designs = page.getByRole("navigation", { name: "Preview design" });
+    const toolbar = page.locator(".studio-tools");
+    await expect(toolbar).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const bounds = await toolbar.boundingBox();
+    for (const title of ["Cloudflare", "Vercel", "Idiom"]) {
+      const link = designs.getByRole("link", { name: title });
+      await link.click();
+      await expect(link).toHaveAttribute("aria-current", "page");
+      expect(await toolbar.boundingBox()).toEqual(bounds);
+      await page.getByRole("tab", { name: "Access" }).click();
+      await expect(page.getByLabel("Release notes")).toBeVisible();
+      expect(await toolbar.boundingBox()).toEqual(bounds);
+    }
+  });
+}

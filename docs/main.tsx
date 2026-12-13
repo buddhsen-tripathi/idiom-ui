@@ -109,9 +109,7 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
           <CollectionMark logo={collection.logo} slug={collection.slug} />
           <span>
             {collection.title}
-            <small>
-              {collection.slug === "id" ? "Original collection" : "Inspired collection"}
-            </small>
+            <small>{components.length} components</small>
           </span>
           <span className="sr-only">Switch collection</span>
           <Icon name="down" size={14} />
@@ -429,11 +427,13 @@ function App() {
                 {"Page" in page ? <page.Page /> : <Detail item={page} key={page.slug} />}
               </Suspense>
             </SectionContext.Provider>
-            <footer>
-              {collection.slug === "id"
-                ? "Original idiom components · MIT licensed"
-                : `idiom is an independent project. This collection is inspired by ${collection.title} and is not affiliated with or endorsed by ${collection.title}.`}
-            </footer>
+            {page.slug === "overview" && (
+              <footer>
+                {collection.slug === "id"
+                  ? "Idiom · MIT License"
+                  : `Idiom is independent. No affiliation with or endorsement by ${collection.title}.`}
+              </footer>
+            )}
           </main>
         </div>
       </CollectionContext.Provider>

@@ -292,7 +292,7 @@ span.collection-mark {
 }
 main {
   min-width: 0;
-  padding: 92px 0 0 32px;
+  padding: 92px 0 44px 32px;
   background: var(--paper);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail);
@@ -325,7 +325,7 @@ main {
 .page,
 main > footer {
   width: 100%;
-  max-width: 640px;
+  max-width: 812px;
   grid-column: 1;
   justify-self: center;
   min-width: 0;
@@ -1444,9 +1444,6 @@ main[data-collection="id"] .semantic-demo {
 [data-collection="id"] .example .canvas {
   min-height: 300px;
 }
-[data-collection="id"] .page {
-  max-width: 812px;
-}
 .compare {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
@@ -1521,7 +1518,11 @@ main[data-collection="id"] .semantic-demo {
   border-radius: 50%;
 }
 .studio-stage {
-  padding: 32px clamp(12px, 3vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 27rem;
+  padding: 16px clamp(12px, 3vw, 32px);
 }
 .studio-tools {
   display: grid;

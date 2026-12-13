@@ -135,7 +135,7 @@ export default function Playground() {
       <Outline slug="playground" />
       <section className="page studio">
         <PageTitle title="Playground" />
-        <p>Try one project in three designs. Keep your colors as you switch.</p>
+        <p>Switch designs without losing your edits or colors.</p>
         <div className="studio-frame" data-section="Design" id="design">
           <div className="studio-bar">
             <nav aria-label="Preview design">
@@ -263,15 +263,11 @@ export default function Playground() {
         <h2 id="install" data-section="">
           Use in your app
         </h2>
-        <p>
-          Install all 12 shared controls in the three designs once. For a single component, use its
-          own installation command instead.
-        </p>
+        <p>Install the 12 shared controls for all three designs.</p>
         <Snippet text={`npx shadcn add ${location.origin}/r/kit.json`} />
         <p>
-          Replace <code>components/idiom/ui.tsx</code> with your configuration. Edit the design
-          import to switch all 12 controls between <code>cf</code>, <code>vc</code> and{" "}
-          <code>id</code>.
+          Save your configuration as <code>components/idiom/ui.tsx</code>. To switch designs later,
+          change the import to <code>cf</code>, <code>vc</code> or <code>id</code>.
         </p>
         <Snippet text={`import * as design from "./${site}/index";`} />
         <div className="studio-export">
