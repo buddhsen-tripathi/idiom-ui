@@ -623,6 +623,21 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "task-checklist",
+    title: "TaskChecklist",
+    group: "Collaboration",
+    summary: "Track progress across groups of assigned tasks.",
+    description:
+      "Expand a group to add tasks or mark them done. Use unique task IDs across all groups. The parent owns completion state.",
+    props: [
+      ["label", "string", "Required"],
+      ["groups", "ChecklistGroup[]", "Required"],
+      ["onToggle", "(taskId, done) => void", "Required"],
+      ["onAdd", "(groupId, label) => void", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "filter-builder",
     title: "FilterBuilder",
     group: "Interactions",
