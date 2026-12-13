@@ -1,0 +1,40 @@
+/* Opt in by importing this file alongside your app's theme variables. */
+:root,
+.dark,
+[data-theme="dark"] {
+  --idiom-background: var(--background);
+  --idiom-surface: var(--card, var(--background));
+  --idiom-card-fg: var(--card-foreground, var(--foreground));
+  --idiom-popover: var(--popover);
+  --idiom-popover-fg: var(--popover-foreground);
+  --idiom-field: var(--background);
+  --idiom-fg: var(--foreground);
+  --idiom-subtle: var(--muted);
+  --idiom-muted: var(--muted-foreground);
+  --idiom-highlight: var(--accent, var(--muted));
+  --idiom-secondary: var(--secondary);
+  --idiom-secondary-fg: var(--secondary-foreground);
+  --idiom-info-bg: var(--accent);
+  --idiom-info-fg: var(--accent-foreground);
+  --idiom-line: var(--border);
+  --idiom-control: var(--input, var(--border));
+  --idiom-primary: var(--primary);
+  --idiom-primary-hover: color-mix(in oklab, var(--primary) 90%, var(--primary-foreground, white));
+  --idiom-on-primary: var(--primary-foreground);
+  --idiom-link: var(--primary);
+  --idiom-focus: var(--ring, var(--primary));
+  --idiom-danger: var(--destructive);
+  --idiom-danger-hover: color-mix(
+    in oklab,
+    var(--destructive) 90%,
+    var(--destructive-foreground, white)
+  );
+  --idiom-on-solid: var(--destructive-foreground);
+  --idiom-danger-bg: color-mix(in oklab, var(--destructive) 12%, var(--background));
+  --idiom-series: var(--chart-1, var(--primary));
+  --idiom-track: var(--input);
+  --idiom-thumb-checked: var(--primary-foreground);
+  --idiom-radius: var(--radius);
+  --idiom-font: var(--font-sans);
+  --idiom-shadow: var(--shadow, var(--shadow-sm));
+}
