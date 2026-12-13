@@ -8,14 +8,14 @@ test.describe.configure({ mode: "parallel" });
 test("GitHub navigation opens a new tab and keeps the docs open", async ({ page, context }) => {
   const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
   await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
-  await page.goto("/#/id/overview");
+  await page.goto("/id/overview");
   const tab = page.waitForEvent("popup");
   await page.getByRole("link", { name: "GitHub" }).press("Enter");
   const github = await tab;
   await expect(github).toHaveURL(repo);
   expect(await github.evaluate(() => window.opener)).toBeNull();
   await github.close();
-  await expect(page).toHaveURL("/#/id/overview");
+  await expect(page).toHaveURL("/id/overview");
 
   await page.getByRole("button", { name: /Switch collection/ }).click();
   const request = page.getByRole("link", { name: "Request a collection" });
@@ -31,7 +31,7 @@ for (const site of Object.keys(collections)) {
       baseURL,
     }) => {
       test.setTimeout(120_000);
-      await page.goto(`/#/${site}/overview`);
+      await page.goto(`/${site}/overview`);
       await page.addStyleTag({ content: "* { transition: none !important; }" });
       if (theme === "dark") await page.getByRole("button", { name: "Switch to dark mode" }).click();
       await expect(page.getByRole("article")).toHaveCount(items.length);
@@ -40,7 +40,7 @@ for (const site of Object.keys(collections)) {
         const slug = item.name.slice(site.length + 1);
         const navigation = page.getByRole("navigation", { name: "Documentation" });
         const collapsed = navigation.locator("details:not([open])").filter({
-          has: page.locator(`a[href="#/${site}/${slug}"]`),
+          has: page.locator(`a[href="/${site}/${slug}"]`),
         });
         if (await collapsed.count()) await collapsed.locator("summary").click();
         await navigation.getByRole("link", { name: item.title, exact: true }).click();
@@ -67,7 +67,7 @@ for (const site of Object.keys(collections)) {
 }
 
 test("search, dialog focus wrap and keyboard dismissal", async ({ page }) => {
-  await page.goto("/#/cf/overview");
+  await page.goto("/cf/overview");
   await page.keyboard.press("Control+k");
   const search = page.getByRole("textbox", { name: "Find a page" });
   await search.fill("dialog");
@@ -79,7 +79,7 @@ test("search, dialog focus wrap and keyboard dismissal", async ({ page }) => {
     page
       .getByRole("navigation", { name: "Documentation" })
       .getByRole("link", { name: "Cloudflare" }),
-  ).toHaveAttribute("href", "#/cf/dialog");
+  ).toHaveAttribute("href", "/cf/dialog");
   await page.keyboard.press("Escape");
   await expect(picker).toBeFocused();
   const trigger = page.getByRole("button", { name: "Open dialog" });
@@ -97,7 +97,7 @@ test("search, dialog focus wrap and keyboard dismissal", async ({ page }) => {
 
 test("mobile navigation and theme survive a reload", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
-  await page.goto("/#/cf/overview");
+  await page.goto("/cf/overview");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "Input", exact: true }).click();
@@ -109,11 +109,11 @@ test("mobile navigation and theme survive a reload", async ({ page }) => {
 });
 
 test("section links survive a reload and track the filtered gallery", async ({ page }) => {
-  await page.goto("/#/cf/overview");
+  await page.goto("/cf/overview");
   const outline = page.getByRole("navigation", { name: "On this page" });
   const forms = outline.getByRole("link", { name: "Forms" });
   await forms.click();
-  await expect(page).toHaveURL(/#\/cf\/overview\/forms$/);
+  await expect(page).toHaveURL(/\/cf\/overview\/forms$/);
   await page.reload();
   await expect(forms).toHaveAttribute("aria-current", "location");
   await expect(
@@ -131,10 +131,10 @@ test("copy page includes usage and props, and copy link keeps the section", asyn
   baseURL,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/#/cf/button/usage");
+  await page.goto("/cf/button/usage");
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await page.getByRole("button", { name: "Copy page link" }).click();
-  await expect.poll(clipboard).toBe(`${baseURL}/#/cf/button/usage`);
+  await expect.poll(clipboard).toBe(`${baseURL}/cf/button/usage`);
   await page.getByRole("button", { name: "Copy page", exact: true }).click();
   await expect.poll(clipboard).toContain("## Usage");
   const text = await clipboard();
@@ -148,7 +148,7 @@ test("copy page includes usage and props, and copy link keeps the section", asyn
 
 test("mobile outline jumps to guide sections and collapses", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
-  await page.goto("/#/cf/installation");
+  await page.goto("/cf/installation");
   const toggle = page.getByRole("button", { name: "On this page" });
   await toggle.click();
   await page.getByRole("link", { name: "Copy files manually" }).click();
@@ -161,10 +161,10 @@ test("guide snippets and source files wrap without nested scrollbars", async ({ 
   const main = page.getByRole("main");
   for (const width of [1280, 360]) {
     await page.setViewportSize({ width, height: 720 });
-    await page.goto("/#/cf/installation");
+    await page.goto("/cf/installation");
     await expect(main.locator("pre").filter({ hasText: "schema.json" })).toBeVisible();
     await checkSnippets();
-    await page.goto("/#/cf/button");
+    await page.goto("/cf/button");
     await page.getByRole("button", { name: "Source", exact: true }).click();
     for (const file of ["button.tsx", "theme.css", "semantic.css", "custom.css", "utils.ts"]) {
       await page.getByRole("button", { name: file, exact: true }).click();
@@ -193,7 +193,7 @@ test("guide snippets and source files wrap without nested scrollbars", async ({ 
 });
 
 test("semantic utilities track both themes and local token overrides", async ({ page }) => {
-  await page.goto("/#/cf/theming");
+  await page.goto("/cf/theming");
   const label = page.getByText("DNS records", { exact: true });
   await expect(label).toHaveCSS("color", "rgb(80, 86, 98)");
   await audit(page);
@@ -206,40 +206,40 @@ test("semantic utilities track both themes and local token overrides", async ({ 
 
 test("the picker falls back to the site ID if the logo is unavailable", async ({ page }) => {
   await page.route("https://cdn.simpleicons.org/**", (route) => route.abort());
-  await page.goto("/#/cf/theming");
+  await page.goto("/cf/theming");
   const picker = page.getByRole("button", { name: /switch collection/i });
   await expect(picker.getByText("cf", { exact: true })).toBeVisible();
   await picker.click();
   await expect(page.getByRole("link", { name: "Cloudflare", exact: true })).toHaveAttribute(
     "href",
-    "#/cf/theming",
+    "/cf/theming",
   );
 });
 
 test("switching collections preserves shared pages and falls back to a valid overview", async ({
   page,
 }) => {
-  await page.goto("/#/cf/dialog");
+  await page.goto("/cf/dialog");
   const picker = page.getByRole("button", { name: /switch collection/i });
   await picker.click();
   await page.getByRole("link", { name: "Vercel", exact: true }).click();
-  await expect(page).toHaveURL(/#\/vc\/dialog$/);
+  await expect(page).toHaveURL(/\/vc\/dialog$/);
   await expect(page.getByText(/npx shadcn add .*\/r\/vc\/dialog.json/)).toBeVisible();
   const trigger = page.getByRole("button", { name: "Open dialog" });
   await trigger.press("Enter");
   await expect(page.getByRole("dialog", { name: "Promote to production?" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  await page.goto("/#/cf/date-range-picker");
+  await page.goto("/cf/date-range-picker");
   await picker.click();
   await page.getByRole("link", { name: "Vercel", exact: true }).click();
-  await expect(page).toHaveURL(/#\/vc\/overview$/);
+  await expect(page).toHaveURL(/\/vc\/overview$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Components");
 });
 
 test("Vercel previews accept keyboard input on mobile in both themes", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/#/vercel/overview");
+  await page.goto("/vercel/overview");
   const deploy = page.getByRole("button", { name: "Deploy", exact: true });
   await deploy.press("Enter");
   await expect(page.getByRole("button", { name: "Deployed", exact: true })).toBeDisabled();
@@ -256,7 +256,7 @@ test("Vercel previews accept keyboard input on mobile in both themes", async ({ 
   await expect(deploy).toHaveCSS("background-color", "rgb(237, 237, 237)");
   await audit(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-  await page.goto("/#/vc/theming");
+  await page.goto("/vc/theming");
   await expect(page.getByText("DNS records", { exact: true })).toHaveCSS(
     "color",
     "rgb(161, 161, 161)",
@@ -265,7 +265,7 @@ test("Vercel previews accept keyboard input on mobile in both themes", async ({ 
 });
 
 test("the compact sidebar exposes the active category after keyboard search", async ({ page }) => {
-  await page.goto("/#/cf/overview");
+  await page.goto("/cf/overview");
   const nav = page.getByRole("navigation", { name: "Documentation" });
   const range = nav.getByRole("link", { name: "DateRangePicker" });
   await expect(range).toBeHidden();
@@ -283,20 +283,21 @@ test("the compact sidebar exposes the active category after keyboard search", as
 
 test("multi-word sections scroll, survive reload and accept old links", async ({ page }) => {
   await page.goto("/#/id/overview/developer%20tools");
+  await expect(page).toHaveURL("/id/overview/developer-tools");
   const outline = page.getByRole("navigation", { name: "On this page" });
   const tools = outline.getByRole("link", { name: "Developer tools" });
   const blocks = outline.getByRole("link", { name: "Building blocks" });
   await expect(tools).toHaveAttribute("aria-current", "location");
   await blocks.click();
-  await expect(page).toHaveURL("/#/id/overview/building-blocks");
+  await expect(page).toHaveURL("/id/overview/building-blocks");
   await expect(blocks).toHaveAttribute("aria-current", "location");
   await page.reload();
   await expect(page.getByRole("heading", { name: "Building blocks", level: 2 })).toBeInViewport();
   await tools.click();
-  await expect(page).toHaveURL("/#/id/overview/developer-tools");
+  await expect(page).toHaveURL("/id/overview/developer-tools");
   await expect(tools).toHaveAttribute("aria-current", "location");
   await page.getByRole("combobox", { name: "Filter components" }).selectOption("Interactions");
-  await expect(page).toHaveURL("/#/id/overview");
+  await expect(page).toHaveURL("/id/overview");
   await expect(tools).toHaveCount(0);
 });
 
@@ -309,10 +310,10 @@ test("search supports collection names, IDs and keyboard result selection", asyn
   for (const query of ["vercel button", "button vercel", "vc-button"]) {
     await search.fill(query);
     await expect(results).toHaveCount(1);
-    await expect(results).toHaveAttribute("href", "#/vc/button");
+    await expect(results).toHaveAttribute("href", "/vc/button");
   }
   await search.fill("themes");
-  await expect(results).toHaveAttribute("href", "#/id/theming");
+  await expect(results).toHaveAttribute("href", "/id/theming");
   await search.fill("date range");
   await search.press("ArrowDown");
   await expect(results.first()).toBeFocused();
@@ -323,10 +324,21 @@ test("search supports collection names, IDs and keyboard result selection", asyn
   await expect(results.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(modal).toBeHidden();
-  await expect(page).toHaveURL("/#/cf/date-range-picker");
+  await expect(page).toHaveURL("/cf/date-range-picker");
   await page.keyboard.press("Control+k");
   await search.fill("date range cloudflare");
-  await expect(results).toHaveAttribute("href", "#/cf/date-range-picker");
+  await expect(results).toHaveAttribute("href", "/cf/date-range-picker");
   await search.fill("vc date range");
   await expect(modal).toContainText("No pages found.");
+});
+
+test("legacy deep links and copied paths stay on the requested design", async ({ page }) => {
+  await page.goto("/?ref=guide#/cloudflare/button/usage");
+  await expect(page).toHaveURL("/cf/button/usage?ref=guide");
+  await expect(page.locator("#usage")).toBeInViewport();
+  await expect(page.locator('a[href^="#/"]')).toHaveCount(0);
+  await page.goto("/vc/playground/install");
+  await expect(page.locator("#install")).toBeInViewport();
+  await page.reload();
+  await expect(page.locator("#install")).toBeInViewport();
 });

@@ -2,7 +2,7 @@
 
 React components for dashboards and developer tools. Try the same form in three designs, bring your own colors, and take the TypeScript source into your app.
 
-[Browse components](https://idiom.buddhsen.com/#/id/overview) · [Open the playground](https://idiom.buddhsen.com/#/cf/playground) · [Installation guide](https://idiom.buddhsen.com/#/id/installation)
+[Browse components](https://idiom.buddhsen.com/id/overview) · [Open the playground](https://idiom.buddhsen.com/cf/playground) · [Installation guide](https://idiom.buddhsen.com/id/installation)
 
 ## Start with one component
 
@@ -26,7 +26,7 @@ To install manually, open **Source** on the component page. Copy the files into 
 
 ## Switch designs with one import
 
-Open the [playground](https://idiom.buddhsen.com/#/cf/playground) and edit the project settings form. Switch collections to compare layout, controls and interactions without losing your draft. Pick a theme or import CSS or JSON. **Use only colors** keeps the original typography, corners and shadows. You can also adjust individual colors, texture, corners, font and shadow.
+Open the [playground](https://idiom.buddhsen.com/cf/playground) and edit the project settings form. Switch collections to compare layout, controls and interactions without losing your draft. Pick a theme or import CSS or JSON. **Use only colors** keeps the original typography, corners and shadows. You can also adjust individual colors, texture, corners, font and shadow.
 
 Install the optional kit once to get all three designs for 12 shared controls.
 
@@ -59,17 +59,17 @@ The [settings form](registry/project-settings.tsx) keeps edits in memory. Pass a
 
 ## Collections
 
-| Collection                                                      | ID   | Examples                                                                    |
-| --------------------------------------------------------------- | ---- | --------------------------------------------------------------------------- |
-| [Idiom](https://idiom.buddhsen.com/#/id/overview)               | `id` | Environment editor, deployment timeline, API key manager and filter builder |
-| [Cloudflare-inspired](https://idiom.buddhsen.com/#/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists            |
-| [Vercel-inspired](https://idiom.buddhsen.com/#/vc/overview)     | `vc` | Deployment controls, dialogs, tables and tabs                               |
+| Collection                                                    | ID   | Examples                                                                    |
+| ------------------------------------------------------------- | ---- | --------------------------------------------------------------------------- |
+| [Idiom](https://idiom.buddhsen.com/id/overview)               | `id` | Environment editor, deployment timeline, API key manager and filter builder |
+| [Cloudflare-inspired](https://idiom.buddhsen.com/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists            |
+| [Vercel-inspired](https://idiom.buddhsen.com/vc/overview)     | `vc` | Deployment controls, dialogs, tables and tabs                               |
 
-The shared kit includes Badge, Button, Card, Checkbox, Dialog, Dropdown, Input, InputArea, Radio, Switch, Table and Tabs. Install collection-specific components separately. For example, the [filter builder](https://idiom.buddhsen.com/#/id/filter-builder) includes its dropdown dependency.
+The shared kit includes Badge, Button, Card, Checkbox, Dialog, Dropdown, Input, InputArea, Radio, Switch, Table and Tabs. Install collection-specific components separately. For example, the [filter builder](https://idiom.buddhsen.com/id/filter-builder) includes its dropdown dependency.
 
-The [theme browser](https://idiom.buddhsen.com/#/id/theming) includes three original palettes and 42 community presets. A palette changes appearance across collections. A collection determines which implementation you use. Check contrast in both modes and load any custom fonts in your app.
+The [theme browser](https://idiom.buddhsen.com/id/theming) includes three original palettes and 42 community presets. A palette changes appearance across collections. A collection determines which implementation you use. Check contrast in both modes and load any custom fonts in your app.
 
-For individual installs, follow the [theme guide](https://idiom.buddhsen.com/#/cf/theming/use-your-theme) to connect your existing theme variables through `lib/custom.css`. The optional [semantic utilities](https://idiom.buddhsen.com/#/cf/theming/semantic-utilities) map Tailwind classes such as `bg-primary` and `text-muted-foreground` to collection tokens.
+For individual installs, follow the [theme guide](https://idiom.buddhsen.com/cf/theming/use-your-theme) to connect your existing theme variables through `lib/custom.css`. The optional [semantic utilities](https://idiom.buddhsen.com/cf/theming/semantic-utilities) map Tailwind classes such as `bg-primary` and `text-muted-foreground` to collection tokens.
 
 ## Run locally
 

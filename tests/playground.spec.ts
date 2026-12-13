@@ -6,7 +6,7 @@ test("one form keeps its state, palette and texture across all three designs", a
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/#/cf/playground");
+  await page.goto("/cf/playground");
   const preview = page.locator(".studio-stage");
   const name = preview.getByLabel("Project name");
   await name.fill("Studio");
@@ -25,7 +25,7 @@ test("one form keeps its state, palette and texture across all three designs", a
     ["Vercel", "vc", "36px"],
   ] as const) {
     await design.getByRole("link", { name: title }).press("Enter");
-    await expect(page).toHaveURL(`/#/${slug}/playground`);
+    await expect(page).toHaveURL(`/${slug}/playground`);
     await expect(name).toHaveValue("Studio");
     await expect(preview.getByRole("switch")).not.toBeChecked();
     await expect(preview.getByRole("button", { name: /Environment/ })).toContainText("Preview");
@@ -58,7 +58,7 @@ test("playground edits are scoped to each mode and portals inherit imported valu
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/#/id/playground");
+  await page.goto("/id/playground");
   const upload = page.getByLabel("Import CSS or JSON");
   const css = (source: string) =>
     upload.setInputFiles({ name: "app.css", mimeType: "text/css", buffer: Buffer.from(source) });
@@ -100,7 +100,7 @@ test("shared controls remain accessible on narrow screens", async ({ page, reque
   for (const slug of ["vc", "cf", "id"]) {
     expect(paths).toContain(`@components/idiom/${slug}/index.ts`);
     await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(`/#/${slug}/playground`);
+    await page.goto(`/${slug}/playground`);
     await page.getByRole("tab", { name: "Access" }).press("Enter");
     await page.getByRole("radio", { name: "Public" }).press("Space");
     await expect(page.getByRole("radio", { name: "Public" })).toBeChecked();

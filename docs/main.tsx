@@ -5,12 +5,13 @@ import { createRoot } from "react-dom/client";
 import { CollectionContext, collections, useDocs } from "./collection";
 import { PreviewTheme } from "./custom-theme";
 import { Icon } from "./icon";
+import { SectionContext } from "./navigation";
 import { Detail, Installation, Overview, Theming } from "./pages";
 import { searchDocs } from "./search";
 import { ThemePicker } from "./theme-picker";
 
 const Playground = lazy(() => import("./playground"));
-const dashboardHref = "#/id/overview";
+const dashboardHref = "/id/overview";
 const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
 const guides = [
   { slug: "overview", title: "Components", Page: Overview },
@@ -19,7 +20,8 @@ const guides = [
   { slug: "theming", title: "Theming", Page: Theming },
 ] as const;
 function currentRoute() {
-  const [, collectionSlug = "", pageSlug, section] = location.hash.split("/");
+  const path = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
+  const [, collectionSlug = "", pageSlug, rawSection] = path.split("/");
   const collection =
     collections.find(
       (item) => item.slug === collectionSlug || item.aliases.includes(collectionSlug),
@@ -27,11 +29,9 @@ function currentRoute() {
   if (!collection) throw new Error("Missing collection");
   const page =
     [...guides, ...collection.components].find((item) => item.slug === pageSlug) ?? guides[0];
-  return {
-    collection,
-    page,
-    section: section?.replaceAll("%20", "-"),
-  };
+  const section = rawSection?.replaceAll("%20", "-");
+  const pathname = `/${collection.slug}/${page.slug}${section ? `/${section}` : ""}`;
+  return { collection, page, section, pathname };
 }
 
 function CollectionMark({ logo, slug }: { logo?: string; slug: string }) {
@@ -244,8 +244,7 @@ function Search() {
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && results[0]) {
-                location.hash = href(results[0].slug, results[0].site.slug);
-                dialog.current?.close();
+                dialog.current?.querySelector("a")?.click();
               }
             }}
           />
@@ -295,21 +294,55 @@ function App() {
   const drawer = useRef<HTMLDialogElement>(null);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
-    const navigate = () => {
+    function navigate() {
       setRoute(currentRoute());
-      main.current?.focus({ preventScroll: true });
-    };
-    window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
-  }, []);
-  useLayoutEffect(() => {
-    if (!location.hash || location.hash === "#/" || /^#\/components\/?$/.test(location.hash)) {
-      history.replaceState(history.state, "", dashboardHref);
     }
-    const target = route.section ? document.getElementById(route.section) : null;
-    if (target?.hasAttribute("data-section")) target.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [route]);
+    function follow(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="/"]');
+      if (
+        !link ||
+        link.target ||
+        link.hasAttribute("download") ||
+        link.origin !== location.origin ||
+        !collections.some(({ slug }) => link.pathname.startsWith(`/${slug}/`))
+      )
+        return;
+      event.preventDefault();
+      if (link.href !== location.href) history.pushState(null, "", link.href);
+      navigate();
+    }
+    document.addEventListener("click", follow);
+    window.addEventListener("popstate", navigate);
+    return () => {
+      document.removeEventListener("click", follow);
+      window.removeEventListener("popstate", navigate);
+    };
+  }, []);
+  const previous = useRef(route);
+  useLayoutEffect(() => {
+    if (location.pathname !== route.pathname || location.hash.startsWith("#/")) {
+      history.replaceState(history.state, "", route.pathname + location.search);
+    }
+    const switchingDesign =
+      previous.current.page === page &&
+      page.slug === "playground" &&
+      previous.current.collection !== collection &&
+      !route.section;
+    if (previous.current !== route && !switchingDesign)
+      main.current?.focus({ preventScroll: true });
+    previous.current = route;
+    if (!switchingDesign && !route.section) window.scrollTo(0, 0);
+  }, [route, page, collection]);
   useEffect(() => {
     const current = document.querySelector("aside [aria-current=page]");
     if (
@@ -391,9 +424,11 @@ function App() {
             <Sidebar active={page.slug} />
           </aside>
           <main data-collection={collection.slug} ref={main} tabIndex={-1}>
-            <Suspense fallback={<p role="status">Loading…</p>}>
-              {"Page" in page ? <page.Page /> : <Detail item={page} key={page.slug} />}
-            </Suspense>
+            <SectionContext.Provider value={route.section}>
+              <Suspense fallback={<p role="status">Loading…</p>}>
+                {"Page" in page ? <page.Page /> : <Detail item={page} key={page.slug} />}
+              </Suspense>
+            </SectionContext.Provider>
             <footer>
               {collection.slug === "id"
                 ? "Original idiom components · MIT licensed"

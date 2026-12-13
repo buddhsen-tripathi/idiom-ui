@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 import { useDocs } from "./collection";
 import { Icon } from "./icon";
 
@@ -66,20 +66,22 @@ export function PageTitle({ title, section = "Overview" }: { title: string; sect
   );
 }
 
+export const SectionContext = createContext<string | undefined>(undefined);
+
 export function Outline({ slug }: { slug: string }) {
   const { href } = useDocs();
   const [sections, setSections] = useState<HTMLElement[]>([]);
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState("");
+  const section = useContext(SectionContext);
   useLayoutEffect(() => {
     const targets = [...document.querySelectorAll<HTMLElement>(".page [data-section]")];
     const reversed = [...targets].reverse();
     setSections(targets);
+    const selected = targets.find((target) => target.id === section);
     function update() {
       const bottom =
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-      const section = location.hash.split("/")[3]?.replaceAll("%20", "-");
-      const selected = targets.find((target) => section === target.id);
       const current = reversed.find((target) => target.getBoundingClientRect().top <= 136);
       if (bottom && selected && selected.getBoundingClientRect().top >= 90) {
         setActive(selected.id);
@@ -89,16 +91,15 @@ export function Outline({ slug }: { slug: string }) {
         );
       }
     }
+    selected?.scrollIntoView();
     update();
-    window.addEventListener("hashchange", update);
     window.addEventListener("scroll", update);
     window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener("hashchange", update);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [section]);
   return (
     <nav className="page-outline" aria-label="On this page">
       <div>
@@ -118,9 +119,7 @@ export function Outline({ slug }: { slug: string }) {
           onClick={(event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             setExpanded(false);
-            if (location.hash === event.currentTarget.hash) {
-              requestAnimationFrame(() => section.scrollIntoView());
-            }
+            if (location.pathname === event.currentTarget.pathname) section.scrollIntoView();
           }}
         >
           {section.dataset.section || section.textContent}

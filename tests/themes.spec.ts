@@ -2,22 +2,22 @@ import { expect, test } from "@playwright/test";
 import { audit } from "./accessibility";
 
 test("the default collection ignores host variables until explicitly themed", async ({ page }) => {
-  await page.goto("/#/cf/button");
+  await page.goto("/cf/button");
   await page.addStyleTag({ content: ":root {--primary: red; --radius: 22px; --card: yellow; }" });
   const button = page.getByRole("button", { name: "Save changes" });
   await expect(button).toHaveCSS("background-color", "rgb(7, 92, 207)");
   await expect(button).toHaveCSS("border-radius", "9px");
-  await page.goto("/#/vc/button");
+  await page.goto("/vc/button");
   const deploy = page.getByRole("button", { name: "Deploy", exact: true });
   await expect(deploy).toHaveCSS("background-color", "rgb(23, 23, 23)");
   await expect(deploy).toHaveCSS("border-radius", "6px");
 });
 
 test("custom CSS follows navigation, mode and portals and can be removed", async ({ page }) => {
-  await page.goto("/#/cf/button");
+  await page.goto("/cf/button");
   await page.getByRole("button", { name: /Browse themes/ }).press("Enter");
   await page.getByRole("link", { name: "Theme settings" }).press("Enter");
-  await expect(page).toHaveURL(/#\/cf\/theming\/custom-theme$/);
+  await expect(page).toHaveURL(/\/cf\/theming\/custom-theme$/);
   await page.getByText("Import CSS or JSON").click();
   const editor = page.getByLabel("Theme CSS or JSON");
   await editor.fill(`@layer base {
@@ -38,7 +38,7 @@ test("custom CSS follows navigation, mode and portals and can be removed", async
     "rgb(18, 52, 86)",
   );
   await expect(page.locator(".theme-demo > div")).toHaveCSS("color", "rgb(39, 39, 39)");
-  await page.goto("/#/cf/button");
+  await page.goto("/cf/button");
   await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
     "border-radius",
     "11px",
@@ -52,12 +52,12 @@ test("custom CSS follows navigation, mode and portals and can be removed", async
   await expect(button).toHaveCSS("background-color", "rgb(196, 181, 253)");
   await expect(button).toHaveCSS("color", "rgb(24, 24, 27)");
   for (const site of ["cf", "vc"]) {
-    await page.goto(`/#/${site}/dialog`);
+    await page.goto(`/${site}/dialog`);
     await page.getByRole("button", { name: "Open dialog" }).click();
     await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(53, 38, 83)");
     await page.keyboard.press("Escape");
   }
-  await page.goto("/#/vc/theming");
+  await page.goto("/vc/theming");
   await page.getByText("Import CSS or JSON").click();
   await page.getByRole("button", { name: "Reset to default" }).click();
   await page.reload();
@@ -77,7 +77,7 @@ test("theme JSON exports only supported variables, never pasted rules or URLs", 
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/#/cf/theming");
+  await page.goto("/cf/theming");
   await page.getByText("Import CSS or JSON").click();
   const editor = page.getByLabel("Theme CSS or JSON");
   const apply = page.getByRole("button", { name: "Apply theme" });
@@ -127,7 +127,7 @@ test("example theme and its install snippet fit a phone and pass axe in both mod
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 820 });
-  await page.goto("/#/vc/theming");
+  await page.goto("/vc/theming");
   await page.getByText("Import CSS or JSON").click();
   await page.getByRole("button", { name: "Load example" }).click();
   await page.getByRole("button", { name: "Apply theme" }).click();
@@ -151,7 +151,7 @@ test("browse, preview, dismiss and apply a bundled theme without leaving the com
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.route("https://tweakcn.com/**", (route) => route.abort());
-  await page.goto("/#/cf/input");
+  await page.goto("/cf/input");
   const domain = page.getByRole("textbox", { name: "Domain name" });
   await domain.fill("preserve.example");
   const open = page.getByRole("button", { name: /Browse themes/ });
@@ -170,12 +170,12 @@ test("browse, preview, dismiss and apply a bundled theme without leaving the com
   await violet.click();
   await expect(panel).toBeHidden();
   await expect(open).toHaveAccessibleName(/Violet Bloom/);
-  await expect(page).toHaveURL(/#\/cf\/input$/);
+  await expect(page).toHaveURL(/\/cf\/input$/);
   await expect(domain).toHaveValue("preserve.example");
   await expect(domain).toHaveCSS("background-color", /oklch/);
   await page.reload();
   await expect(open).toHaveAccessibleName(/Violet Bloom/);
-  await page.goto("/#/vc/button");
+  await page.goto("/vc/button");
   const deploy = page.getByRole("button", { name: "Deploy", exact: true });
   await expect(deploy).toHaveCSS("background-color", /oklch\(0.5393/);
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
@@ -192,7 +192,7 @@ test("browse, preview, dismiss and apply a bundled theme without leaving the com
 });
 
 test("keyboard users can search, preview with arrows and select with Enter", async ({ page }) => {
-  await page.goto("/#/cf/button");
+  await page.goto("/cf/button");
   const open = page.getByRole("button", { name: /Browse themes/ });
   await open.press("Enter");
   const search = page.getByRole("searchbox", { name: "Search themes" });
@@ -222,7 +222,7 @@ test("keyboard users can search, preview with arrows and select with Enter", asy
 
 test("theming page offers the same one-click presets before import", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/#/vc/theming");
+  await page.goto("/vc/theming");
   await expect(page.getByLabel("Theme CSS or JSON")).toBeHidden();
   await page.getByRole("button", { name: "Show all 45 themes" }).click();
   await expect(page.locator(".theme-tile")).toHaveCount(45);
@@ -247,11 +247,11 @@ test("theming page offers the same one-click presets before import", async ({ pa
 test("an imported palette remains selectable after trying a preset and reloading", async ({
   page,
 }) => {
-  await page.goto("/#/cf/theming");
+  await page.goto("/cf/theming");
   await page.getByText("Import CSS or JSON").click();
   await page.getByLabel("Theme CSS or JSON").fill(":root {--primary: #452661;}");
   await page.getByRole("button", { name: "Apply theme" }).click();
-  await page.goto("/#/cf/button");
+  await page.goto("/cf/button");
   const open = page.getByRole("button", { name: /Browse themes/ });
   await open.click();
   await page.getByRole("button", { name: "Nature", exact: true }).click();
@@ -267,7 +267,7 @@ test("an imported palette remains selectable after trying a preset and reloading
 
 test("contrast hints follow the mode without changing preset colors", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto("/#/cf/button");
+  await page.goto("/cf/button");
   const open = page.getByRole("button", { name: /Browse themes/ });
   await open.click();
   const panel = page.getByRole("dialog", { name: "Component themes" });

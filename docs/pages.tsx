@@ -91,7 +91,7 @@ export function Overview() {
               value={category}
               onChange={(event) => {
                 setCategory(event.target.value);
-                if (location.hash.split("/")[3]) {
+                if (location.pathname.split("/")[3]) {
                   history.replaceState(history.state, "", href("overview"));
                 }
               }}

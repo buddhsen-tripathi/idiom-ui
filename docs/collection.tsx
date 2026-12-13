@@ -311,7 +311,7 @@ export const CollectionContext = createContext(idiom);
 
 export function useDocs() {
   const collection = useContext(CollectionContext);
-  const href = (page: string, slug = collection.slug) => `#/${slug}/${page}`;
+  const href = (page: string, slug = collection.slug) => `/${slug}/${page}`;
   const endpoint = (slug: string) => `/r/${collection.slug}/${slug}.json`;
   const install = (slug: string) => `npx shadcn add ${location.origin}${endpoint(slug)}`;
   return { collection, components: collection.components, href, endpoint, install };

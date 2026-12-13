@@ -4,14 +4,14 @@ import { audit } from "./accessibility";
 test("the gallery filters by category and preserves the selection in list view", async ({
   page,
 }) => {
-  await page.goto("/#/cf/overview");
+  await page.goto("/cf/overview");
   await page.getByRole("combobox", { name: "Filter components" }).selectOption({ label: "Forms" });
   const main = page.getByRole("main");
   await expect(main.getByRole("article")).toHaveCount(15);
   await page.getByRole("button", { name: "List view" }).click();
   await expect(main.getByRole("article")).toHaveCount(15);
   await main.getByRole("link", { name: "TagInput" }).click();
-  await expect(page).toHaveURL(/#\/cf\/tag-input$/);
+  await expect(page).toHaveURL(/\/cf\/tag-input$/);
   const field = page.getByRole("textbox", { name: "Project tags" });
   await field.fill("assets");
   await field.press("Enter");
@@ -21,7 +21,7 @@ test("the gallery filters by category and preserves the selection in list view",
 });
 
 test("suggestions, drop-down actions and commands support keyboard selection", async ({ page }) => {
-  await page.goto("/#/cf/autocomplete");
+  await page.goto("/cf/autocomplete");
   const city = page.getByLabel("Find a city");
   await city.fill("Ber");
   await expect(page.getByRole("option", { name: "Berlin" })).toBeVisible();
@@ -39,7 +39,7 @@ test("suggestions, drop-down actions and commands support keyboard selection", a
   await city.fill("Par");
   await city.press("Tab");
   await expect(page.getByRole("listbox")).toHaveCount(0);
-  await page.goto("/#/cf/combobox");
+  await page.goto("/cf/combobox");
   const region = page.getByLabel("Data region");
   await region.fill("Asia");
   await expect(page.getByRole("option", { name: "Asia Pacific" })).toBeVisible();
@@ -54,7 +54,7 @@ test("suggestions, drop-down actions and commands support keyboard selection", a
   await region.press("Escape");
   await expect(region).toHaveValue("Europe");
   await expect(page.getByRole("listbox")).toHaveCount(0);
-  await page.goto("/#/cf/dropdown");
+  await page.goto("/cf/dropdown");
   await page.getByRole("button", { name: "Staging" }).press("ArrowDown");
   await expect(page.getByRole("menu")).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "Development" })).toBeFocused();
@@ -63,18 +63,18 @@ test("suggestions, drop-down actions and commands support keyboard selection", a
   await expect(page.getByRole("menuitem", { name: "Production" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Production" })).toBeFocused();
-  await page.goto("/#/cf/command-palette");
+  await page.goto("/cf/command-palette");
   await page.getByRole("button", { name: "Find a command" }).click();
   const search = page.getByRole("combobox", { name: "Search commands" });
   await audit(page);
   await search.press("ArrowDown");
   await search.press("Enter");
-  await expect(page).toHaveURL(/#\/cf\/command-palette$/);
+  await expect(page).toHaveURL(/\/cf\/command-palette$/);
   await expect(page.getByText("Environment · Staging", { exact: true })).toBeVisible();
 });
 
 test("toolbar roving focus and tab panel activation", async ({ page }) => {
-  await page.goto("/#/cf/toolbar");
+  await page.goto("/cf/toolbar");
   const day = page.getByRole("button", { name: "24h" });
   await expect(day).toHaveAttribute("aria-pressed", "true");
   await day.press("ArrowRight");
@@ -83,14 +83,14 @@ test("toolbar roving focus and tab panel activation", async ({ page }) => {
   await expect(page.getByText("Last 7d")).toBeVisible();
   await expect(day).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("button", { name: "7d" })).toHaveAttribute("aria-pressed", "true");
-  await page.goto("/#/cf/tabs");
+  await page.goto("/cf/tabs");
   await page.getByRole("tab", { name: "Requests" }).press("ArrowRight");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("tabpanel", { name: "Cached" })).toHaveText("18,103 cache hits");
 });
 
 test("popover, tooltip and layer dialog dismiss on Escape", async ({ page }) => {
-  await page.goto("/#/cf/popover");
+  await page.goto("/cf/popover");
   await page.getByRole("button", { name: "Cache details" }).click();
   const message = page.getByText("Cached assets expire after four hours.", { exact: true });
   await expect(message).toBeVisible();
@@ -98,13 +98,13 @@ test("popover, tooltip and layer dialog dismiss on Escape", async ({ page }) => 
   await page.keyboard.press("Escape");
   await expect(message).toHaveCount(0);
   await page.getByRole("heading", { level: 1 }).hover();
-  await page.goto("/#/cf/tooltip");
+  await page.goto("/cf/tooltip");
   await page.getByRole("button", { name: "What is TTL?" }).hover();
   await expect(page.getByRole("tooltip")).toBeVisible();
   await audit(page);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tooltip")).toHaveCount(0);
-  await page.goto("/#/cf/layer-dialog");
+  await page.goto("/cf/layer-dialog");
   const open = page.getByRole("button", { name: "Review settings" });
   await open.click();
   await expect(page.getByRole("dialog", { name: "Cache settings" })).toBeVisible();
@@ -114,7 +114,7 @@ test("popover, tooltip and layer dialog dismiss on Escape", async ({ page }) => 
 });
 
 test("destructive confirmation requires the exact name and resets on cancel", async ({ page }) => {
-  await page.goto("/#/cf/delete-resource");
+  await page.goto("/cf/delete-resource");
   const open = page.getByRole("button", { name: "Delete example" });
   await open.click();
   const dialog = page.getByRole("dialog");
@@ -132,7 +132,7 @@ test("destructive confirmation requires the exact name and resets on cancel", as
 });
 
 test("old collection routes resolve and new snippets use cf", async ({ page, request }) => {
-  await page.goto("/#/cloudflare/button");
+  await page.goto("/cloudflare/button");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Button");
   await expect(page.getByText(/npx shadcn add .*\/r\/cf\/button.json/)).toBeVisible();
   const legacy = await request.get("/r/cloudflare/button.json");
@@ -141,7 +141,7 @@ test("old collection routes resolve and new snippets use cf", async ({ page, req
 });
 
 test("switch retains a visible thumb in both states and responds to Space", async ({ page }) => {
-  await page.goto("/#/cf/switch");
+  await page.goto("/cf/switch");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   const control = page.getByRole("switch", { name: "Enable caching" });
   await expect(control).toBeChecked();
@@ -155,7 +155,7 @@ test("switch retains a visible thumb in both states and responds to Space", asyn
 });
 
 test("the time series stacks the metric above the plot on narrow screens", async ({ page }) => {
-  await page.goto("/#/cf/timeseries-chart");
+  await page.goto("/cf/timeseries-chart");
   const figure = page.getByRole("figure");
   await expect(figure).toBeVisible();
   const layout = () =>
@@ -175,7 +175,7 @@ for (const mode of ["light", "dark"]) {
     page,
   }) => {
     if (mode === "dark") await page.setViewportSize({ width: 360, height: 780 });
-    await page.goto("/#/cf/select");
+    await page.goto("/cf/select");
     if (mode === "dark") await page.getByRole("button", { name: "Switch to dark mode" }).click();
     const select = page.getByRole("combobox", { name: "Cache duration" });
     await select.press("Enter");
@@ -195,7 +195,7 @@ for (const mode of ["light", "dark"]) {
     await page.keyboard.press("Escape");
     await expect(select).toHaveText("4 hours");
 
-    await page.goto("/#/cf/date-picker");
+    await page.goto("/cf/date-picker");
     const trigger = page.getByRole("button", { name: /Start date/ });
     await trigger.press("Enter");
     const calendar = page.getByRole("dialog", { name: "Choose date" });
@@ -232,7 +232,7 @@ test("analytics ranges stage edits, convert times, and apply only on confirmatio
     viewport: { width: 1350, height: 1050 },
   });
   await page.clock.setFixedTime(new Date("2026-06-20T17:15:00Z"));
-  await page.goto("/#/cf/date-range-picker");
+  await page.goto("/cf/date-range-picker");
   const trigger = page.locator(".canvas").getByRole("button");
   await trigger.click();
   const panel = page.getByRole("dialog", { name: "Date range" });
@@ -280,7 +280,7 @@ test("analytics ranges stage edits, convert times, and apply only on confirmatio
 
 test("range picker fits a phone and accepts typed durations", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/#/cf/date-range-picker");
+  await page.goto("/cf/date-range-picker");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   const trigger = page.locator(".canvas").getByRole("button");
   await trigger.click();
@@ -293,7 +293,7 @@ test("range picker fits a phone and accepts typed durations", async ({ page }) =
 });
 
 test("page entry clamps, cancels and supports jumping to either boundary", async ({ page }) => {
-  await page.goto("/#/cf/pagination");
+  await page.goto("/cf/pagination");
   const input = page.getByRole("textbox", { name: "Page number" });
   await expect(input).toHaveValue("2");
   await input.fill("999");
@@ -314,7 +314,7 @@ test("page entry clamps, cancels and supports jumping to either boundary", async
 });
 
 test("command palette keeps pointer, keyboard and filtered results in sync", async ({ page }) => {
-  await page.goto("/#/cf/command-palette");
+  await page.goto("/cf/command-palette");
   const open = page.getByRole("button", { name: "Find a command" });
   await open.click();
   const input = page.getByRole("combobox", { name: "Search commands" });
@@ -337,18 +337,18 @@ test("command palette keeps pointer, keyboard and filtered results in sync", asy
 test("native controls, grouped actions and dismissible feedback update on keyboard use", async ({
   page,
 }) => {
-  await page.goto("/#/cf/button-group");
+  await page.goto("/cf/button-group");
   const day = page.getByRole("button", { name: "Day", exact: true });
   await day.press("Space");
   await expect(day).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Week" })).toHaveAttribute("aria-pressed", "false");
-  await page.goto("/#/cf/radio");
+  await page.goto("/cf/radio");
   await page.getByRole("radio", { name: "HTTPS" }).press("ArrowLeft");
   await expect(page.getByRole("radio", { name: "HTTP", exact: true })).toBeChecked();
-  await page.goto("/#/cf/slider");
+  await page.goto("/cf/slider");
   await page.getByRole("slider").press("ArrowRight");
   await expect(page.getByText("Threshold 66%")).toBeVisible();
-  await page.goto("/#/cf/toast");
+  await page.goto("/cf/toast");
   await page.getByRole("button", { name: "Dismiss notification" }).press("Enter");
   await page.getByRole("button", { name: "Show notification" }).press("Enter");
   await expect(page.getByText("Settings saved", { exact: true })).toBeVisible();
@@ -366,11 +366,11 @@ test("navigation examples change the preview without leaving the docs", async ({
       ["breadcrumbs", "Domains", "Open example.com"],
       ["resource-list", "Details for example.com", "DNS active · Full SSL"],
     ] as const) {
-      const path = `/#/cf/${route === "overview" ? "overview" : slug}`;
+      const path = `/cf/${route === "overview" ? "overview" : slug}`;
       await page.goto(path);
       const preview =
         route === "overview"
-          ? page.locator("article").filter({ has: page.locator(`a[href="#/cf/${slug}"]`) })
+          ? page.locator("article").filter({ has: page.locator(`a[href="/cf/${slug}"]`) })
           : page.locator("#preview");
       await preview.scrollIntoViewIfNeeded();
       await preview
