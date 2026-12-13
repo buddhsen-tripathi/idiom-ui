@@ -83,9 +83,9 @@ test("select preserves option values, disabled groups and the native form field"
   const select = screen.getByRole("combobox", { name: "Duration" });
   expect(select.classList.contains("custom")).toBe(true);
   await user.click(select);
-  expect(screen.getByRole("option", { name: "Three hours" }).getAttribute("aria-disabled")).toBe(
-    "true",
-  );
+  expect(
+    (await screen.findByRole("option", { name: "Three hours" })).getAttribute("aria-disabled"),
+  ).toBe("true");
   await user.click(screen.getByRole("option", { name: "Two hours" }));
   expect(ref.current?.value).toBe("b");
   expect(change).toHaveBeenCalledOnce();
