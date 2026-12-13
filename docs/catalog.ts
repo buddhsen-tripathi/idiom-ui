@@ -563,6 +563,20 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "activity-heatmap",
+    title: "ActivityHeatmap",
+    group: "Developer tools",
+    summary: "Inspect daily activity and its sources.",
+    description:
+      "Hover for a daily total. Select a day and open the breakdown to inspect its sources. Up and down move one day, left and right move one week. Pass consecutive UTC dates in YYYY-MM-DD order with nonnegative counts.",
+    props: [
+      ["days", "ActivityDay[]", "Required"],
+      ["label", "string", "Activity"],
+      ["onSelectDay", "(day) => void", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "deployment-timeline",
     title: "DeploymentTimeline",
     group: "Developer tools",

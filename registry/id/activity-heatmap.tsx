@@ -1,0 +1,155 @@
+"use client";
+import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
+import { cn } from "../lib/utils";
+import { Icon } from "./internal/icon";
+import "./theme.css";
+
+export type ActivityDay = { date: string; counts: Record<string, number> };
+export type ActivityHeatmapProps = ComponentPropsWithoutRef<"div"> & {
+  days: ActivityDay[];
+  label?: string;
+  onSelectDay?: (day: ActivityDay) => void;
+  disabled?: boolean;
+};
+const dateFormat = new Intl.DateTimeFormat("en", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+export const ActivityHeatmap = forwardRef<HTMLDivElement, ActivityHeatmapProps>(
+  function ActivityHeatmap(
+    { label = "Activity", days, onSelectDay, disabled, className, ...props },
+    ref,
+  ) {
+    const [selected, setSelected] = useState("");
+    const [hover, setHover] = useState("");
+    const values = days.map((day) => Object.values(day.counts).reduce((a, b) => a + b, 0));
+    const total = values.reduce((a, b) => a + b, 0);
+    const max = Math.max(1, ...values);
+    const index = days.findIndex((day) => day.date === selected);
+    const current = index < 0 ? days.length - 1 : index;
+    const day = days[current];
+    const hovered = days.findIndex((item) => item.date === hover);
+    const preview = hovered < 0 ? current : hovered;
+    const offset = days[0] ? (new Date(days[0].date).getUTCDay() + 6) % 7 : 0;
+    const columns = Math.ceil((offset + days.length) / 7);
+    const events = (count: number) =>
+      `${count.toLocaleString("en")} ${count === 1 ? "event" : "events"}`;
+    const summary = (i: number) =>
+      `${dateFormat.format(new Date(days[i]?.date ?? 0))} · ${events(values[i] ?? 0)}`;
+    function select(i: number) {
+      const next = days[i];
+      if (!next || disabled) return;
+      setSelected(next.date);
+      setHover("");
+      onSelectDay?.(next);
+    }
+    return (
+      <div ref={ref} className={cn("id-panel", className)} {...props}>
+        <div className="id-row">
+          <strong className="id-title">
+            <Icon name="calendar" />
+            {label}
+          </strong>
+          <span className="id-note tabular-nums">{events(total)}</span>
+        </div>
+        {day ? (
+          <>
+            <fieldset
+              aria-label={label}
+              className="grid min-w-0 grid-flow-col grid-rows-7 gap-y-1"
+              style={{
+                columnGap: `min(4px, ${20 / columns}%)`,
+                gridTemplateColumns: `repeat(${columns},minmax(0,1fr))`,
+              }}
+              onPointerLeave={() => setHover("")}
+            >
+              {days.map((item, i) => {
+                const amount = values[i] ?? 0;
+                const level = amount ? Math.ceil((4 * amount) / max) : 0;
+                return (
+                  <button
+                    type="button"
+                    key={item.date}
+                    className="id-day"
+                    data-level={level}
+                    style={{
+                      gridRow: ((i + offset) % 7) + 1,
+                      gridColumn: Math.floor((i + offset) / 7) + 1,
+                    }}
+                    disabled={disabled}
+                    aria-label={summary(i)}
+                    aria-pressed={current === i}
+                    tabIndex={current === i ? 0 : -1}
+                    onPointerEnter={() => !disabled && setHover(item.date)}
+                    onClick={() => select(i)}
+                    onKeyDown={(event) => {
+                      const next = {
+                        ArrowUp: i - 1,
+                        ArrowDown: i + 1,
+                        ArrowLeft: i - 7,
+                        ArrowRight: i + 7,
+                        Home: 0,
+                        End: days.length - 1,
+                      }[event.key];
+                      if (next === undefined) return;
+                      event.preventDefault();
+                      if (!days[next]) return;
+                      select(next);
+                      const button = event.currentTarget.parentElement?.children[next];
+                      if (button instanceof HTMLElement) button.focus({ preventScroll: true });
+                    }}
+                  />
+                );
+              })}
+            </fieldset>
+            <div className="id-row id-note">
+              <span className="mr-auto tabular-nums" role="status">
+                {summary(preview)}
+              </span>
+              <span className="flex items-center gap-1" aria-hidden="true">
+                Less
+                {[0, 1, 2, 3, 4].map((n) => (
+                  <span key={n} className="id-day size-2" data-level={n} />
+                ))}
+                More
+              </span>
+            </div>
+            <details className="border-t border-(--id-line) pt-3">
+              <summary className="id-row cursor-pointer list-none text-[13px] font-semibold">
+                Selected day by source
+                <span className="id-disclosure ml-auto">
+                  <Icon name="next" />
+                </span>
+              </summary>
+              <div key={day.date} className="id-change mt-2 grid gap-2">
+                {Object.entries(day.counts)
+                  .sort(([, a], [, b]) => b - a)
+                  .map(([source, count]) => (
+                    <div
+                      key={source}
+                      className="grid grid-cols-[1fr_2fr_auto] items-center gap-3 text-xs"
+                    >
+                      <span>{source}</span>
+                      <span className="overflow-hidden rounded-full bg-(--id-subtle)">
+                        <span
+                          className="block h-1 rounded-full bg-(--id-series)"
+                          style={{ width: `${(100 * count) / (values[current] || 1)}%` }}
+                        />
+                      </span>
+                      <span className="text-right tabular-nums">{count}</span>
+                    </div>
+                  ))}
+                {!Object.keys(day.counts).length && <p className="id-note">No events</p>}
+              </div>
+            </details>
+          </>
+        ) : (
+          <p className="id-note">No activity yet</p>
+        )}
+      </div>
+    );
+  },
+);

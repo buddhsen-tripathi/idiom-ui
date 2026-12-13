@@ -491,3 +491,40 @@
     }
   }
 }
+
+@layer components {
+  .id-day {
+    aspect-ratio: 1;
+    border-radius: min(4px, var(--id-radius));
+    background: var(--id-highlight);
+  }
+  button.id-day {
+    width: 100%;
+    min-height: 10px;
+    max-height: 20px;
+    cursor: pointer;
+  }
+  .id-day[data-level="1"] {
+    background: color-mix(in oklab, var(--id-series) 26%, var(--id-surface));
+  }
+  .id-day[data-level="2"] {
+    background: color-mix(in oklab, var(--id-series) 49%, var(--id-surface));
+  }
+  .id-day[data-level="3"] {
+    background: color-mix(in oklab, var(--id-series) 74%, var(--id-surface));
+  }
+  .id-day[data-level="4"] {
+    background: var(--id-series);
+  }
+  button.id-day:is(:enabled:hover, [aria-pressed="true"]) {
+    outline: 1px solid var(--id-fg);
+    outline-offset: 1px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .id-day {
+      transition:
+        background-color 180ms ease,
+        outline-color 130ms ease;
+    }
+  }
+}

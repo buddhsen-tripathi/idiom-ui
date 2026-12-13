@@ -4,6 +4,44 @@
   "homepage": "https://github.com/buddhsen-tripathi/idiom-ui",
   "items": [
     {
+      "name": "id-activity-heatmap",
+      "type": "registry:component",
+      "title": "ActivityHeatmap",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/activity-heatmap.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/activity-heatmap.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
       "name": "id-api-key-manager",
       "type": "registry:component",
       "title": "ApiKeyManager",
