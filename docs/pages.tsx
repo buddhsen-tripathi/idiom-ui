@@ -306,6 +306,11 @@ export function Detail({ item }: { item: ComponentDoc }) {
           Source.
         </p>
         <Snippet text={install(slug)} />
+        {collections.every((site) => site.components.some((item) => item.slug === slug)) && (
+          <p>
+            To change designs with one import, try the <a href={href("playground")}>playground</a>.
+          </p>
+        )}
         <InstallTheme />
         <h2 data-section="" id="usage">
           Usage
@@ -386,6 +391,9 @@ export function Installation() {
           <a href={href(example.slug)}>{example.title}</a>, run
         </p>
         <Snippet text={install(example.slug)} />
+        <p>
+          Open the <a href={href("playground")}>playground</a> to install all three designs.
+        </p>
         <InstallTheme />
         <p>
           The installer writes to your configured components directory. Each item includes the theme
@@ -445,6 +453,10 @@ export function Theming() {
           and corners across all collections. Switch between light and dark in the header. Your
           choice stays in this browser. Ratios flag primary button text contrast below 4.5:1 in the
           current mode.
+        </p>
+        <p>
+          <a href={href("playground")}>Open the playground</a> to switch designs and export a local
+          theme.
         </p>
         <ThemeBrowser />
         <ThemeEditor />

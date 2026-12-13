@@ -1605,3 +1605,167 @@ body:has(.directory-main) {
     padding-left: 36px;
   }
 }
+
+.studio-frame {
+  margin: 28px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 13px;
+  overflow: clip;
+}
+.studio-bar,
+.studio-row,
+.studio-export,
+.studio-bar nav,
+.studio-bar button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.studio-bar {
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.studio-bar nav {
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--faint);
+  gap: 2px;
+}
+.studio-bar :is(a, button),
+.studio-export button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--docs-secondary);
+  font-weight: 550;
+  font-size: 13px;
+}
+.studio-bar a[aria-current],
+.studio-export button,
+.studio-bar button {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 3px #0001;
+}
+.studio-bar a:hover,
+.studio-bar button:hover,
+.studio-export button:hover {
+  background: var(--active);
+}
+.studio-bar button span:first-child {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+}
+.studio-stage {
+  padding: 32px clamp(12px, 3vw, 32px);
+}
+.studio-tools {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--docs-secondary);
+}
+.studio-row strong {
+  margin-right: auto;
+  color: var(--ink);
+}
+.studio-row button,
+.studio-file,
+.studio summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.studio-row button:hover,
+.studio-file:hover,
+.studio summary:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.studio-file,
+.studio-swatches span {
+  position: relative;
+}
+.studio-file input,
+.studio-swatches input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.studio-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.studio-swatches label {
+  font:
+    12px / 1.4 "DM Sans Variable",
+    sans-serif;
+  color: var(--docs-secondary);
+}
+.studio-swatches span {
+  display: block;
+  height: 30px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #8885;
+  margin-bottom: 5px;
+}
+.studio-file:focus-within,
+.studio-swatches span:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.studio-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.studio-options select {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  margin-top: 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+.studio-export {
+  margin: 16px 1px;
+}
+.studio-export button:first-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+.studio details {
+  font-size: 13px;
+}
+.studio summary {
+  width: fit-content;
+  list-style: revert;
+}
+@media (max-width: 650px) {
+  .studio-swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-bar :is(a, button) {
+    padding: 6px 8px;
+  }
+  .studio-tools {
+    padding: 14px;
+  }
+  .studio-stage {
+    padding: 16px 10px;
+  }
+}

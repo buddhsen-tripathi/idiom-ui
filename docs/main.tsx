@@ -1,6 +1,6 @@
 import "@fontsource-variable/dm-sans/index.css";
 import "./styles.css";
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CollectionContext, collections, useDocs } from "./collection";
 import { PreviewTheme } from "./custom-theme";
@@ -10,11 +10,13 @@ import { Detail, Installation, Overview, Theming } from "./pages";
 import { searchDocs } from "./search";
 import { ThemePicker } from "./theme-picker";
 
+const Playground = lazy(() => import("./playground"));
 const dashboardHref = "#/id/overview";
 const directoryHref = "#/components";
 const repo = "https://github.com/buddhsen-tripathi/kumo-ui";
 const guides = [
   { slug: "overview", title: "Components", Page: Overview },
+  { slug: "playground", title: "Playground", Page: Playground },
   { slug: "installation", title: "Installation", Page: Installation },
   { slug: "theming", title: "Theming", Page: Theming },
 ] as const;
@@ -329,8 +331,11 @@ function App() {
     setMode(dark ? "light" : "dark");
   }
   return (
-    <PreviewTheme dark={dark} scoped={false}>
-      <CollectionContext.Provider value={collection} key={collection.slug}>
+    <PreviewTheme dark={dark} scoped={page.slug === "playground"}>
+      <CollectionContext.Provider
+        value={collection}
+        key={page.slug === "playground" ? "playground" : collection.slug}
+      >
         <header className={directory ? "directory-header" : undefined}>
           <div className="topbar">
             <button
