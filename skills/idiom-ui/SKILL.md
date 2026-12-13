@@ -17,7 +17,7 @@ If a collection lacks a requested component, explain the closest available optio
 ## Component slugs
 
 - All collections share badge, button, card, checkbox, dialog, dropdown, input, input-area, radio, switch, table, tabs.
-- Idiom (`id`) also has activity-heatmap, api-key-manager, date-range-picker, deployment-timeline, environment-editor, filter-builder, inline-edit, parallel-run, task-checklist.
+- Idiom (`id`) also has activity-heatmap, api-key-manager, date-range-picker, deployment-timeline, environment-editor, filter-builder, inline-edit, member-access, parallel-run, task-checklist.
 - Cloudflare (`cf`) also has autocomplete, banner, breadcrumbs, button-group, chart, clipboard-text, code-highlighted, collapsible, combobox, command-palette, date-picker, date-range-picker, delete-resource, empty, field, inline-copy-text, input-group, layer-card, layer-dialog, loader, meter, pagination, popover, resource-list, sankey-chart, select, sensitive-input, sidebar, skeleton-line, slider, table-of-contents, tag-input, timeseries-chart, toast, toolbar, tooltip.
 - Vercel (`vc`) has the shared controls.
 

@@ -3,6 +3,8 @@ const paths = {
     "M5 4v12q0 3 3 3h6M5 5h9M5 12h9M19 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
   "activity-heatmap": "M4 4h16v16H4ZM4 10h16M4 15h16M10 4v16M15 4v16",
   "task-checklist": "m3 6 2 2 3-4m-5 9 2 2 3-4M12 6h9m-9 7h9M3 20h18",
+  "member-access":
+    "M15 20v-2q0-4-6-4t-6 4v2M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm4-3q5 3 0 6m1 4q4 1 4 5",
   link: "M10 8l3-3a5 5 0 0 1 7 7l-3 3m-3 1-3 3a5 5 0 0 1-7-7l3-3m1 9 8-8",
   "deployment-timeline":
     "M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9",

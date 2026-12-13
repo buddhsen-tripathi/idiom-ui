@@ -1,4 +1,6 @@
 const paths = {
+  people: "M15 20v-2q0-4-6-4t-6 4v2M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm4-3q5 3 0 6m1 4q4 1 4 5",
+  lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3",
   check: "m5 12 4 4L19 6",
   close: "M6 6l12 12M6 18 18 6",
   edit: "m4 16 12-12 4 4-12 12H4Zm10-10 4 4",

@@ -638,6 +638,20 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "member-access",
+    title: "MemberAccess",
+    group: "Collaboration",
+    summary: "Review role changes before saving them together.",
+    description:
+      "Edit a member's role, then discard or save the changes. Locked roles stay read-only. The demo keeps changes in memory. In your app, authorize updates on the server and refresh members when saving succeeds.",
+    props: [
+      ["members", "Member[]", "Required"],
+      ["roles", "string[]", "Required"],
+      ["onSave", "(changes: RoleChange[]) => void | Promise<void>", "Required"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "filter-builder",
     title: "FilterBuilder",
     group: "Interactions",

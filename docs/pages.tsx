@@ -283,7 +283,7 @@ export function Detail({ item }: { item: ComponentDoc }) {
           )}
         </div>
         {collection.slug === "id" &&
-          (slug === "filter-builder" || slug === "environment-editor") && (
+          ["filter-builder", "environment-editor", "member-access"].includes(slug) && (
             <p>
               Built with <a href={href("dropdown")}>Dropdown</a>. The install command includes its
               source.
@@ -291,7 +291,8 @@ export function Detail({ item }: { item: ComponentDoc }) {
           )}
         {collection.slug === "id" && slug === "dropdown" && (
           <p>
-            See it in <a href={href("filter-builder")}>FilterBuilder</a> and{" "}
+            See it in <a href={href("filter-builder")}>FilterBuilder</a>,{" "}
+            <a href={href("member-access")}>MemberAccess</a> and{" "}
             <a href={href("environment-editor")}>EnvironmentEditor</a>.
           </p>
         )}

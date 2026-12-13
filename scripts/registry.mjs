@@ -12,6 +12,7 @@ const outputs = new Map();
 const names = new Set();
 const supportingFiles = new Map([
   ["id/environment-editor.tsx", ["id/dropdown.tsx"]],
+  ["id/member-access.tsx", ["id/dropdown.tsx"]],
   ["id/task-checklist.tsx", ["id/checkbox.tsx"]],
   ["id/filter-builder.tsx", ["id/dropdown.tsx"]],
   ["cf/date-picker.tsx", ["cf/internal/calendar.tsx"]],
