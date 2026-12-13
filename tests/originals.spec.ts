@@ -184,6 +184,14 @@ test("original theme selection is separate from installation and searchable by o
     await expect(css).toContainText(".dark");
     await audit(page);
     await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    const edit = page.getByRole("button", { name: /Edit Workspace name/ }).locator(".id-action");
+    expect(
+      await edit.evaluate(
+        (label) =>
+          getComputedStyle(label).color ===
+          getComputedStyle(label.parentElement as HTMLElement).color,
+      ),
+    ).toBe(true);
     await audit(page);
     await page.getByRole("button", { name: "Switch to light mode" }).click();
   }

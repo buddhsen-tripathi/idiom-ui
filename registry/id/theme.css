@@ -304,6 +304,10 @@
       color 150ms ease,
       opacity 130ms ease;
   }
+  .id-action {
+    transition-property: background-color, opacity;
+    transition-duration: 150ms, 130ms;
+  }
   .id-action:enabled:active,
   .id-solid:enabled:active {
     opacity: 0.8;
