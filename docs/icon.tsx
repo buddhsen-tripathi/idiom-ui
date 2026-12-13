@@ -83,6 +83,7 @@ const paths = {
   menu: "M3 6h18M3 12h18M3 18h18",
   close: "M6 6l12 12M18 6 6 18",
   list: "M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
   copy: "M9 9h11v12H9zM5 15H4V3h11v2",
   check: "M4 12l5 5L20 6",
   plus: "M12 5v14M5 12h14",

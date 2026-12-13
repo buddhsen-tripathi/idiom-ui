@@ -1,5 +1,6 @@
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
 import { CodeHighlighted } from "../registry/cf/code-highlighted";
+import skill from "../skills/idiom-ui/SKILL.md?raw";
 import { type ComponentDoc, collections, useDocs } from "./collection";
 
 import cliConfig from "./components.json?raw";
@@ -358,6 +359,45 @@ export function Detail({ item }: { item: ComponentDoc }) {
   );
 }
 
+const instructions = skill.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();
+
+function AgentSkill() {
+  const { copy, feedback } = useCopy();
+  const preview = useRef<HTMLDetailsElement>(null);
+  return (
+    <>
+      <h2 data-section="" id="ai-skill">
+        AI skill
+      </h2>
+      <p>
+        Paste these instructions into a chat before describing your UI, or save the file as{" "}
+        <code>idiom-ui/SKILL.md</code> in your agent’s skills folder.
+      </p>
+      <div className="file-actions">
+        <button
+          type="button"
+          onClick={async () => {
+            const copied = await copy(instructions);
+            if (!copied && preview.current) preview.current.open = true;
+          }}
+        >
+          <Icon name={feedback === "Copied" ? "check" : "copy"} size={14} />
+          Copy for chat
+        </button>
+        <a href="/SKILL.md" download="SKILL.md">
+          <Icon name="download" size={14} />
+          Download SKILL.md
+        </a>
+        <span role="status">{feedback}</span>
+      </div>
+      <details ref={preview} className="skill-preview">
+        <summary>Preview instructions</summary>
+        <pre>{instructions}</pre>
+      </details>
+    </>
+  );
+}
+
 export function Installation() {
   const { collection, href, install } = useDocs();
   const example = collection.components.find(
@@ -373,6 +413,7 @@ export function Installation() {
           idiom gives you the React source to edit in your own project. Start with React 19,
           TypeScript and Tailwind CSS v4.
         </p>
+        <AgentSkill />
         <h2 data-section="" id="install-with-the-cli">
           Install with the CLI
         </h2>

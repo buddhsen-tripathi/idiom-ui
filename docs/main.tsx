@@ -179,10 +179,16 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
   );
 }
 
+const searchKeywords: Record<string, string> = {
+  theming: "themes",
+  "installation/ai-skill": "agent chat SKILL.md",
+};
+
 function Search() {
   const { collection, href } = useDocs();
   const navigation = [
     ...guides.map((guide) => ({ ...guide, site: collection })),
+    { slug: "installation/ai-skill", title: "AI skill", site: collection },
     ...[collection, ...collections.filter((site) => site !== collection)].flatMap((site) =>
       site.components.map((item) => ({ ...item, site })),
     ),
@@ -191,7 +197,7 @@ function Search() {
   const [query, setQuery] = useState("");
   const matches = searchDocs(query);
   const results = navigation.filter((item) =>
-    matches(item.title, item.site, item.slug === "theming" ? "themes" : ""),
+    matches(item.title, item.site, searchKeywords[item.slug]),
   );
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {

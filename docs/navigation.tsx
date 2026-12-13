@@ -13,8 +13,10 @@ export function useCopy() {
     try {
       await navigator.clipboard.writeText(text);
       setFeedback(success);
+      return true;
     } catch {
       setFeedback("Select and copy manually");
+      return false;
     }
   }
   return { copy, feedback };

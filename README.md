@@ -4,6 +4,18 @@ React components for dashboards and developer tools. Try the same form in three 
 
 [Browse components](https://idiom.buddhsen.com/id/overview) · [Open the playground](https://idiom.buddhsen.com/cf/playground) · [Installation guide](https://idiom.buddhsen.com/id/installation)
 
+## Use with an AI agent
+
+[Copy instructions for chat](https://idiom.buddhsen.com/id/installation/ai-skill) or [download SKILL.md](https://idiom.buddhsen.com/SKILL.md). Paste the instructions into a conversation or your project’s custom instructions, then describe the UI you want.
+
+> Build a project settings form with Idiom’s Vercel controls. Use our existing colors and keep the design switchable.
+
+For agents that support [Skills CLI](https://github.com/vercel-labs/skills), install the [Idiom skill](skills/idiom-ui/SKILL.md) from the repository.
+
+```sh
+npx skills add buddhsen-tripathi/idiom-ui --skill idiom-ui
+```
+
 ## Start with one component
 
 Use React 19, TypeScript and Tailwind CSS v4. The shadcn CLI copies source files into your project. There is no idiom runtime or dependency on shadcn/ui components.

@@ -1471,7 +1471,7 @@ main[data-collection="id"] .semantic-demo {
 }
 .studio-bar,
 .studio-row,
-.studio-export,
+.file-actions,
 .studio-bar nav,
 .studio-bar button {
   display: flex;
@@ -1491,7 +1491,7 @@ main[data-collection="id"] .semantic-demo {
   gap: 2px;
 }
 .studio-bar :is(a, button),
-.studio-export button {
+.file-actions :is(a, button) {
   padding: 6px 12px;
   border-radius: 6px;
   color: var(--docs-secondary);
@@ -1499,7 +1499,7 @@ main[data-collection="id"] .semantic-demo {
   font-size: 13px;
 }
 .studio-bar a[aria-current],
-.studio-export button,
+.file-actions :is(a, button),
 .studio-bar button {
   background: var(--paper);
   color: var(--ink);
@@ -1509,7 +1509,7 @@ main[data-collection="id"] .semantic-demo {
 }
 .studio-bar a:hover,
 .studio-bar button:hover,
-.studio-export button:hover {
+.file-actions :is(a, button):hover {
   background: var(--active);
 }
 .studio-bar button span:first-child {
@@ -1598,10 +1598,35 @@ main[data-collection="id"] .semantic-demo {
   border-radius: 7px;
   padding: 6px 8px;
 }
-.studio-export {
+.file-actions {
   margin: 16px 1px;
+  font-size: 13px;
 }
-.studio-export button:first-child {
+.file-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+.skill-preview {
+  font-size: 13px;
+}
+.skill-preview summary {
+  width: fit-content;
+  list-style: revert;
+  cursor: pointer;
+  color: var(--docs-secondary);
+}
+.skill-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  padding: 16px;
+  background: var(--canvas);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.file-actions button:first-child {
   background: var(--ink);
   color: var(--paper);
 }

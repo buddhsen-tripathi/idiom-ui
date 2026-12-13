@@ -270,7 +270,7 @@ export default function Playground() {
           change the import to <code>cf</code>, <code>vc</code> or <code>id</code>.
         </p>
         <Snippet text={`import * as design from "./${site}/index";`} />
-        <div className="studio-export">
+        <div className="file-actions">
           <button type="button" onClick={download}>
             Download ui.tsx
           </button>

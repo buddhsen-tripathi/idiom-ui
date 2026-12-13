@@ -342,3 +342,46 @@ test("legacy deep links and copied paths stay on the requested design", async ({
   await page.reload();
   await expect(page.locator("#install")).toBeInViewport();
 });
+
+test("agent instructions copy as chat text and download as a complete skill", async ({
+  context,
+  page,
+  request,
+}) => {
+  const { readFile } = await import("node:fs/promises");
+  const file = await readFile("skills/idiom-ui/SKILL.md", "utf8");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/vc/button");
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("textbox", { name: "Find a page" });
+  await search.fill("ai agent");
+  await search.press("Enter");
+  await expect(page).toHaveURL("/vc/installation/ai-skill");
+  await expect(page.getByRole("heading", { name: "AI skill" })).toBeInViewport();
+  await page.getByRole("button", { name: "Copy for chat" }).press("Enter");
+  const body = file.slice(file.indexOf("# Build")).trim();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(body);
+  const pending = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download SKILL.md" }).click();
+  const downloaded = await pending;
+  expect(downloaded.suggestedFilename()).toBe("SKILL.md");
+  expect(await readFile(await downloaded.path(), "utf8")).toBe(file);
+  expect(await (await request.get("/SKILL.md")).text()).toBe(file);
+});
+
+test("when clipboard access fails the agent instructions are selectable on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.goto("/id/installation/ai-skill");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await page.getByRole("button", { name: "Copy for chat" }).click();
+  const preview = page.locator(".skill-preview pre");
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("/r/cf/button.json");
+  expect(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await audit(page);
+});
