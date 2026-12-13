@@ -546,6 +546,23 @@ export const catalog: Omit<ComponentDoc, "Preview" | "usage">[] = [
 
 export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
   {
+    slug: "parallel-run",
+    title: "ParallelRun",
+    group: "Developer tools",
+    summary: "Follow concurrent tasks and retry a failed check.",
+    description:
+      "Open a check to inspect its output. Retry the failed task or start another run and stop it midway. Supply a stable ID for each task and update its state as results arrive.",
+    props: [
+      ["label", "string", "Required"],
+      ["tasks", "RunTask[]", "Required"],
+      ["elapsed", "string", "—"],
+      ["onRetry", "(task) => void", "—"],
+      ["onStop", "() => void", "—"],
+      ["children", "ReactNode", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "deployment-timeline",
     title: "DeploymentTimeline",
     group: "Developer tools",
