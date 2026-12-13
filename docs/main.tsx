@@ -13,7 +13,7 @@ import { ThemePicker } from "./theme-picker";
 const Playground = lazy(() => import("./playground"));
 const dashboardHref = "#/id/overview";
 const directoryHref = "#/components";
-const repo = "https://github.com/buddhsen-tripathi/kumo-ui";
+const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
 const guides = [
   { slug: "overview", title: "Components", Page: Overview },
   { slug: "playground", title: "Playground", Page: Playground },
@@ -141,7 +141,11 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
                 {option === collection && <Icon name="check" size={16} />}
               </a>
             ))}
-            <a href={`${repo}/issues/new?template=collection.md`}>
+            <a
+              href={`${repo}/issues/new?template=collection.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Request a collection <Icon name="external" size={14} />
             </a>
           </div>
@@ -372,7 +376,7 @@ function App() {
               </svg>
               <Search />
               <ThemePicker mode={mode} setMode={setMode} />
-              <a href={repo} className="github">
+              <a href={repo} className="github" target="_blank" rel="noopener noreferrer">
                 GitHub <Icon name="external" size={15} />
               </a>
               <button

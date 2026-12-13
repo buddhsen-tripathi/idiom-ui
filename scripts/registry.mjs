@@ -5,7 +5,7 @@ import collections from "../collections.json" with { type: "json" };
 const manifest = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "idiom",
-  homepage: "https://github.com/buddhsen-tripathi/kumo-ui",
+  homepage: "https://github.com/buddhsen-tripathi/idiom-ui",
   items: [],
 };
 const outputs = new Map();

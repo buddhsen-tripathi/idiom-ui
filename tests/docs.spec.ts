@@ -4,6 +4,25 @@ import registry from "../registry.json" with { type: "json" };
 import { audit } from "./accessibility";
 
 test.describe.configure({ mode: "parallel" });
+
+test("GitHub navigation opens a new tab and keeps the docs open", async ({ page, context }) => {
+  const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
+  await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
+  await page.goto("/#/id/overview");
+  const tab = page.waitForEvent("popup");
+  await page.getByRole("link", { name: "GitHub" }).press("Enter");
+  const github = await tab;
+  await expect(github).toHaveURL(repo);
+  expect(await github.evaluate(() => window.opener)).toBeNull();
+  await github.close();
+  await expect(page).toHaveURL("/#/id/overview");
+
+  await page.getByRole("button", { name: /Switch collection/ }).click();
+  const request = page.getByRole("link", { name: "Request a collection" });
+  await expect(request).toHaveAttribute("href", `${repo}/issues/new?template=collection.md`);
+  await expect(request).toHaveAttribute("target", "_blank");
+});
+
 for (const site of Object.keys(collections)) {
   const items = registry.items.filter((item) => item.name.startsWith(`${site}-`));
   for (const theme of ["light", "dark"]) {
