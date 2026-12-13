@@ -1,6 +1,6 @@
 # Contributing to idiom
 
-Use the [local setup](README.md#run-the-docs-and-registry) to preview changes. Keep each contribution focused. Include the problem, the visible or behavioral change and the checks you ran.
+Use the [local setup](README.md#run-locally) to preview changes. Keep each contribution focused. Include the problem, the visible or behavioral change and the checks you ran.
 
 ## Design and ownership
 
@@ -39,4 +39,4 @@ pnpm build
 pnpm test:e2e
 ```
 
-For registry changes, run `npx shadcn registry validate` in the repository as an extra compatibility check. Test an install from the local server in a fresh Tailwind v4 app using the [README instructions](README.md#add-a-component-to-your-app). Build the app and check both themes. Never commit generated `public/r/` items, build output or test traces.
+For registry changes, run `npx shadcn registry validate` in the repository as an extra compatibility check. Test an install from the local server in a fresh Tailwind v4 app using the [README instructions](README.md#start-with-one-component). Build the app and check both themes. Never commit generated `public/r/` items, build output or test traces.
