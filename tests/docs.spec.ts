@@ -8,7 +8,12 @@ test.describe.configure({ mode: "parallel" });
 test("GitHub navigation opens a new tab and keeps the docs open", async ({ page, context }) => {
   const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
   await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
+  await context.route("https://api.github.com/repos/buddhsen-tripathi/idiom-ui", (route) =>
+    route.fulfill({ json: { stargazers_count: 1234 } }),
+  );
   await page.goto("/id/overview");
+  await expect(page.getByRole("link", { name: "GitHub 1.2K stars" })).toBeVisible();
+  await expect(page.locator(".github")).toHaveAttribute("title", "GitHub, 1234 stars");
   const tab = page.waitForEvent("popup");
   await page.getByRole("link", { name: "GitHub" }).press("Enter");
   const github = await tab;
@@ -21,6 +26,55 @@ test("GitHub navigation opens a new tab and keeps the docs open", async ({ page,
   const request = page.getByRole("link", { name: "Request a collection" });
   await expect(request).toHaveAttribute("href", `${repo}/issues/new?template=collection.md`);
   await expect(request).toHaveAttribute("target", "_blank");
+});
+
+test("the repository link survives unavailable star data on small phones", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.route("https://api.github.com/repos/**", (route) => route.fulfill({ status: 403 }));
+  await page.goto("/vc/playground");
+  const link = page.getByRole("link", { name: /GitHub/ });
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await expect(link).toHaveAttribute("href", "https://github.com/buddhsen-tripathi/idiom-ui");
+  await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeInViewport({
+    ratio: 1,
+  });
+});
+
+test("maker credit clears the outline and stays below the content on phones", async ({
+  page,
+  context,
+}) => {
+  const url = "https://www.buddhsentripathi.com/";
+  await context.route(url, (route) => route.fulfill({ body: "Portfolio" }));
+  await page.setViewportSize({ width: 1131, height: 420 });
+  await page.goto("/cf/theming");
+  const credit = page.getByRole("link", { name: "Made by Buddhsen Tripathi" });
+  await expect(credit.locator("img")).toHaveAttribute(
+    "src",
+    "https://cdn.buddhsentripathi.com/assets/profpic2.jpg",
+  );
+  await expect(credit).toHaveCSS("position", "fixed");
+  await expect(credit).toBeInViewport({ ratio: 1 });
+  const outline = await page.getByRole("navigation", { name: "On this page" }).boundingBox();
+  const card = await credit.boundingBox();
+  if (!outline || !card) throw new Error("Missing outline or credit");
+  expect(outline.y + outline.height).toBeLessThan(card.y);
+  const opened = page.waitForEvent("popup");
+  await credit.press("Enter");
+  const portfolio = await opened;
+  await expect(portfolio).toHaveURL(url);
+  await portfolio.close();
+  await expect(page).toHaveURL("/cf/theming");
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/id/playground");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(credit.locator("img")).toHaveAttribute(
+    "src",
+    "https://cdn.buddhsentripathi.com/assets/profpic.jpg",
+  );
+  await expect(credit).toHaveCSS("position", "static");
+  await credit.scrollIntoViewIfNeeded();
+  await expect(credit).toBeInViewport({ ratio: 1 });
 });
 
 for (const site of Object.keys(collections)) {

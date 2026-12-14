@@ -12,7 +12,8 @@ import { ThemePicker } from "./theme-picker";
 
 const Playground = lazy(() => import("./playground"));
 const dashboardHref = "/id/overview";
-const repo = "https://github.com/buddhsen-tripathi/idiom-ui";
+const repository = "buddhsen-tripathi/idiom-ui";
+const repo = `https://github.com/${repository}`;
 const guides = [
   { slug: "overview", title: "Components", Page: Overview },
   { slug: "playground", title: "Playground", Page: Playground },
@@ -32,6 +33,55 @@ function currentRoute() {
   const section = rawSection?.replaceAll("%20", "-");
   const pathname = `/${collection.slug}/${page.slug}${section ? `/${section}` : ""}`;
   return { collection, page, section, pathname };
+}
+
+function GitHubLink() {
+  const [stars, setStars] = useState<number>();
+  const [iconFailed, setIconFailed] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`https://api.github.com/repos/${repository}`, {
+      signal: controller.signal,
+      referrerPolicy: "no-referrer",
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        const count = data?.stargazers_count;
+        if (Number.isSafeInteger(count) && count >= 0) setStars(count);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const unit = stars === 1 ? "star" : "stars";
+  return (
+    <a
+      href={repo}
+      className="github"
+      target="_blank"
+      rel="noopener noreferrer"
+      title={stars === undefined ? "Star on GitHub" : `GitHub, ${stars} ${unit}`}
+    >
+      {iconFailed ? (
+        "GitHub"
+      ) : (
+        <img
+          src="https://cdn.simpleicons.org/github/171717"
+          width="17"
+          height="17"
+          alt="GitHub"
+          referrerPolicy="no-referrer"
+          onError={() => setIconFailed(true)}
+        />
+      )}
+      <span>
+        <Icon name="star" size={14} />
+        {stars === undefined
+          ? "Star"
+          : stars.toLocaleString("en", { notation: "compact", maximumFractionDigits: 1 })}
+        {stars !== undefined && <span className="sr-only"> {unit}</span>}
+      </span>
+    </a>
+  );
 }
 
 function CollectionMark({ logo, slug }: { logo?: string; slug: string }) {
@@ -398,9 +448,7 @@ function App() {
               </svg>
               <Search />
               <ThemePicker mode={mode} setMode={setMode} />
-              <a href={repo} className="github" target="_blank" rel="noopener noreferrer">
-                GitHub <Icon name="external" size={15} />
-              </a>
+              <GitHubLink />
               <button
                 type="button"
                 className="icon-button theme"
@@ -444,6 +492,32 @@ function App() {
                   : `Idiom is independent. No affiliation with or endorsement by ${collection.title}.`}
               </footer>
             )}
+            <a
+              className="maker"
+              href="https://www.buddhsentripathi.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                key={dark ? "night" : "day"}
+                src={
+                  dark
+                    ? "https://cdn.buddhsentripathi.com/assets/profpic.jpg"
+                    : "https://cdn.buddhsentripathi.com/assets/profpic2.jpg"
+                }
+                alt=""
+                width="42"
+                height="44"
+                referrerPolicy="no-referrer"
+                onError={(event) => {
+                  event.currentTarget.hidden = true;
+                }}
+              />
+              <span>
+                Made by
+                <strong>Buddhsen Tripathi</strong>
+              </span>
+            </a>
           </main>
         </div>
       </CollectionContext.Provider>

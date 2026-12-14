@@ -139,11 +139,37 @@ svg {
   font-size: 11px;
 }
 .github {
-  gap: 4px;
-  padding-inline: 16px;
-  border-inline: 1px solid var(--line);
+  height: 32px;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding-inline: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  white-space: nowrap;
 }
-.github:hover,
+.dark .github img {
+  filter: invert(1);
+}
+.github > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.github svg {
+  fill: #ffbe46;
+  stroke: #b46b08;
+}
+.dark .github svg {
+  stroke: #ffce70;
+}
+.github:hover {
+  background: var(--faint);
+}
 .search:hover {
   color: var(--ink);
 }
@@ -342,7 +368,7 @@ main > footer {
   align-self: start;
   font-size: 12px;
   color: var(--quiet);
-  max-height: calc(100dvh - 112px);
+  max-height: calc(100dvh - 202px);
   overflow: auto;
   padding-left: 8px;
 }
@@ -613,6 +639,50 @@ main > footer {
   font-size: 13px;
   color: var(--quiet);
 }
+.maker {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  border-radius: 6px;
+  color: var(--quiet);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.maker img {
+  width: 42px;
+  height: 44px;
+  object-fit: cover;
+  border: 2px solid white;
+  border-bottom-width: 5px;
+  border-radius: 5px;
+  rotate: -6deg;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 2px 5px #0002;
+}
+.maker strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.maker:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-color: #e5551b;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .maker img {
+    transition: rotate 220ms ease-out;
+  }
+  .maker:is(:hover, :focus-visible) img {
+    rotate: 0deg;
+  }
+}
 dialog {
   color: var(--ink);
   background: var(--paper);
@@ -855,6 +925,11 @@ body:has(dialog[open]) {
   main {
     grid-template-columns: minmax(0, 1fr);
   }
+  .maker {
+    position: static;
+    justify-self: end;
+    margin: 24px 0;
+  }
   .page-outline {
     grid-column: 1;
     position: sticky;
@@ -963,7 +1038,8 @@ body:has(dialog[open]) {
     display: none;
   }
   .github {
-    padding-inline: 10px;
+    padding-inline: 6px;
+    gap: 6px;
   }
   .page-title h1 {
     font-size: 30px;
@@ -1210,9 +1286,25 @@ main[data-collection="id"] .semantic-demo {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (max-width: 395px) {
-  .github {
+@media (max-width: 350px) {
+  .topbar {
+    padding-inline: 5px;
+  }
+  .brand {
+    font-size: 17px;
+    padding-left: 2px;
+  }
+  .github:not(:has(img)) > span {
     display: none;
+  }
+  .github > span {
+    padding-left: 5px;
+    gap: 2px;
+  }
+}
+@media (max-width: 395px) {
+  .actions {
+    gap: 4px;
   }
   .theme-entry {
     padding-inline: 12px;
