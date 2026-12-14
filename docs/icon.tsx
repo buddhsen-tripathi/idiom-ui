@@ -1,5 +1,6 @@
 const paths = {
   "signature-card": "M3 20h18M4 16q6-14 8-11t-4 11q6-6 6-3t6-2",
+  "project-panel": "M3 4h18v16H3zM14 4v16m2-12h3m-3 4h3",
   "report-stack": "M3 3h18v12H3zM5 18h14M7 21h10M7 12V9m5 3V6m5 6V8",
   "parallel-run":
     "M5 4v12q0 3 3 3h6M5 5h9M5 12h9M19 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",

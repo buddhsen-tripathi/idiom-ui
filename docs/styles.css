@@ -1433,6 +1433,9 @@ main[data-collection="id"] .semantic-demo {
   background: var(--id-background);
   padding: 22px 12px;
 }
+[data-collection="id"] .example[data-component="project-panel"] .sample {
+  width: min(100%, 640px);
+}
 [data-collection="id"] .example .canvas {
   min-height: 300px;
 }

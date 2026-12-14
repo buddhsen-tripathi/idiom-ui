@@ -14,6 +14,7 @@ const supportingFiles = new Map([
   ["id/date-range-picker.tsx", ["id/checkbox.tsx"]],
   ["id/environment-editor.tsx", ["id/dropdown.tsx"]],
   ["id/member-access.tsx", ["id/dropdown.tsx"]],
+  ["id/project-panel.tsx", ["id/input.tsx"]],
   ["id/signature-card.tsx", ["id/button.tsx"]],
   ["id/task-checklist.tsx", ["id/checkbox.tsx"]],
   ["id/filter-builder.tsx", ["id/dropdown.tsx"]],

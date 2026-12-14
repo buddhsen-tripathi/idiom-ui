@@ -639,6 +639,23 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "project-panel",
+    title: "ProjectPanel",
+    group: "Collaboration",
+    summary: "Float or dock a searchable project panel.",
+    description:
+      "Drag the panel header to the right edge to dock it. Drag left to float it again, or use Dock and Float. On narrow screens the dock sits below the document. Selecting a file closes a floating panel and keeps your search. Use Resources to reopen it.",
+    props: [
+      ["label", "string", "Required"],
+      ["panel", "ReactNode | (actions: PanelActions) => ReactNode", "Required"],
+      ["panelLabel", "string", "Project files"],
+      ["children", "ReactNode", "—"],
+      ["defaultDocked", "boolean", "false"],
+      ["onDockChange", "(docked) => void", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "signature-card",
     title: "SignatureCard",
     group: "Collaboration",
