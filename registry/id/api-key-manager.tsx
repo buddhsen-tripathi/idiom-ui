@@ -12,22 +12,28 @@ export type ApiKeyManagerProps = ComponentPropsWithoutRef<"div"> & {
   disabled?: boolean;
 };
 type Action = "Rotate" | "Revoke";
+type Intent = { apiKey: string; action: Action | "Reveal" };
+
 export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(function ApiKeyManager(
   { label, apiKey, onRotate, onRevoke, disabled, className, ...props },
   ref,
 ) {
-  const [visible, setVisible] = useState(false);
-  const [confirm, setConfirm] = useState<Action | null>(null);
+  const [intent, setIntent] = useState<Intent | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  // A reveal or confirmation applies only to the key the user acted on.
+  if (intent && (disabled || intent.apiKey !== apiKey)) setIntent(null);
+  const locked = disabled || busy;
+  const revealed = intent?.action === "Reveal" && !locked;
+  const confirm = intent?.action === "Reveal" ? null : intent?.action;
+
   async function change(action: Action) {
     if (disabled || busy) return;
-    setVisible(false);
     setBusy(true);
     setStatus("");
     try {
       await (action === "Rotate" ? onRotate() : onRevoke());
-      setConfirm(null);
+      setIntent(null);
       setStatus(action === "Rotate" ? "New key created" : "Key revoked");
     } catch {
       setStatus("Couldn’t update the key. Try again.");
@@ -35,9 +41,9 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
       setBusy(false);
     }
   }
-  const locked = disabled || busy;
+
   return (
-    <div {...props} ref={ref} className={cn("id-panel", className)}>
+    <div {...props} ref={ref} className={cn("id-panel @container", className)}>
       <div className="id-row">
         <span className="id-title">
           <Icon name="key" />
@@ -47,18 +53,59 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
       </div>
       {apiKey && (
         <div className="id-row id-enter id-rail">
-          <code key={visible ? "visible" : "masked"} className="id-code id-secret flex-1">
-            {visible && !disabled ? apiKey : "•••• •••• ••••"}
-          </code>
-          <button
-            className="id-action border-0 p-2"
-            disabled={locked}
-            type="button"
-            aria-label={visible ? "Hide key" : "Reveal key"}
-            onClick={() => setVisible(!visible)}
-          >
-            <Icon name={visible ? "hide" : "eye"} />
-          </button>
+          <div className="relative grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1">
+            <div className="row-span-2 size-14 @max-[260px]:size-10 rounded-full bg-(--id-surface) shadow-(--id-shadow)">
+              <svg
+                viewBox="0 0 56 56"
+                aria-hidden="true"
+                className="size-full"
+                stroke="currentColor"
+                fill="none"
+              >
+                <g
+                  className="origin-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.3,.7,.2,1)]"
+                  style={{ transform: `rotate(${revealed ? 138 : confirm ? -45 : 0}deg)` }}
+                >
+                  {Array.from({ length: 36 }, (_, i) => i * 10).map((angle) => (
+                    <path
+                      key={angle}
+                      d={angle % 30 ? "M28 4v2" : "M28 3v5"}
+                      transform={`rotate(${angle} 28 28)`}
+                      opacity={angle % 30 ? 0.25 : 0.7}
+                    />
+                  ))}
+                  <path d="M26 9h4l-2 3z" fill="var(--id-series)" stroke="none" />
+                </g>
+                <g strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path
+                    d="M23 27v-4a5 5 0 0 1 10 0v4"
+                    className="motion-safe:transition-transform motion-safe:duration-500"
+                    style={{
+                      transformOrigin: "23px 27px",
+                      transform: revealed ? "rotate(-52deg)" : "none",
+                    }}
+                  />
+                  <rect x="20" y="26" width="16" height="12" rx="3" fill="var(--id-surface)" />
+                  <path d="M28 31v2" />
+                </g>
+              </svg>
+            </div>
+            <code
+              key={revealed ? "visible" : "masked"}
+              className="id-code id-secret relative z-10 w-fit max-w-full self-end select-all [overflow-wrap:anywhere] @max-[260px]:text-[11px]"
+            >
+              {revealed ? apiKey : "•••• •••• ••••"}
+            </code>
+            <button
+              type="button"
+              className="id-action w-fit self-start gap-1 bg-(--id-surface) px-2 py-1 text-xs after:absolute after:inset-0"
+              disabled={locked}
+              aria-label={revealed ? "Hide key" : "Reveal key"}
+              onClick={() => setIntent(revealed ? null : { apiKey, action: "Reveal" })}
+            >
+              <Icon name={revealed ? "hide" : "eye"} /> {revealed ? "Hide key" : "Reveal key"}
+            </button>
+          </div>
           <button
             className="id-action border-0 p-2"
             disabled={locked}
@@ -92,7 +139,7 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
               className="id-action"
               type="button"
               disabled={busy}
-              onClick={() => setConfirm(null)}
+              onClick={() => setIntent(null)}
             >
               Cancel
             </button>
@@ -114,7 +161,7 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
                 disabled={locked}
                 onClick={() => {
                   setStatus("");
-                  setConfirm("Revoke");
+                  setIntent({ apiKey, action: "Revoke" });
                 }}
               >
                 Revoke
@@ -126,7 +173,7 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
               disabled={locked}
               onClick={() => {
                 setStatus("");
-                if (apiKey) setConfirm("Rotate");
+                if (apiKey) setIntent({ apiKey, action: "Rotate" });
                 else void change("Rotate");
               }}
             >

@@ -33,6 +33,9 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
     const [show, setShow] = useState(false);
+    const rowCount =
+      paste?.split(/\r?\n/).filter((line) => line.trim() && !line.trimStart().startsWith("#"))
+        .length ?? 0;
     const rows = draft ?? variables;
     const locked = busy || disabled;
     function update(next: Variable[]) {
@@ -121,8 +124,15 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
         </div>
         {!rows.length && <span className="id-note">No variables yet.</span>}
         {rows.map((row, index) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: fully controlled rows have editable, non-unique values and no local state
-          <div key={index} className="id-enter grid grid-cols-[1fr_1fr_auto] items-center gap-1">
+          <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: fully controlled rows have editable, non-unique values and no local state
+            key={index}
+            data-added={index >= variables.length || undefined}
+            style={{
+              animationDelay: `${Math.min(index >= variables.length ? index - variables.length : index, 8) * 45}ms`,
+            }}
+            className="id-variable grid grid-cols-[1fr_1fr_auto] items-center gap-1"
+          >
             {(["name", "value"] as const).map((field) => (
               <input
                 key={field === "value" && show && !disabled ? "revealed" : field}
@@ -182,6 +192,22 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
           </div>
         ) : (
           <>
+            <div className="id-row justify-between text-xs text-(--id-muted)">
+              <span>
+                {rowCount} {rowCount === 1 ? "variable" : "variables"}
+              </span>
+              <div aria-hidden="true" className="flex items-center gap-1">
+                {Array.from({ length: 12 }, (_, i) => i).map((i) => (
+                  <span
+                    key={i}
+                    className={cn(
+                      "h-3 w-1 rounded-full motion-safe:transition-[transform,background-color] motion-safe:duration-300",
+                      i < rowCount ? "bg-(--id-series)" : "scale-y-[.3] bg-(--id-control)",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
             <textarea
               className="id-field id-code id-enter"
               aria-label="Paste variables"

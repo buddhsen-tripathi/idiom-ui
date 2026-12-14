@@ -634,12 +634,13 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     slug: "deployment-timeline",
     title: "DeploymentTimeline",
     group: "Developer tools",
-    summary: "Inspect logs and retry failed stages.",
+    summary: "Find the slowest stage and retry a failed build.",
     description:
-      "Expand a stage to see its output. Redeploy to simulate a build timeout, then retry to finish the deployment. Supply uniquely named stages from your own deployment service.",
+      "Supply seconds for each sequential stage to plot elapsed time. Each bar starts where the previous stage ended. Expand a stage to see its output. Redeploy to simulate a build timeout, then retry to finish the deployment. Supply uniquely named stages from your own deployment service.",
     props: [
       ["branch", "string", "Required"],
       ["stages", "Stage[]", "Required"],
+      ["stages[].seconds", "Elapsed seconds per stage", "—"],
       ["onRetry", "(stage) => void", "—"],
       ["children", "ReactNode", "—"],
       ["disabled", "boolean", "false"],
@@ -667,7 +668,7 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     group: "Developer tools",
     summary: "Reveal, copy, rotate or revoke a key.",
     description:
-      "Try the key lifecycle with a fictional credential. Masking only hides text on screen. Pass an authorized, user-visible value and handle rotation and revocation on your server.",
+      "Select Reveal key to read a fictional key. Hiding it masks the value immediately. Masking only hides text on screen. Pass an authorized, user-visible value and handle rotation and revocation on your server.",
     props: [
       ["label", "string", "Required"],
       ["apiKey", "string | null", "Required"],
@@ -756,9 +757,9 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     slug: "inline-edit",
     title: "InlineEdit",
     group: "Interactions",
-    summary: "Save an edit in place or recover a draft.",
+    summary: "Preview a workspace rename before saving.",
     description:
-      "Select the name to edit it. Press Enter to save or Escape to discard. Try the reserved name admin to simulate a failed request and correct the draft.",
+      "Rename the workspace and preview how its address and avatar change before saving. Press Enter to save or Escape to discard. Try the reserved name admin to simulate a failed request and correct the draft.",
     props: [
       ["label", "string", "Required"],
       ["value", "string", "Required"],

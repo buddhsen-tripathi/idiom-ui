@@ -60,7 +60,7 @@ test("environment rows mask, validate and discard changes without affecting save
   page,
 }) => {
   await page.goto("/id/environment-editor");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   await panel.getByText("Bulk paste").click();
   const paste = panel.getByLabel("Paste variables");
   await paste.fill("BROKEN");
@@ -88,7 +88,7 @@ test("key actions require confirmation, copy only on request and allow recovery"
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/id/api-key-manager");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   await panel.getByLabel("Reveal key").click();
   await expect(panel.locator("code")).toHaveText("demo_47f31a6b");
   await panel.getByLabel("Copy key").click();
@@ -110,7 +110,7 @@ test("key actions require confirmation, copy only on request and allow recovery"
 
 test("deployment stages expose logs and resume after a retry", async ({ page }) => {
   await page.goto("/id/deployment-timeline");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   await panel.getByText("Redeploy").press("Enter");
   await panel.locator("summary").nth(1).press("Enter");
   const chevron = panel.locator("summary").nth(1).locator(".id-disclosure");
@@ -323,7 +323,7 @@ test("inline editing keeps its position and hands focus back during the fade", a
 
 test("hiding a key replaces the secret immediately, even during a reveal", async ({ page }) => {
   await page.goto("/id/api-key-manager");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   await panel.getByLabel("Reveal key").press("Enter");
   const secret = panel.locator("code");
   await expect(secret).toHaveCSS("transition-property", "opacity, filter");

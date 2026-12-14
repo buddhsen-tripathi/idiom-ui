@@ -108,3 +108,17 @@ test("failed revocation does not remove the current key or leak it in status", a
   await user.click(screen.getByLabelText("Reveal key"));
   expect(screen.getByText("sample-key")).toBeDefined();
 });
+
+test("a replacement key starts masked and has no pending confirmation", async () => {
+  const user = userEvent.setup();
+  const actions = { label: "Project", onRotate: vi.fn(), onRevoke: vi.fn() };
+  const { rerender } = render(<ApiKeyManager {...actions} apiKey="first" />);
+  await user.click(screen.getByRole("button", { name: "Reveal key" }));
+  expect(screen.getByText("first")).toBeTruthy();
+  rerender(<ApiKeyManager {...actions} apiKey="second" />);
+  expect(screen.queryByText("second")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Revoke" }));
+  rerender(<ApiKeyManager {...actions} apiKey="third" />);
+  expect(screen.queryByText("Confirm revoke")).toBeNull();
+  expect(actions.onRevoke).not.toHaveBeenCalled();
+});
