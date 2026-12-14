@@ -141,6 +141,7 @@ test("multiple filters combine and removing a condition restores results", async
 test("custom dates validate, and comparison syncs values without swapping collections", async ({
   page,
 }) => {
+  await page.clock.setFixedTime(new Date(2026, 3, 20));
   await page.goto("/id/date-range-picker");
   const preview = page.locator("#preview");
   const compare = preview.getByRole("checkbox", { name: "Compare to previous period" });
@@ -149,10 +150,18 @@ test("custom dates validate, and comparison syncs values without swapping collec
   await expect(compare).not.toBeChecked();
   await preview.getByRole("button", { name: "Last 7 days" }).press("Enter");
   const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Start").fill("2026-04-14");
-  await dialog.getByLabel("End").fill("2026-04-13");
+  await dialog.getByRole("button", { name: "Calendar", exact: true }).click();
+  const day = dialog.getByRole("button", { name: "April 16, 2026" });
+  await day.click();
   await expect(dialog.getByText("Apply dates")).toBeDisabled();
-  await dialog.getByLabel("End").fill("2026-04-16");
+  await day.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog.getByRole("button", { name: "April 14, 2026" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByRole("button", { name: "April 15, 2026" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await dialog.getByText("Apply dates").press("Enter");
   await expect(preview).toContainText("2026-04-14");
   await preview.getByText("Compare", { exact: true }).click();
@@ -264,7 +273,7 @@ test("Dropdown is shared, keyboard operable and respects reduced motion", async 
   await expect(page.locator("body")).toHaveAttribute("data-menu-exit", "none");
   await expect(menu).toHaveCount(0);
   await expect(trigger).toBeFocused();
-  await expect(trigger).toHaveText("Yearly");
+  await expect(trigger).toHaveText("Markdown");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await trigger.press("Enter");
   await expect(menu).toHaveCSS("transition-duration", "0s");
@@ -272,7 +281,12 @@ test("Dropdown is shared, keyboard operable and respects reduced motion", async 
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   const standalone = await (await request.get("/r/id/dropdown.json")).json();
-  for (const slug of ["filter-builder", "environment-editor"]) {
+  for (const slug of [
+    "filter-builder",
+    "environment-editor",
+    "member-access",
+    "date-range-picker",
+  ]) {
     const item = await (await request.get(`/r/id/${slug}.json`)).json();
     expect(item.files).toContainEqual(standalone.files[0]);
     expect(item.dependencies).toContain("@base-ui/react");

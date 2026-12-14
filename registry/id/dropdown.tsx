@@ -35,9 +35,10 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
       <Menu.Portal {...scope} role="region" aria-label="Menu options">
         <Menu.Positioner align="start" sideOffset={6} collisionPadding={10} className="z-50">
           <Menu.Popup className="id-popup id-menu">
-            {items.map((item) => (
+            {items.map((item, index) => (
               <Menu.Item
                 key={item.label}
+                style={{ animationDelay: `${Math.min(index, 6) * 24}ms` }}
                 label={item.label}
                 aria-current={item.label === selected ? true : undefined}
                 disabled={item.disabled}

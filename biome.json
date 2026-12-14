@@ -19,6 +19,23 @@
   },
   "overrides": [
     {
+      "includes": ["registry/**/*.tsx", "docs/**/*.tsx", "!registry/cf/select.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noRestrictedElements": {
+              "level": "error",
+              "options": {
+                "elements": {
+                  "select": "Use the collection’s Dropdown or Select, or DocsSelect in the documentation."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["docs/styles.css"],
       "linter": {
         "rules": {

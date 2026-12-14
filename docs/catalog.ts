@@ -775,7 +775,7 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     group: "Interactions",
     summary: "Choose a rolling window or calendar dates.",
     description:
-      "Select a preset for a rolling period or apply two local calendar dates. Custom ranges include the entire last day. The example adds a comparison to the preceding period.",
+      "Choose a preset or set a rolling duration in minutes, hours or days. In Calendar, select two dates in either order. Use arrows to move, Page Up or Page Down to change months and Shift with either key to change years. Custom ranges include the entire last day. The example adds a comparison to the preceding period.",
     props: [
       ["value", "DateRange", "—"],
       ["defaultValue", "DateRange", "Last 7 days"],
@@ -787,9 +787,9 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     slug: "dropdown",
     title: "Dropdown",
     group: "Building blocks",
-    summary: "Choose an action or a value from a compact menu.",
+    summary: "Choose an export format from the menu.",
     description:
-      "Use arrows, type to find an item or press Escape to dismiss. Set selected to display the current choice. FilterBuilder and EnvironmentEditor share this menu.",
+      "Use arrows, type to find an item or press Escape to dismiss. Set selected to display the current choice.",
     props: [
       ["items", "{ label, onSelect, disabled? }[]", "Required"],
       ["selected", "string", "—"],

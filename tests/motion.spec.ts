@@ -87,6 +87,26 @@ test("the publication dialog confirms the action and restores focus", async ({ p
   await expect(panel.getByText("Published", { exact: true })).toBeVisible();
 });
 
+test("the duration editor stages a rolling period and cancels without changing the value", async ({
+  page,
+}) => {
+  await page.goto("/id/date-range-picker");
+  const panel = page.locator("#preview .canvas");
+  const range = panel.getByRole("button", { name: "Last 7 days" });
+  const days = page.getByRole("spinbutton", { name: "Window length" });
+  await range.press("Enter");
+  await days.fill("30");
+  await expect(days).toHaveValue("30");
+  await days.press("Escape");
+  await expect(range).toBeFocused();
+  await range.click();
+  await expect(days).toHaveValue("7");
+  await days.press("ArrowUp");
+  await page.getByRole("button", { name: "Apply window" }).click();
+  await expect(panel.getByRole("button", { name: "Last 8 days" })).toBeVisible();
+  await expect(panel.getByText("Previous 8 days")).toBeVisible();
+});
+
 test("small controls stay interactive on a narrow screen with motion disabled", async ({
   page,
 }) => {
@@ -143,4 +163,69 @@ test("the day/night landscape is a clickable switch at phone width", async ({ pa
   await toggle.press("Space");
   await expect(toggle).not.toBeChecked();
   await expect(page.locator(".id-twilight")).toHaveCSS("opacity", "0");
+});
+
+test("calendar previews a cross-month selection and preserves the committed dates on cancel", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2026, 0, 30));
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/id/date-range-picker");
+  const panel = page.locator("#preview .canvas");
+  await panel.getByRole("button").click();
+  const popup = page.getByRole("dialog");
+  await popup.getByRole("button", { name: "Calendar", exact: true }).click();
+  const start = popup.getByRole("button", { name: "January 31, 2026" });
+  await start.click();
+  await start.press("PageDown");
+  const end = popup.getByRole("button", { name: "February 28, 2026" });
+  await expect(end).toBeFocused();
+  await end.press("Enter");
+  await popup.getByRole("button", { name: "Apply dates" }).click();
+  const trigger = panel.getByRole("button", { name: "2026-01-31 – 2026-02-28" });
+  await trigger.click();
+  await popup.getByRole("button", { name: "February 15, 2026" }).click();
+  await expect(popup.getByRole("button", { name: "Apply dates" })).toBeDisabled();
+  await popup.getByRole("button", { name: "Cancel" }).click();
+  await expect(trigger).toBeFocused();
+});
+
+test("the duration menu keeps edits local until Apply and restores focus in both layers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/id/date-range-picker");
+  const panel = page.locator("#preview .canvas");
+  const open = panel.getByRole("button", { name: "Last 7 days" });
+  await open.press("Enter");
+  const dialog = page.getByRole("dialog");
+  const unit = dialog.getByRole("button", { name: /Window unit/ });
+  await unit.press("ArrowDown");
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Days" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await page.keyboard.press("Escape");
+  await expect(unit).toBeFocused();
+  await unit.click();
+  await menu.getByRole("menuitem", { name: "Hours" }).click();
+  await expect(unit).toHaveText("Hours");
+  await expect(unit).toBeFocused();
+  await dialog.getByText("Cancel").click();
+  await expect(open).toBeFocused();
+  await open.click();
+  await expect(unit).toHaveText("Days");
+  await unit.press("Enter");
+  await expect(menu.getByRole("menuitem", { name: "Minutes" })).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(menu.getByRole("menuitem", { name: "Days" })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(menu.getByRole("menuitem", { name: "Minutes" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(unit).toHaveText("Minutes");
+  await dialog.getByText("Apply window").click();
+  await expect(panel.getByRole("button", { name: "Last 7 minutes" })).toBeFocused();
+  await expect(panel.getByText("Previous 7 minutes")).toBeVisible();
 });

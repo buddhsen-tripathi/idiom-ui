@@ -233,6 +233,16 @@
           "target": "@components/idiom/id/checkbox.tsx"
         },
         {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
           "path": "registry/id/internal/icon.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/internal/icon.tsx"
