@@ -639,6 +639,24 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "signature-card",
+    title: "SignatureCard",
+    group: "Collaboration",
+    summary: "Show signing progress and confirm a saved signature.",
+    description:
+      "Sign the sample agreement to see the ink appear. The mark is decorative. This demo saves nothing. In your app, connect onSign to your signing flow, set signed after confirmation and reject the promise to offer a retry.",
+    props: [
+      ["label", "string", "Required"],
+      ["detail", "string", "—"],
+      ["signer", "string", "Required"],
+      ["signedBy", "string[]", "[]"],
+      ["signed", "boolean", "Required"],
+      ["onSign", "() => void | Promise<void>", "Required"],
+      ["children", "ReactNode", "Shown after signing"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "task-checklist",
     title: "TaskChecklist",
     group: "Collaboration",
