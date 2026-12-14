@@ -686,6 +686,21 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "report-stack",
+    title: "ReportStack",
+    group: "Interactions",
+    summary: "Switch between reports without losing selections.",
+    description:
+      "Open a report to explore its daily totals. Select a bar, then switch reports and return to your selection. Use a unique ID per report. Pass null to collapse the stack.",
+    props: [
+      ["reports", "Report[]", "Required"],
+      ["value", "string | null", "—"],
+      ["defaultValue", "string | null", "First report"],
+      ["onValueChange", "(id: string | null) => void", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "filter-builder",
     title: "FilterBuilder",
     group: "Interactions",
