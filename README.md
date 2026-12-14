@@ -71,11 +71,11 @@ The [settings form](registry/project-settings.tsx) keeps edits in memory. Pass a
 
 ## Collections
 
-| Collection                                                    | ID   | Examples                                                              |
-| ------------------------------------------------------------- | ---- | --------------------------------------------------------------------- |
-| [Idiom](https://idiom.buddhsen.com/id/overview)               | `id` | Parallel runs, activity heatmap, member access and grouped checklists |
-| [Cloudflare-inspired](https://idiom.buddhsen.com/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists      |
-| [Vercel-inspired](https://idiom.buddhsen.com/vc/overview)     | `vc` | Deployment status filter, dialogs, tables and tabs                    |
+| Collection                                                    | ID   | Examples                                                          |
+| ------------------------------------------------------------- | ---- | ----------------------------------------------------------------- |
+| [Idiom](https://idiom.buddhsen.com/id/overview)               | `id` | Dockable project panels, reports, signing cards and parallel runs |
+| [Cloudflare-inspired](https://idiom.buddhsen.com/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists  |
+| [Vercel-inspired](https://idiom.buddhsen.com/vc/overview)     | `vc` | Deployment status filter, dialogs, tables and tabs                |
 
 The shared kit includes Badge, Button, Card, Checkbox, Dialog, Dropdown, Input, InputArea, Radio, Switch, Table and Tabs. Install collection-specific components separately. For example, the [filter builder](https://idiom.buddhsen.com/id/filter-builder) includes its dropdown dependency.
 
