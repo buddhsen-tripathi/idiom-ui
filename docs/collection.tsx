@@ -276,7 +276,7 @@ function example(
   return {
     ...item,
     Preview: lazy(load),
-    usage: source.replace("../../../registry/", "@/components/idiom/").trim(),
+    usage: source.replaceAll("../../../registry/", "@/components/idiom/").trim(),
   };
 }
 

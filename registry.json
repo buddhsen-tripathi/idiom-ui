@@ -243,6 +243,11 @@
           "target": "@components/idiom/id/date-range-picker.tsx"
         },
         {
+          "path": "registry/id/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/checkbox.tsx"
+        },
+        {
           "path": "registry/id/internal/icon.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/internal/icon.tsx"

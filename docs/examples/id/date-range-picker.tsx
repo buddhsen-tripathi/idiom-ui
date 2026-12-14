@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Checkbox } from "../../../registry/id/checkbox";
 import { type DateRange, DateRangePicker } from "../../../registry/id/date-range-picker";
 
 export default function Example() {
@@ -13,10 +14,11 @@ export default function Example() {
         <span className="id-title">Reporting period</span>
         <DateRangePicker value={value} onValueChange={setValue} />
       </div>
-      <label className="id-row text-[13px]">
-        <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />
-        Compare to previous period
-      </label>
+      <Checkbox
+        label="Compare to previous period"
+        checked={compare}
+        onChange={(e) => setCompare(e.target.checked)}
+      />
       <span className="id-note id-fold" inert={!compare} aria-live="polite">
         {previous
           ? `Previous period ends ${previous.toLocaleDateString()}`

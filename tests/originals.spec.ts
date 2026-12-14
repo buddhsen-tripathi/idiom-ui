@@ -141,6 +141,10 @@ test("custom dates validate, and comparison syncs values without swapping collec
 }) => {
   await page.goto("/id/date-range-picker");
   const preview = page.locator("#preview");
+  const compare = preview.getByRole("checkbox", { name: "Compare to previous period" });
+  await expect(compare).toHaveCSS("appearance", "none");
+  await compare.press("Space");
+  await expect(compare).not.toBeChecked();
   await preview.getByRole("button", { name: "Last 7 days" }).press("Enter");
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Start").fill("2026-04-14");

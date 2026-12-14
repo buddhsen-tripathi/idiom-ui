@@ -11,6 +11,7 @@ const manifest = {
 const outputs = new Map();
 const names = new Set();
 const supportingFiles = new Map([
+  ["id/date-range-picker.tsx", ["id/checkbox.tsx"]],
   ["id/environment-editor.tsx", ["id/dropdown.tsx"]],
   ["id/member-access.tsx", ["id/dropdown.tsx"]],
   ["id/task-checklist.tsx", ["id/checkbox.tsx"]],
