@@ -6,20 +6,24 @@ test("parallel tasks keep finished checks while retrying and can stop mid-run", 
 }) => {
   await page.clock.install();
   await page.goto("/id/parallel-run");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   await panel.getByText("Bundle size", { exact: true }).click();
   await expect(panel.getByText("Artifact download timed out")).toBeVisible();
   await panel.getByRole("button", { name: "Retry Bundle size" }).press("Enter");
   await expect(panel.getByRole("status")).toHaveText("1 working");
+  await expect(panel.locator(".id-signal")).toHaveCount(1);
+  await expect(panel.locator("g[data-state=complete]")).toHaveCount(2);
   await expect(panel.getByText("96 tests passed")).toBeVisible();
   await page.clock.runFor(2100);
   await expect(panel.getByRole("status")).toHaveText("Complete");
   await panel.getByRole("button", { name: "Run again" }).click();
   await expect(panel.getByRole("status")).toHaveText("3 working");
+  await expect(panel.locator(".id-signal")).toHaveCount(3);
   await page.clock.runFor(2100);
   await panel.getByRole("button", { name: "Stop run" }).press("Enter");
   await page.clock.runFor(6500);
   await expect(panel.getByRole("status")).toHaveText("Stopped");
+  await expect(panel.locator(".id-signal")).toHaveCount(0);
   await expect(panel.getByText(/1 of 3 done/)).toBeVisible();
 });
 
@@ -27,11 +31,17 @@ test("heatmap has one tab stop, date previews, and keyboard source inspection", 
   page,
 }) => {
   await page.goto("/id/activity-heatmap");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   const days = panel.getByRole("group", { name: "Engineering" });
   const first = days.getByRole("button").first();
   const last = days.getByRole("button").last();
   await expect(days.locator('[tabindex="0"]')).toHaveCount(1);
+  const terrain = panel.getByRole("radio", { name: "Terrain" });
+  await expect(terrain).toBeChecked();
+  await days.getByRole("button").nth(1).hover();
+  await expect(panel.getByRole("status")).toContainText("Aug 4");
+  await terrain.press("ArrowLeft");
+  await expect(panel.getByRole("radio", { name: "Grid" })).toBeChecked();
   await first.hover();
   await expect(panel.getByRole("status")).toContainText("Aug 3");
   await expect(last).toHaveAttribute("aria-pressed", "true");
@@ -41,6 +51,8 @@ test("heatmap has one tab stop, date previews, and keyboard source inspection", 
   await expect(days.getByRole("button").nth(7)).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(panel.getByRole("status")).toContainText("Aug 11");
+  await terrain.click();
+  await expect(days.getByRole("button").nth(8)).toHaveAttribute("aria-pressed", "true");
   await panel.getByText("Selected day by source").click();
   await expect(panel.getByText("Commits")).toBeVisible();
   await audit(page);

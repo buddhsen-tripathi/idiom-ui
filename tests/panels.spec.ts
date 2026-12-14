@@ -10,9 +10,12 @@ test("signature ink follows the pending action and resets with the example", asy
   await expect(panel.getByRole("button", { name: "Signing…" })).toBeDisabled();
   await expect(ink).toHaveAttribute("stroke-dashoffset", "0");
   await expect(panel.getByRole("status")).toContainText("1 of 2");
+  await expect(panel.locator(".id-mail")).toHaveAttribute("data-sealed", "false");
   await expect(panel.getByRole("status")).toContainText("2 of 2");
   await expect(panel.getByRole("button", { name: "Signed" })).toBeFocused();
+  await expect(panel.locator(".id-seal")).toHaveCSS("opacity", "1");
   await panel.getByRole("button", { name: "Reset" }).click();
+  await expect(panel.locator(".id-seal")).toHaveCSS("opacity", "0");
   await expect(ink).toHaveAttribute("stroke-dashoffset", "1");
   await expect(panel.getByRole("button", { name: "Sign", exact: true })).toBeEnabled();
 });

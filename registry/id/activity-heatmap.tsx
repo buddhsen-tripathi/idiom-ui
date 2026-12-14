@@ -1,13 +1,21 @@
 "use client";
-import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
+  forwardRef,
+  useId,
+  useState,
+} from "react";
 import { cn } from "../lib/utils";
 import { Icon } from "./internal/icon";
 import "./theme.css";
+import "./activity-heatmap.css";
 
 export type ActivityDay = { date: string; counts: Record<string, number> };
 export type ActivityHeatmapProps = ComponentPropsWithoutRef<"div"> & {
   days: ActivityDay[];
   label?: string;
+  defaultTerrain?: boolean;
   onSelectDay?: (day: ActivityDay) => void;
   disabled?: boolean;
 };
@@ -20,9 +28,19 @@ const dateFormat = new Intl.DateTimeFormat("en", {
 
 export const ActivityHeatmap = forwardRef<HTMLDivElement, ActivityHeatmapProps>(
   function ActivityHeatmap(
-    { label = "Activity", days, onSelectDay, disabled, className, ...props },
+    {
+      label = "Activity",
+      days,
+      defaultTerrain = false,
+      onSelectDay,
+      disabled,
+      className,
+      ...props
+    },
     ref,
   ) {
+    const viewName = useId();
+    const [terrain, setTerrain] = useState(defaultTerrain);
     const [selected, setSelected] = useState("");
     const [hover, setHover] = useState("");
     const values = days.map((day) => Object.values(day.counts).reduce((a, b) => a + b, 0));
@@ -47,63 +65,99 @@ export const ActivityHeatmap = forwardRef<HTMLDivElement, ActivityHeatmapProps>(
       onSelectDay?.(next);
     }
     return (
-      <div ref={ref} className={cn("id-panel", className)} {...props}>
+      <div ref={ref} className={cn("id-panel @container", className)} {...props}>
         <div className="id-row">
-          <strong className="id-title">
-            <Icon name="calendar" />
-            {label}
-          </strong>
-          <span className="id-note tabular-nums">{events(total)}</span>
+          <div className="mr-auto">
+            <strong className="id-title">
+              <Icon name="calendar" /> {label}
+            </strong>
+            <div className="id-note mt-0.5 tabular-nums">{events(total)}</div>
+          </div>
+          {day && (
+            <fieldset
+              aria-label="Activity view"
+              className="flex rounded-[calc(var(--id-radius)+3px)] bg-(--id-subtle) p-[3px]"
+            >
+              {["Grid", "Terrain"].map((name) => (
+                <label
+                  key={name}
+                  className="relative grid min-h-7 cursor-pointer place-items-center rounded-(--id-radius) px-2 text-xs font-medium text-(--id-muted) has-checked:bg-(--id-surface) has-checked:text-(--id-card-fg) has-checked:shadow-(--id-shadow) has-focus-visible:outline-2 has-focus-visible:outline-(--id-focus)"
+                >
+                  <input
+                    type="radio"
+                    className="absolute inset-0 size-full cursor-pointer opacity-0"
+                    disabled={disabled}
+                    name={viewName}
+                    checked={terrain === (name === "Terrain")}
+                    onChange={() => setTerrain(name === "Terrain")}
+                  />
+                  {name}
+                </label>
+              ))}
+            </fieldset>
+          )}
         </div>
         {day ? (
           <>
-            <fieldset
-              aria-label={label}
-              className="grid min-w-0 grid-flow-col grid-rows-7 gap-y-1"
-              style={{
-                columnGap: `min(4px, ${20 / columns}%)`,
-                gridTemplateColumns: `repeat(${columns},minmax(0,1fr))`,
-              }}
-              onPointerLeave={() => setHover("")}
-            >
-              {days.map((item, i) => {
-                const amount = values[i] ?? 0;
-                const level = amount ? Math.ceil((4 * amount) / max) : 0;
-                return (
-                  <button
-                    type="button"
-                    key={item.date}
-                    className="id-day"
-                    data-level={level}
-                    style={{
-                      gridRow: ((i + offset) % 7) + 1,
-                      gridColumn: Math.floor((i + offset) / 7) + 1,
-                    }}
-                    disabled={disabled}
-                    aria-label={summary(i)}
-                    aria-pressed={current === i}
-                    tabIndex={current === i ? 0 : -1}
-                    onPointerEnter={() => !disabled && setHover(item.date)}
-                    onClick={() => select(i)}
-                    onKeyDown={(event) => {
-                      const next = {
-                        ArrowUp: i - 1,
-                        ArrowDown: i + 1,
-                        ArrowLeft: i - 7,
-                        ArrowRight: i + 7,
-                        Home: 0,
-                        End: days.length - 1,
-                      }[event.key];
-                      if (next === undefined) return;
-                      event.preventDefault();
-                      if (!days[next]) return;
-                      select(next);
-                      const button = event.currentTarget.parentElement?.children[next];
-                      if (button instanceof HTMLElement) button.focus({ preventScroll: true });
-                    }}
-                  />
-                );
-              })}
+            <fieldset aria-label={label} className="id-map min-w-0" data-terrain={terrain}>
+              <div
+                className="id-landscape"
+                style={
+                  {
+                    gridTemplateColumns: `repeat(${columns},var(--tile))`,
+                    "--tile": `min(6.6cqw, ${88 / columns}cqw)`,
+                  } as CSSProperties
+                }
+                onPointerLeave={() => setHover("")}
+              >
+                {days.map((item, i) => {
+                  const amount = values[i] ?? 0;
+                  const level = amount ? Math.ceil((4 * amount) / max) : 0;
+                  const week = Math.floor((i + offset) / 7);
+                  const weekday = (i + offset) % 7;
+                  return (
+                    <button
+                      type="button"
+                      key={item.date}
+                      className="id-column"
+                      style={
+                        {
+                          gridRow: weekday + 1,
+                          gridColumn: week + 1,
+                          "--rise": `${1 + (12 * amount) / max}cqw`,
+                          "--lag": `${(week / columns) * 155 + weekday * 9}ms`,
+                        } as CSSProperties
+                      }
+                      disabled={disabled}
+                      aria-label={summary(i)}
+                      aria-pressed={current === i}
+                      tabIndex={current === i ? 0 : -1}
+                      onPointerEnter={() => !disabled && setHover(item.date)}
+                      onClick={() => select(i)}
+                      onKeyDown={(event) => {
+                        const next = {
+                          ArrowUp: i - 1,
+                          ArrowDown: i + 1,
+                          ArrowLeft: i - 7,
+                          ArrowRight: i + 7,
+                          Home: 0,
+                          End: days.length - 1,
+                        }[event.key];
+                        if (next === undefined) return;
+                        event.preventDefault();
+                        if (!days[next]) return;
+                        select(next);
+                        const button = event.currentTarget.parentElement?.children[next];
+                        if (button instanceof HTMLElement) button.focus({ preventScroll: true });
+                      }}
+                    >
+                      <span className="id-day" aria-hidden="true" data-level={level}>
+                        <span />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </fieldset>
             <div className="id-row id-note">
               <span className="mr-auto tabular-nums" role="status">

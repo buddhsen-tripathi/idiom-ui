@@ -1,0 +1,117 @@
+@layer components {
+  .id-day {
+    aspect-ratio: 1;
+    border-radius: min(4px, var(--id-radius));
+    background: var(--tile-color, var(--id-highlight));
+  }
+  .id-day[data-level="1"] {
+    --tile-color: color-mix(in oklab, var(--id-series) 26%, var(--id-surface));
+  }
+  .id-day[data-level="2"] {
+    --tile-color: color-mix(in oklab, var(--id-series) 49%, var(--id-surface));
+  }
+  .id-day[data-level="3"] {
+    --tile-color: color-mix(in oklab, var(--id-series) 74%, var(--id-surface));
+  }
+  .id-day[data-level="4"] {
+    --tile-color: var(--id-series);
+  }
+}
+
+.id-map {
+  height: 56cqw;
+  display: grid;
+  place-items: center;
+}
+.id-map .id-landscape {
+  display: grid;
+  grid-template-rows: repeat(7, var(--tile));
+  min-width: 0;
+  transform: rotateX(0deg) rotateZ(0deg);
+}
+.id-map .id-landscape,
+.id-column,
+.id-column .id-day {
+  transform-style: preserve-3d;
+}
+.id-map[data-terrain="true"] .id-landscape {
+  transform: translateY(5cqw) rotateX(52deg) rotateZ(28deg);
+}
+.id-column {
+  --height: 0px;
+  position: relative;
+  min-width: 0;
+  transform: translateZ(var(--height));
+}
+.id-map[data-terrain="true"] .id-column {
+  --height: var(--rise);
+}
+.id-column .id-day {
+  position: absolute;
+  inset: 7%;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+.id-column .id-day span,
+.id-column .id-day::before,
+.id-column .id-day::after {
+  position: absolute;
+  content: "";
+  background: var(--tile-color, var(--id-highlight));
+}
+.id-column .id-day span {
+  inset: 0;
+  border-radius: min(3px, 16%);
+}
+.id-map[data-terrain="true"] .id-column .id-day span {
+  border-radius: 0;
+}
+.id-column .id-day::before {
+  right: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--height);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: color-mix(in oklab, var(--tile-color, var(--id-highlight)), black 13%);
+}
+.id-column .id-day::after {
+  left: 100%;
+  bottom: 0;
+  width: var(--height);
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: color-mix(in oklab, var(--tile-color, var(--id-highlight)), black 30%);
+}
+.id-column:is(:enabled:hover, [aria-pressed="true"], :focus-visible) .id-day span {
+  outline: 1.5px solid var(--id-fg);
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 2px var(--id-surface);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .id-map .id-landscape {
+    transition: transform 680ms cubic-bezier(0.22, 0.65, 0.24, 1);
+  }
+  .id-column,
+  .id-column .id-day span,
+  .id-column .id-day::before,
+  .id-column .id-day::after {
+    transition:
+      transform 480ms ease-in-out,
+      width 480ms ease-in-out,
+      height 480ms ease-in-out,
+      border-radius 460ms;
+    transition-delay: var(--lag);
+  }
+}
+
+/* Keep the focused day visible behind taller columns. */
+.id-map[data-terrain="true"]:has(:focus-visible) .id-column:not(:focus-visible) .id-day {
+  & span,
+  &::before,
+  &::after {
+    opacity: 0.28;
+  }
+}

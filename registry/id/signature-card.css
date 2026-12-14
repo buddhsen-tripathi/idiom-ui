@@ -1,0 +1,186 @@
+.id-mail {
+  --paper: color-mix(in oklab, var(--id-surface), white 9%);
+  --stock: color-mix(in oklab, var(--id-series) 57%, var(--id-surface));
+  --shade: color-mix(in oklab, var(--stock), black 16%);
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 5 / 3;
+  border-radius: var(--id-radius);
+  overflow: hidden;
+  background: radial-gradient(ellipse at top, var(--id-surface), transparent 90%), var(--id-subtle);
+  box-shadow: inset 0 0 0 1px var(--id-line);
+}
+.id-letter {
+  position: absolute;
+  left: 30%;
+  top: 6cqw;
+  width: 40%;
+  height: 48cqw;
+  transform: rotate(-5deg);
+  perspective: 115cqw;
+  filter: drop-shadow(0 1cqw 1cqw rgb(0 0 0 / 0.12)) drop-shadow(0 0.2cqw 0.3cqw rgb(0 0 0 / 0.14));
+}
+.id-crease,
+.id-ink,
+.id-letterhead {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+}
+.id-ink,
+.id-letterhead,
+.id-crease::before {
+  background: var(--paper);
+  padding: 4cqw;
+  color: var(--id-card-fg);
+  border-radius: 1cqw 1cqw 0 0;
+}
+.id-ink {
+  bottom: 0;
+  padding-top: 1cqw;
+  border-radius: 0 0 1cqw 1cqw;
+}
+.id-crease {
+  transform-origin: bottom;
+  transform-style: preserve-3d;
+}
+.id-crease::before,
+.id-letterhead {
+  height: 100%;
+  backface-visibility: hidden;
+}
+.id-crease::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg);
+  background: linear-gradient(rgb(0 0 0 / 0.07), transparent 20%), var(--paper);
+}
+.id-rule {
+  margin-top: 1.9cqw;
+  height: 0.78cqw;
+  border-radius: 1cqw;
+  background: currentColor;
+  opacity: 0.18;
+}
+.id-envelope,
+.id-pocket,
+.id-flap {
+  position: absolute;
+  width: 56%;
+  height: 33cqw;
+  left: 22%;
+  top: 20cqw;
+  border-radius: 1.6cqw;
+  translate: 0 64cqw;
+}
+.id-envelope {
+  background: var(--shade);
+  box-shadow:
+    0 2cqw 3cqw rgb(0 0 0 / 0.17),
+    0 0.5cqw 0.65cqw rgb(0 0 0 / 0.1);
+}
+.id-pocket {
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  background: conic-gradient(
+    from 0deg at 50% 47%,
+    var(--stock) 118deg,
+    var(--shade) 119deg,
+    var(--stock) 127deg,
+    var(--stock) 240deg,
+    var(--shade) 241deg,
+    var(--stock) 255deg
+  );
+}
+.id-flap {
+  transform-origin: top;
+  transform: rotateX(180deg);
+  filter: drop-shadow(0 0.45cqw 0.4cqw rgb(0 0 0 / 0.22));
+  z-index: -1;
+}
+.id-flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--stock), white 34%),
+    var(--stock) 65%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 4%, 53% 54%, 50% 55%, 47% 54%, 0 4%);
+}
+.id-seal {
+  position: absolute;
+  top: 32cqw;
+  left: 44%;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--id-primary);
+  color: var(--id-on-primary);
+  outline: 0.28cqw solid color-mix(in oklab, currentColor 40%, transparent);
+  outline-offset: -1.2cqw;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 0.32cqw 0.25cqw rgb(255 255 255 / 0.28),
+    0 0.6cqw 0.8cqw rgb(0 0 0 / 0.2);
+  opacity: 0;
+  transform: translateY(-3cqw) scale(1.25);
+}
+.id-seal svg {
+  width: 50%;
+  height: 50%;
+}
+.id-mail[data-sealed="true"] .id-letter {
+  transform: translateY(-1cqw) scale(0.84);
+}
+.id-mail[data-sealed="true"] .id-crease {
+  transform: rotateX(-180deg);
+}
+.id-mail[data-sealed="true"] :is(.id-envelope, .id-pocket, .id-flap) {
+  translate: 0 0;
+}
+.id-mail[data-sealed="true"] .id-flap {
+  transform: rotateX(0deg);
+  z-index: 0;
+}
+.id-mail[data-sealed="true"] .id-seal {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .id-letter,
+  .id-crease,
+  .id-envelope,
+  .id-pocket,
+  .id-flap,
+  .id-seal {
+    transition:
+      transform 340ms ease-in-out,
+      translate 340ms ease-in-out,
+      opacity 140ms;
+  }
+  .id-mail[data-sealed="true"] .id-crease {
+    transition-delay: 360ms;
+  }
+  .id-mail[data-sealed="true"] .id-letter {
+    transition-delay: 480ms;
+  }
+  .id-mail[data-sealed="true"] :is(.id-envelope, .id-pocket) {
+    transition-delay: 440ms;
+  }
+  .id-mail[data-sealed="true"] .id-flap {
+    transition:
+      translate 340ms ease-in-out 440ms,
+      transform 320ms ease-in-out 825ms,
+      z-index 0s 825ms;
+  }
+  .id-mail[data-sealed="true"] .id-seal {
+    transition:
+      transform 220ms ease-out 1070ms,
+      opacity 150ms ease 1070ms;
+  }
+}

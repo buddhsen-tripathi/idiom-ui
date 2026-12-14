@@ -4,6 +4,7 @@ import { cn } from "../lib/utils";
 import { Button } from "./button";
 import { Icon } from "./internal/icon";
 import "./theme.css";
+import "./signature-card.css";
 
 export type SignatureCardProps = ComponentPropsWithoutRef<"div"> & {
   label: string;
@@ -42,50 +43,12 @@ export const SignatureCard = forwardRef<HTMLDivElement, SignatureCardProps>(func
   }
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        "id-panel grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] items-center gap-4 p-3",
-        className,
-      )}
-      {...props}
-    >
-      <div
-        aria-hidden="true"
-        className="@container flex h-full min-h-40 flex-col justify-between gap-3 rounded-(--id-radius) border border-(--id-line) bg-(--id-subtle) p-3 text-(--id-fg)"
-      >
+    <div ref={ref} className={cn("id-panel", className)} {...props}>
+      <div className="id-row justify-between">
         <div>
-          <div className="font-serif text-[clamp(11px,16cqi,14px)] font-semibold tracking-tight">
-            Contract
-          </div>
-          <div className="mt-3 grid gap-1.5">
-            {[100, 85, 94, 69].map((width) => (
-              <div
-                key={width}
-                style={{ width: `${width}%` }}
-                className="h-0.5 rounded-full bg-current opacity-10"
-              />
-            ))}
-          </div>
+          <strong className="id-title">{label}</strong>
+          {detail && <div className="id-note mt-0.5">{detail}</div>}
         </div>
-        <div className="border-b border-(--id-control) pb-1">
-          <svg viewBox="0 0 132 44" fill="none" className="w-full text-(--id-link)">
-            <title>Signature</title>
-            <path
-              pathLength="1"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="1 1"
-              strokeDashoffset={pending || signed ? 0 : 1}
-              className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-[950ms] motion-safe:ease-in-out"
-              d="M5 32Q26 1 32 5C40 9 5 39 19 33S47 6 39 22S37 37 47 25Q51 19 51 24C50 34 63 18 59 23Q51 40 72 22C102 -6 82 3 70 22S76 31 82 26Q89 18 87 26T96 24C99 19 93 30 103 26L126 16Q116 29 40 39"
-            />
-          </svg>
-        </div>
-      </div>
-      <div className="grid min-w-0 gap-3 py-1 pr-1">
         <div className="flex flex-wrap pl-1.5">
           {signers.map(({ name, position }) => (
             <span
@@ -118,31 +81,71 @@ export const SignatureCard = forwardRef<HTMLDivElement, SignatureCardProps>(func
             </span>
           ))}
         </div>
-        <div>
-          <strong className="id-title">{label}</strong>
-          {detail && <div className="id-note mt-0.5">{detail}</div>}
-        </div>
-        <div role="status" className="id-row">
-          <div className="flex flex-1 gap-0.5" aria-hidden="true">
-            {signers.map(({ position }) => (
-              <span
-                key={position}
-                className={cn(
-                  "h-1 flex-1 rounded-full motion-safe:transition-colors",
-                  position <= count
-                    ? "bg-(--id-success)"
-                    : pending
-                      ? "bg-(--id-primary)"
-                      : "bg-(--id-line)",
-                )}
-              />
-            ))}
+      </div>
+      <div aria-hidden="true" className="id-mail" data-sealed={signed}>
+        <div className="id-envelope" />
+        <div className="id-letter">
+          <div className="id-ink">
+            <div className="id-rule" />
+            <div className="id-rule w-2/3" />
+            <div className="mx-auto mt-[1cqw] w-3/4 border-b border-current/20">
+              <svg viewBox="0 0 132 44" fill="none" className="w-full text-(--id-link)">
+                <title>Signature</title>
+                <path
+                  pathLength="1"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray="1 1"
+                  strokeDashoffset={pending || signed ? 0 : 1}
+                  className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-[700ms] motion-safe:ease-in-out"
+                  d="M5 32Q26 1 32 5C40 9 5 39 19 33S47 6 39 22S37 37 47 25Q51 19 51 24C50 34 63 18 59 23Q51 40 72 22C102 -6 82 3 70 22S76 31 82 26Q89 18 87 26T96 24C99 19 93 30 103 26L126 16Q116 29 40 39"
+                />
+              </svg>
+            </div>
           </div>
-          <span className="id-note tabular-nums">
-            {count} of {total}
-            <span className="sr-only"> signed</span>
-          </span>
+          <div className="id-crease">
+            <div className="id-letterhead">
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-[4cqw] font-semibold tracking-tight">
+                  Agreement
+                </span>
+                <svg
+                  viewBox="0 0 32 32"
+                  className="size-[5cqw] text-(--id-series)"
+                  stroke="currentColor"
+                  fill="none"
+                >
+                  <title>Seal</title>
+                  {Array.from({ length: 8 }, (_, i) => i * 22.5).map((angle) => (
+                    <ellipse
+                      key={angle}
+                      cx="16"
+                      cy="16"
+                      rx="6"
+                      ry="15"
+                      transform={`rotate(${angle} 16 16)`}
+                    />
+                  ))}
+                </svg>
+              </div>
+              {[100, 87, 96, 64].map((width) => (
+                <div className="id-rule" key={width} style={{ width: `${width}%` }} />
+              ))}
+            </div>
+          </div>
         </div>
+        <div className="id-pocket" />
+        <div className="id-flap" />
+        <div className="id-seal">
+          <Icon name="check" />
+        </div>
+      </div>
+      <div className="id-row justify-between">
+        <span className="id-note tabular-nums" role="status">
+          {count} of {total} signed
+        </span>
         <div className="id-row min-h-8">
           <Button
             size="sm"
@@ -162,11 +165,7 @@ export const SignatureCard = forwardRef<HTMLDivElement, SignatureCardProps>(func
           {signed && children}
         </div>
       </div>
-      {failed && !signed && (
-        <p role="alert" className="col-span-2">
-          Could not save the signature. Try again.
-        </p>
-      )}
+      {failed && !signed && <p role="alert">Could not save the signature. Try again.</p>}
     </div>
   );
 });

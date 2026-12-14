@@ -583,13 +583,14 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
   {
     slug: "activity-heatmap",
     title: "ActivityHeatmap",
-    group: "Developer tools",
-    summary: "Inspect daily activity and its sources.",
+    group: "Highlights",
+    summary: "Raise a calendar into a skyline of daily activity.",
     description:
-      "Hover for a daily total. Select a day and open the breakdown to inspect its sources. Up and down move one day, left and right move one week. Pass consecutive UTC dates in YYYY-MM-DD order with nonnegative counts.",
+      "Switch between Grid and Terrain to see event counts as color and height. Hover for a daily total. Select a day and open the breakdown to inspect its sources. Use Grid to reach dates behind taller columns. Up and down move one day, left and right move one week. Pass consecutive UTC dates in YYYY-MM-DD order with nonnegative counts.",
     props: [
       ["days", "ActivityDay[]", "Required"],
       ["label", "string", "Activity"],
+      ["defaultTerrain", "boolean", "false"],
       ["onSelectDay", "(day) => void", "—"],
       ["disabled", "boolean", "false"],
     ],
@@ -597,10 +598,10 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
   {
     slug: "signature-card",
     title: "SignatureCard",
-    group: "Collaboration",
-    summary: "Show signing progress and confirm a saved signature.",
+    group: "Highlights",
+    summary: "Sign the page and watch the envelope seal.",
     description:
-      "Sign the sample agreement to see the ink appear. The mark is decorative. This demo saves nothing. In your app, connect onSign to your signing flow, set signed after confirmation and reject the promise to offer a retry.",
+      "Ink follows the pending request. The envelope closes only when signed is true. The mark is decorative. This demo saves nothing. In your app, connect onSign to your signing flow, set signed after confirmation and reject the promise to offer a retry.",
     props: [
       ["label", "string", "Required"],
       ["detail", "string", "—"],
@@ -615,10 +616,10 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
   {
     slug: "parallel-run",
     title: "ParallelRun",
-    group: "Developer tools",
-    summary: "Follow concurrent tasks and retry a failed check.",
+    group: "Highlights",
+    summary: "Trace each check and rerun the failed path.",
     description:
-      "Open a check to inspect its output. Retry the failed task or start another run and stop it midway. Supply a stable ID for each task and update its state as results arrive.",
+      "Each branch follows one task. Select its node or open the check to inspect its output. Retry the failed task or start another run and stop it midway. Supply a stable ID for each task and update its state as results arrive.",
     props: [
       ["label", "string", "Required"],
       ["tasks", "RunTask[]", "Required"],

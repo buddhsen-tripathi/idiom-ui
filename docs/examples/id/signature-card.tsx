@@ -12,7 +12,7 @@ export default function Example() {
       signedBy={["Sam Park"]}
       signed={signed}
       onSign={async () => {
-        await new Promise((resolve) => setTimeout(resolve, 1100));
+        await new Promise((resolve) => setTimeout(resolve, 850));
         setSigned(true);
       }}
     >

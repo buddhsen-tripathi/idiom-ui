@@ -12,5 +12,5 @@ const days = Array.from({ length: 96 }, (_, i) => {
   };
 });
 export default function Example() {
-  return <ActivityHeatmap label="Engineering" days={days} />;
+  return <ActivityHeatmap label="Engineering" defaultTerrain days={days} />;
 }
