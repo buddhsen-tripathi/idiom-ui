@@ -273,7 +273,8 @@ test("contrast hints follow the mode without changing preset colors", async ({ p
   const panel = page.getByRole("dialog", { name: "Component themes" });
   const violet = panel.getByRole("button", { name: "Violet Bloom", exact: true });
   await expect(violet).not.toHaveAttribute("aria-description");
-  await panel.getByRole("combobox", { name: "Color mode" }).selectOption("dark");
+  await panel.getByRole("combobox", { name: "Color mode" }).click();
+  await page.getByRole("option", { name: "Dark", exact: true }).click();
   await expect(violet).toHaveAccessibleDescription(/Low primary button text contrast/);
   await expect(violet).toContainText(/4\.1\d:1/);
   await expect(panel).toBeInViewport({ ratio: 1 });

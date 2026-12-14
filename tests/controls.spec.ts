@@ -5,7 +5,8 @@ test("the gallery filters by category and preserves the selection in list view",
   page,
 }) => {
   await page.goto("/cf/overview");
-  await page.getByRole("combobox", { name: "Filter components" }).selectOption({ label: "Forms" });
+  await page.getByRole("combobox", { name: "Filter components" }).click();
+  await page.getByRole("option", { name: "Forms", exact: true }).click();
   const main = page.getByRole("main");
   await expect(main.getByRole("article")).toHaveCount(15);
   await page.getByRole("button", { name: "List view" }).click();

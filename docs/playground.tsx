@@ -1,9 +1,12 @@
 import { type ChangeEvent, useContext, useLayoutEffect, useRef, useState } from "react";
+import { Checkbox } from "../registry/id/checkbox";
 import { type Appearance, Scope, type Site } from "../registry/lib/kit";
 import { ProjectSettings } from "../registry/project-settings";
 import template from "../registry/ui.tsx?raw";
 import { collections, useDocs } from "./collection";
+import { DocsSelect } from "./controls";
 import { imported, type ThemeChoice, ThemeContext } from "./custom-theme";
+import { Icon } from "./icon";
 import { kits } from "./kits";
 import { Outline, PageTitle, useCopy } from "./navigation";
 import { Snippet } from "./pages";
@@ -155,7 +158,7 @@ export default function Playground() {
               aria-label={`Choose palette, ${current?.name ?? "Default"}`}
             >
               <span style={{ backgroundColor: theme[mode]?.primary ?? `var(--${site}-primary)` }} />
-              {current?.name ?? "Default"} <span aria-hidden="true">▾</span>
+              {current?.name ?? "Default"} <Icon name="down" size={13} />
             </button>
           </div>
           <Scope
@@ -188,6 +191,7 @@ export default function Playground() {
             <Scope site={site} theme={theme} dark={dark} className="studio-swatches">
               {swatches.map(([key, label, token]) => (
                 <label key={key} htmlFor={`swatch-${key}`}>
+                  {label}
                   <span style={{ backgroundColor: `var(--${site}-${token})` }}>
                     <ColorInput
                       id={`swatch-${key}`}
@@ -195,69 +199,58 @@ export default function Playground() {
                       onChange={(value) => tint(key, value)}
                     />
                   </span>
-                  {label}
                 </label>
               ))}
             </Scope>
             <div className="studio-options">
-              <label>
-                Texture
-                <select
-                  value={changes.texture ?? "plain"}
-                  onChange={(e) => update({ texture: e.target.value as Appearance["texture"] })}
-                >
-                  <option value="plain">Plain</option>
-                  <option value="sheen">Sheen</option>
-                  <option value="linen">Linen</option>
-                </select>
-              </label>
-              <label>
-                Corners
-                <select
-                  value={changes.radius ?? ""}
-                  onChange={(e) => update({ radius: e.target.value || undefined })}
-                >
-                  <option value="">Original</option>
-                  {[0, 4, 8, 12, 16, 20].map((n) => (
-                    <option key={n} value={`${n}px`}>
-                      {n}px
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Font
-                <select
-                  value={changes.font ?? ""}
-                  onChange={(e) => update({ font: e.target.value || undefined })}
-                >
-                  <option value="">Original</option>
-                  <option value="system-ui, sans-serif">System</option>
-                  <option value="Georgia, serif">Serif</option>
-                  <option value="ui-monospace, monospace">Mono</option>
-                </select>
-              </label>
-              <label>
-                Shadow
-                <select
-                  value={changes.shadow ?? ""}
-                  onChange={(e) => update({ shadow: e.target.value || undefined })}
-                >
-                  <option value="">Original</option>
-                  <option value="none">None</option>
-                  <option value="0 3px 12px #0002">Soft</option>
-                  <option value="0 10px 24px #0003">Deep</option>
-                </select>
-              </label>
-            </div>
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={!!changes.colorsOnly}
-                onChange={(e) => update({ colorsOnly: e.target.checked })}
+              <DocsSelect
+                label="Texture"
+                value={changes.texture ?? "plain"}
+                onChange={(texture) => update({ texture: texture as Appearance["texture"] })}
+                items={[
+                  { value: "plain", label: "Plain" },
+                  { value: "sheen", label: "Sheen" },
+                  { value: "linen", label: "Linen" },
+                ]}
               />
-              Use only colors from the theme
-            </label>
+              <DocsSelect
+                label="Corners"
+                value={changes.radius ?? ""}
+                onChange={(radius) => update({ radius: radius || undefined })}
+                items={[
+                  { value: "", label: "Original" },
+                  ...[0, 4, 8, 12, 16, 20].map((n) => ({ value: `${n}px`, label: `${n}px` })),
+                ]}
+              />
+              <DocsSelect
+                label="Font"
+                value={changes.font ?? ""}
+                onChange={(font) => update({ font: font || undefined })}
+                items={[
+                  { value: "", label: "Original" },
+                  { value: "system-ui, sans-serif", label: "System" },
+                  { value: "Georgia, serif", label: "Serif" },
+                  { value: "ui-monospace, monospace", label: "Mono" },
+                ]}
+              />
+              <DocsSelect
+                label="Shadow"
+                value={changes.shadow ?? ""}
+                onChange={(shadow) => update({ shadow: shadow || undefined })}
+                items={[
+                  { value: "", label: "Original" },
+                  { value: "none", label: "None" },
+                  { value: "0 3px 12px #0002", label: "Soft" },
+                  { value: "0 10px 24px #0003", label: "Deep" },
+                ]}
+              />
+            </div>
+            <Checkbox
+              className="docs-check"
+              label="Use only colors from the theme"
+              checked={!!changes.colorsOnly}
+              onChange={(e) => update({ colorsOnly: e.target.checked })}
+            />
           </div>
         </div>
         <h2 id="install" data-section="">

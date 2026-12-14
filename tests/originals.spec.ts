@@ -216,7 +216,13 @@ test("old component directory links open the dashboard without adding history", 
 test("the color mode follows the system", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Browse themes/ }).click();
-  await page.getByRole("combobox", { name: "Color mode" }).selectOption("system");
+  const mode = page.getByRole("combobox", { name: "Color mode" });
+  await mode.press("Enter");
+  await expect(page.getByRole("option", { name: "Dark" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(mode).toBeFocused();
+  await mode.click();
+  await page.getByRole("option", { name: "System", exact: true }).click();
   await page.keyboard.press("Escape");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveClass("dark");

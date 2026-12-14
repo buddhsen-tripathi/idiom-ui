@@ -15,7 +15,8 @@ test("one form keeps its state, palette and texture across all three designs", a
   await page.getByRole("menuitem", { name: "Preview", exact: true }).click();
   await page.getByRole("button", { name: "Choose palette" }).click();
   await page.getByRole("button", { name: "Tide", exact: true }).click();
-  await page.getByLabel("Texture").selectOption("linen");
+  await page.getByRole("combobox", { name: "Texture" }).click();
+  await page.getByRole("option", { name: "Linen", exact: true }).click();
   await expect(page.getByLabel("Primary", { exact: true })).toHaveValue("#00675f");
   const save = preview.getByRole("button", { name: "Save changes" });
   const design = page.getByRole("navigation", { name: "Preview design" });
@@ -38,7 +39,8 @@ test("one form keeps its state, palette and texture across all three designs", a
   }
   await page.getByLabel("Use only colors").uncheck();
   await expect(save).toHaveCSS("border-radius", "12px");
-  await page.getByLabel("Corners").selectOption("4px");
+  await page.getByRole("combobox", { name: "Corners" }).click();
+  await page.getByRole("option", { name: "4px", exact: true }).click();
   await expect(save).toHaveCSS("border-radius", "4px");
   await page.getByRole("button", { name: "Copy ui.tsx" }).click();
   const config = await page.evaluate(() => navigator.clipboard.readText());
@@ -143,3 +145,42 @@ for (const width of [1600, 360]) {
     expect(await positions.evaluate((tops) => [...tops])).toEqual([bounds?.y]);
   });
 }
+
+test("playground options share the docs styling and support keyboard editing", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 720 });
+  await page.goto("/id/playground");
+  const tools = page.locator(".studio-tools");
+  const toggle = tools.getByRole("checkbox", { name: /Use only colors/ });
+  const swatch = tools.getByLabel("Primary", { exact: true });
+  await expect(toggle).toHaveCSS("appearance", "none");
+  await expect(tools.locator("select")).toHaveCount(0);
+  await expect(swatch).toHaveCSS("height", "34px");
+  for (const mode of ["light", "dark"]) {
+    if (mode === "dark") await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    for (const name of ["Texture", "Corners", "Font", "Shadow"]) {
+      const field = tools.getByRole("combobox", { name, exact: true });
+      await expect(field).toHaveCSS("height", "34px");
+      await field.press("Enter");
+      const list = page.getByRole("listbox", { name });
+      await expect(list).toBeInViewport({ ratio: 1 });
+      await expect(list.getByRole("option", { selected: true })).toHaveCount(1);
+      if (name === "Shadow") await audit(page);
+      await page.keyboard.press("Escape");
+      await expect(field).toBeFocused();
+      await expect(list).toBeHidden();
+    }
+  }
+  const shadow = tools.getByRole("combobox", { name: "Shadow" });
+  await shadow.press("Enter");
+  await expect(page.getByRole("option", { name: "Original" })).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("option", { name: "Deep" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(shadow).toHaveText("Deep");
+  await expect(shadow).toBeFocused();
+  await toggle.press("Space");
+  await expect(toggle).not.toBeChecked();
+  await tools.getByRole("button", { name: "Reset edits" }).click();
+  await expect(toggle).toBeChecked();
+  await expect(shadow).toHaveText("Original");
+});

@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useDocs } from "./collection";
 import { lowPrimaryContrast } from "./contrast";
+import { DocsSelect } from "./controls";
 import { type ThemeChoice, ThemeContext, themes, useCustomCSS } from "./custom-theme";
 import { Icon } from "./icon";
 import { useCopy } from "./navigation";
@@ -89,8 +90,14 @@ export function ThemeBrowser({ close }: { close?: () => void }) {
   const input = useRef<HTMLInputElement>(null);
   const inPicker = !!close;
   useEffect(() => {
-    if (inPicker && window.matchMedia("(pointer: fine)").matches)
-      input.current?.focus({ preventScroll: true });
+    const field = input.current;
+    if (
+      inPicker &&
+      window.matchMedia("(pointer: fine)").matches &&
+      !field?.closest("[popover]")?.contains(document.activeElement)
+    ) {
+      field?.focus({ preventScroll: true });
+    }
     return () => preview(null);
   }, [inPicker, preview]);
 
@@ -222,16 +229,17 @@ export function ThemePicker({ mode, setMode }: { mode: string; setMode: (mode: s
         </p>
         {open && <ThemeBrowser close={() => panel.current?.hidePopover()} />}
         <div className="theme-picker-footer">
-          <select
+          <DocsSelect
+            compact
+            label="Color mode"
             value={mode}
-            className="bg-(--paper)"
-            onChange={(e) => setMode(e.target.value)}
-            aria-label="Color mode"
-          >
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-            <option value="system">System</option>
-          </select>
+            onChange={setMode}
+            items={[
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+              { value: "system", label: "System" },
+            ]}
+          />
           <a href={href("theming/custom-theme")} onClick={() => panel.current?.hidePopover()}>
             Theme settings <Icon name="next" size={13} />
           </a>

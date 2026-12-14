@@ -1,9 +1,11 @@
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
 import { CodeHighlighted } from "../registry/cf/code-highlighted";
+import { Checkbox } from "../registry/id/checkbox";
 import skill from "../skills/idiom-ui/SKILL.md?raw";
 import { type ComponentDoc, collections, useDocs } from "./collection";
 
 import cliConfig from "./components.json?raw";
+import { DocsSelect } from "./controls";
 import { ThemeContext, ThemeEditor, useCustomCSS } from "./custom-theme";
 import ThemeExample from "./examples/semantic";
 import themeExampleSource from "./examples/semantic.tsx?raw";
@@ -82,22 +84,21 @@ export function Overview() {
         <p>Open a component to try it, copy its source, or install it.</p>
         <div className="gallery-controls">
           {groups.length > 1 && (
-            <select
-              aria-label="Filter components"
-              className="category"
+            <DocsSelect
+              compact
+              label="Filter components"
               value={category}
-              onChange={(event) => {
-                setCategory(event.target.value);
+              items={[
+                { value: "All", label: "All categories" },
+                ...groups.map((group) => ({ value: group, label: group })),
+              ]}
+              onChange={(group) => {
+                setCategory(group);
                 if (location.pathname.split("/")[3]) {
                   history.replaceState(history.state, "", href("overview"));
                 }
               }}
-            >
-              <option value="All">All categories</option>
-              {groups.map((group) => (
-                <option key={group}>{group}</option>
-              ))}
-            </select>
+            />
           )}
           <div className="switch-group">
             <button
@@ -209,10 +210,12 @@ function InstallTheme() {
   return (
     <>
       <p>
-        <label>
-          <input type="checkbox" checked={include} onChange={(e) => setInclude(e.target.checked)} />{" "}
-          Include {active.name} theme
-        </label>
+        <Checkbox
+          className="docs-check"
+          label={`Include ${active.name} theme`}
+          checked={include}
+          onChange={(e) => setInclude(e.target.checked)}
+        />
       </p>
       {include ? (
         <>

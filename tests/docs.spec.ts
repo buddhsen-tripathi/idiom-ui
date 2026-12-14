@@ -120,7 +120,8 @@ test("section links survive a reload and track the filtered gallery", async ({ p
     page.getByRole("main").getByRole("heading", { name: "Forms", level: 2 }),
   ).toBeInViewport();
   await outline.getByRole("link", { name: "Components" }).click();
-  await page.getByRole("combobox", { name: "Filter components" }).selectOption("Charts");
+  await page.getByRole("combobox", { name: "Filter components" }).click();
+  await page.getByRole("option", { name: "Charts", exact: true }).click();
   await expect(forms).toHaveCount(0);
   await expect(outline.getByRole("link", { name: "Charts" })).toBeVisible();
 });
@@ -296,7 +297,8 @@ test("multi-word sections scroll, survive reload and accept old links", async ({
   await tools.click();
   await expect(page).toHaveURL("/id/overview/developer-tools");
   await expect(tools).toHaveAttribute("aria-current", "location");
-  await page.getByRole("combobox", { name: "Filter components" }).selectOption("Interactions");
+  await page.getByRole("combobox", { name: "Filter components" }).click();
+  await page.getByRole("option", { name: "Interactions", exact: true }).click();
   await expect(page).toHaveURL("/id/overview");
   await expect(tools).toHaveCount(0);
 });
