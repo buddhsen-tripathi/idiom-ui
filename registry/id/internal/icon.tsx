@@ -1,4 +1,5 @@
 const paths = {
+  pulse: "M2 12h5l3-8 4 16 3-8h5",
   panel: "M3 4h18v16H3zM14 4v16",
   grip: "M9 6h.1M15 6h.1M9 12h.1M15 12h.1M9 18h.1M15 18h.1",
   people: "M15 20v-2q0-4-6-4t-6 4v2M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm4-3q5 3 0 6m1 4q4 1 4 5",

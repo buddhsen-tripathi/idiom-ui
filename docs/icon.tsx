@@ -4,6 +4,7 @@ const paths = {
   "report-stack": "M3 3h18v12H3zM5 18h14M7 21h10M7 12V9m5 3V6m5 6V8",
   "parallel-run":
     "M5 4v12q0 3 3 3h6M5 5h9M5 12h9M19 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  "particle-chart": "M3 17h.1M5 13h.1M7 16h.1M8 10h.1M10 13h.1M12 9l4 5 5-9M13 16h.1M16 19h.1",
   "activity-heatmap": "M4 4h16v16H4ZM4 10h16M4 15h16M10 4v16M15 4v16",
   "task-checklist": "m3 6 2 2 3-4m-5 9 2 2 3-4M12 6h9m-9 7h9M3 20h18",
   "member-access":

@@ -660,6 +660,44 @@
       ]
     },
     {
+      "name": "id-particle-chart",
+      "type": "registry:component",
+      "title": "ParticleChart",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/particle-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/particle-chart.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
       "name": "id-project-panel",
       "type": "registry:component",
       "title": "ProjectPanel",
