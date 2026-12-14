@@ -241,6 +241,34 @@ function InstallTheme() {
   );
 }
 
+function CopyExample({ usage }: { usage: string }) {
+  const { copy, feedback } = useCopy();
+  async function copyExample() {
+    if (await copy(usage)) return;
+    const code = document.querySelector("#usage + .snippet code");
+    if (!code) return;
+    code.scrollIntoView({ block: "center" });
+    window.getSelection()?.selectAllChildren(code);
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="copy-example"
+        onClick={copyExample}
+        aria-label="Copy example"
+        title="Copy example"
+      >
+        <Icon name={feedback === "Copied" ? "check" : "copy"} size={15} />
+        <span>Copy example</span>
+      </button>
+      <span className="sr-only" role="status">
+        {feedback}
+      </span>
+    </>
+  );
+}
+
 export function Detail({ item }: { item: ComponentDoc }) {
   const { collection, href, endpoint, install } = useDocs();
   const [view, setView] = useState<"preview" | "source" | "compare">("preview");
@@ -282,6 +310,7 @@ export function Detail({ item }: { item: ComponentDoc }) {
                 <Icon name="compare" size={15} /> Compare
               </button>
             )}
+            {collection.slug === "id" && view === "preview" && <CopyExample usage={usage} />}
           </div>
           {view === "compare" ? (
             <Suspense fallback="Loading previews…">
@@ -316,6 +345,8 @@ export function Detail({ item }: { item: ComponentDoc }) {
         <p>
           Run in a <a href={href("installation")}>configured project</a> or copy the files from
           Source.
+          {collection.slug === "id" &&
+            " Then use Copy example to get the full interactive preview."}
         </p>
         <Snippet text={install(slug)} />
         {collections.every((site) => site.components.some((item) => item.slug === slug)) && (

@@ -703,6 +703,15 @@ body:has(dialog[open]) {
   gap: 7px;
   font-weight: 550;
 }
+.file-tabs .copy-example {
+  margin-inline-start: auto;
+}
+@media (max-width: 540px) {
+  .file-tabs .copy-example > span:first-of-type,
+  .example > .file-tabs:first-child button[aria-pressed] svg {
+    display: none;
+  }
+}
 .file-tabs button[aria-pressed="true"],
 .file-tabs button:hover {
   background: var(--paper);

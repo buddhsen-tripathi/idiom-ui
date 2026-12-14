@@ -1,14 +1,14 @@
 # idiom
 
-React components for dashboards and developer tools. Try the same form in three designs, bring your own colors, and take the TypeScript source into your app.
+Animated React components for dashboards and developer tools. [Turn a calendar into a skyline](https://idiom.buddhsen.com/id/activity-heatmap), [trace parallel checks](https://idiom.buddhsen.com/id/parallel-run) or [seal a signed agreement](https://idiom.buddhsen.com/id/signature-card). Bring your own colors and take the TypeScript source into your app.
 
-[Browse components](https://idiom.buddhsen.com/id/overview) · [Open the playground](https://idiom.buddhsen.com/cf/playground) · [Installation guide](https://idiom.buddhsen.com/id/installation)
+[Browse components](https://idiom.buddhsen.com/id/overview) · [Open the playground](https://idiom.buddhsen.com/id/playground) · [Installation guide](https://idiom.buddhsen.com/id/installation)
 
 ## Use with an AI agent
 
 [Copy instructions for chat](https://idiom.buddhsen.com/id/installation/ai-skill) or [download SKILL.md](https://idiom.buddhsen.com/SKILL.md). Paste the instructions into a conversation or your project’s custom instructions, then describe the UI you want.
 
-> Build a project settings form with Idiom’s Vercel controls. Use our existing colors and keep the design switchable.
+> Add Idiom’s activity heatmap to our dashboard. Start in Terrain view, use our palette and show the source breakdown for a selected day.
 
 For agents that support [Skills CLI](https://github.com/vercel-labs/skills), install the [Idiom skill](skills/idiom-ui/SKILL.md) from the repository.
 
@@ -20,17 +20,32 @@ npx skills add buddhsen-tripathi/idiom-ui --skill idiom-ui
 
 Use React 19, TypeScript and Tailwind CSS v4. The shadcn CLI copies source files into your project. There is no idiom runtime or dependency on shadcn/ui components.
 
-Keep your existing `components.json`, or adapt the [example configuration](docs/components.json) to your app’s aliases. Run this in your app to add the Cloudflare-inspired button.
+Use **Copy example** to take the preview’s data and interactions into your app. Five installs include a featured animation alongside the shared control.
+
+| Install path                                          | Featured export  | Shared control |
+| ----------------------------------------------------- | ---------------- | -------------- |
+| [id/switch](https://idiom.buddhsen.com/id/switch)     | `DayNightSwitch` | `Switch`       |
+| [id/input](https://idiom.buddhsen.com/id/input)       | `PixelAvatar`    | `Input`        |
+| [id/badge](https://idiom.buddhsen.com/id/badge)       | `EventStream`    | `Badge`        |
+| [id/radio](https://idiom.buddhsen.com/id/radio)       | `LayoutSelector` | `Radio`        |
+| [id/checkbox](https://idiom.buddhsen.com/id/checkbox) | `DocumentFolder` | `Checkbox`     |
+
+Keep your existing `components.json`, or adapt the [example configuration](docs/components.json) to your app’s aliases. Run this in your app to add the activity heatmap.
 
 ```sh
-npx shadcn add https://idiom.buddhsen.com/r/cf/button.json
+npx shadcn add https://idiom.buddhsen.com/r/id/activity-heatmap.json
 ```
 
 ```tsx
-import { Button } from "@/components/idiom/cf/button";
+import { ActivityHeatmap } from "@/components/idiom/id/activity-heatmap";
 
-export function Save() {
-  return <Button type="submit">Save changes</Button>;
+const days = Array.from({ length: 84 }, (_, i) => ({
+  date: new Date(Date.UTC(2026, 0, 5 + i)).toISOString().slice(0, 10),
+  counts: { Commits: (i * 17) % 23, Reviews: (i * 3) % 8 },
+}));
+
+export function Activity() {
+  return <ActivityHeatmap label="Engineering" days={days} defaultTerrain />;
 }
 ```
 
@@ -38,7 +53,7 @@ To install manually, open **Source** on the component page. Copy the files into 
 
 ## Switch designs with one import
 
-Open the [playground](https://idiom.buddhsen.com/cf/playground) and edit the project settings form. Switch collections to compare layout, controls and interactions without losing your draft. Pick a theme or import CSS or JSON. **Use only colors** keeps the original typography, corners and shadows. You can also adjust individual colors, texture, corners, font and shadow.
+Open the [playground](https://idiom.buddhsen.com/id/playground) and edit the project settings form. Switch collections to compare layout, controls and interactions without losing your draft. Pick a theme or import CSS or JSON. **Use only colors** keeps the original typography, corners and shadows. You can also adjust individual colors, texture, corners, font and shadow.
 
 Install the optional kit once to get all three designs for 12 shared controls.
 
@@ -71,11 +86,11 @@ The [settings form](registry/project-settings.tsx) keeps edits in memory. Pass a
 
 ## Collections
 
-| Collection                                                    | ID   | Examples                                                          |
-| ------------------------------------------------------------- | ---- | ----------------------------------------------------------------- |
-| [Idiom](https://idiom.buddhsen.com/id/overview)               | `id` | Dockable project panels, reports, signing cards and parallel runs |
-| [Cloudflare-inspired](https://idiom.buddhsen.com/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists  |
-| [Vercel-inspired](https://idiom.buddhsen.com/vc/overview)     | `vc` | Deployment status filter, dialogs, tables and tabs                |
+| Collection                                                    | ID   | Examples                                                           |
+| ------------------------------------------------------------- | ---- | ------------------------------------------------------------------ |
+| [Idiom](https://idiom.buddhsen.com/id/overview)               | `id` | Particle charts, 3D activity maps, signing cards and parallel runs |
+| [Cloudflare-inspired](https://idiom.buddhsen.com/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists   |
+| [Vercel-inspired](https://idiom.buddhsen.com/vc/overview)     | `vc` | Deployment status filter, dialogs, tables and tabs                 |
 
 The shared kit includes Badge, Button, Card, Checkbox, Dialog, Dropdown, Input, InputArea, Radio, Switch, Table and Tabs. Install collection-specific components separately. For example, the [filter builder](https://idiom.buddhsen.com/id/filter-builder) includes its dropdown dependency.
 

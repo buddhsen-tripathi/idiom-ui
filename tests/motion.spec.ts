@@ -153,6 +153,29 @@ test("small controls stay interactive on a narrow screen with motion disabled", 
   }
 });
 
+test("copy example includes the scene, with a selectable fallback on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        async writeText(text: string) {
+          if (sessionStorage.getItem("copy")) throw new Error("Denied");
+          sessionStorage.setItem("copy", text);
+        },
+      },
+    });
+  });
+  await page.goto("/id/switch");
+  const action = page.getByRole("button", { name: "Copy example" });
+  const usage = await page.locator("#usage + .snippet code").textContent();
+  expect(usage).toContain("@/components/idiom/id/switch");
+  expect(usage).toContain("<DayNightSwitch");
+  await action.press("Enter");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copy"))).toBe(usage);
+  await action.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe(usage);
+});
+
 test("the day/night landscape is a clickable switch at phone width", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/id/switch");
