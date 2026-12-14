@@ -60,7 +60,7 @@ test("heatmap has one tab stop, date previews, and keyboard source inspection", 
 
 test("checklist keeps completion and assignment when groups are collapsed", async ({ page }) => {
   await page.goto("/id/task-checklist");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   const task = panel.getByRole("checkbox", { name: "Review changelog" });
   await task.press("Space");
   await expect(panel.getByRole("status")).toHaveText("2 of 5 done");
@@ -84,7 +84,7 @@ test("role changes can be discarded or saved without touching the owner", async 
   request,
 }) => {
   await page.goto("/id/member-access");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   const role = panel.getByRole("button", { name: /Role for Alex/ });
   await expect(panel.getByRole("button", { name: /Role for Sana/ })).toHaveCount(0);
   await role.press("ArrowDown");
@@ -104,7 +104,7 @@ test("role changes can be discarded or saved without touching the owner", async 
 
 test("deployment status multiselect remains open and restores trigger focus", async ({ page }) => {
   await page.goto("/vc/status-filter");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   const trigger = panel.getByRole("button", { name: /Status/ });
   await trigger.press("ArrowDown");
   const ready = page.getByRole("menuitemcheckbox", { name: "Ready" });

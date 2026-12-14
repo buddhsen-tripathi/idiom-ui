@@ -125,7 +125,7 @@ test("deployment stages expose logs and resume after a retry", async ({ page }) 
 
 test("multiple filters combine and removing a condition restores results", async ({ page }) => {
   await page.goto("/id/filter-builder");
-  const panel = page.locator("#preview");
+  const panel = page.locator("#preview .canvas");
   await panel.getByText("Add filter").click();
   await panel.getByRole("button", { name: "Field 2, Status" }).press("ArrowDown");
   await page.getByRole("menuitem", { name: "Branch" }).click();

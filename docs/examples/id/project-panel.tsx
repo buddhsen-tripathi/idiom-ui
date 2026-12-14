@@ -33,6 +33,50 @@ const files = [
     note: "Try grouping files by recent activity.",
   },
 ];
+const inks = ["#ffb366", "#86baed", "#bda1f5", "#94d4ba"];
+function Cover({ index }: { index: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 128 72"
+      className="w-full rounded-[5px]"
+      fill="none"
+      style={{ background: inks[index] }}
+    >
+      <g stroke="#17171b" strokeWidth="1.4">
+        {Array.from({ length: 17 }, (_, i) => i).map((i) => {
+          if (index === 0)
+            return (
+              <ellipse
+                key={i}
+                cx={31 + 4 * i}
+                cy={45 - i}
+                rx="18"
+                ry="30"
+                transform={`rotate(${i * 4} 64 36)`}
+              />
+            );
+          if (index === 1)
+            return <path key={i} d={`M${i * 8} 75 Q64 ${-55 + i * 7} 128 ${i * 5}`} />;
+          if (index === 2)
+            return (
+              <rect
+                key={i}
+                width="56"
+                height="56"
+                x="36"
+                y="8"
+                rx="12"
+                transform={`rotate(${i * 5} 64 36)`}
+              />
+            );
+          return <path key={i} d={`M-2 ${i * 4} Q40 ${92 - i * 4} 64 36 T130 ${90 - i * 5}`} />;
+        })}
+      </g>
+    </svg>
+  );
+}
+
 export default function Example() {
   const [query, setQuery] = useState("");
   const [file, setFile] = useState(files[0]);
@@ -52,39 +96,25 @@ export default function Example() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          {Array.from(new Set(results.map((item) => item.group))).map((group) => (
-            <div key={group}>
-              <div className="id-note mb-1 px-2">{group}</div>
-              {results
-                .filter((item) => item.group === group)
-                .map((item) => (
-                  <button
-                    key={item.name}
-                    type="button"
-                    onClick={() => {
-                      setFile(item);
-                      if (!docked) close();
-                    }}
-                    aria-pressed={item === file}
-                    className="id-action w-full justify-start gap-2 border-0 px-2 text-left text-xs"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                    >
-                      <path d="M3 1.5h6L13 5v9.5H3zM9 2v3h3M5 8h6m-6 3h4" />
-                    </svg>
-                    <span className="flex-1">{item.name}</span>
-                    <span className="text-[11px] tabular-nums">{item.time}</span>
-                  </button>
-                ))}
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-1">
+            {results.map((item) => (
+              <button
+                type="button"
+                key={item.name}
+                aria-pressed={item === file}
+                className="group grid content-start gap-1.5 rounded-(--id-radius) border border-transparent p-1.5 text-left text-xs font-medium hover:bg-(--id-subtle) aria-pressed:border-(--id-control) aria-pressed:bg-(--id-subtle)"
+                onClick={() => {
+                  setFile(item);
+                  if (!docked) close();
+                }}
+              >
+                <span className="block origin-bottom-left motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-3 motion-safe:group-focus-visible:-rotate-3">
+                  <Cover index={files.indexOf(item)} />
+                </span>
+                <span>{item.name}</span>
+              </button>
+            ))}
+          </div>
           {!results.length && (
             <span role="status" className="id-note px-2 py-3">
               No files found
@@ -95,10 +125,17 @@ export default function Example() {
     >
       <div aria-live="polite">
         {file && (
-          <div key={file.name} className="id-change grid max-w-72 gap-4">
-            <span className="id-note">{file.group} / Draft</span>
+          <div
+            key={file.name}
+            className="id-document grid max-w-72 gap-3 rounded-(--id-radius) border border-(--id-line) bg-(--id-surface) p-4 shadow-(--id-shadow)"
+          >
+            <div className="id-row justify-between">
+              <span className="id-note">{file.group} / Draft</span>
+              <span className="id-note">{file.time} ago</span>
+            </div>
+            <Cover index={files.indexOf(file)} />
             <strong className="text-xl font-semibold tracking-tight">{file.name}</strong>
-            <p>{file.text}</p>
+            <p className="text-[13px]">{file.text}</p>
             <div className="id-rail text-[13px]">
               <strong>Next step</strong>
               <p>{file.note}</p>

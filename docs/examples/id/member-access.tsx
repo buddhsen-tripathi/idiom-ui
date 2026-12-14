@@ -12,6 +12,11 @@ export default function Example() {
   return (
     <MemberAccess
       members={members}
+      permissions={{
+        Viewer: ["viewing"],
+        Editor: ["viewing", "editing"],
+        Admin: ["viewing", "editing", "invitations", "billing"],
+      }}
       roles={["Admin", "Editor", "Viewer"]}
       onSave={(changes) => {
         setMembers((current) =>

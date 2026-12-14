@@ -31,7 +31,7 @@ export const ReportStack = forwardRef<HTMLDivElement, ReportStackProps>(function
   return (
     <div
       ref={ref}
-      className={cn("id-panel gap-2 border-0 bg-transparent p-0 shadow-none", className)}
+      className={cn("id-panel id-stack gap-0 border-0 bg-transparent p-0 shadow-none", className)}
       {...props}
     >
       {reports.map((report, index) => {
@@ -40,9 +40,10 @@ export const ReportStack = forwardRef<HTMLDivElement, ReportStackProps>(function
         return (
           <div
             key={report.id}
+            data-open={open}
             className={cn(
-              "min-w-0 rounded-[calc(var(--id-radius)+6px)] border border-(--id-line) bg-(--id-surface) motion-safe:transition-[margin,box-shadow] motion-safe:duration-300",
-              open ? "shadow-(--id-shadow)" : "mx-2",
+              "id-sheet min-w-0 rounded-[calc(var(--id-radius)+6px)] border border-(--id-line) bg-(--id-surface) shadow-(--id-shadow)",
+              !open && "mx-2",
             )}
           >
             <button
@@ -75,7 +76,7 @@ export const ReportStack = forwardRef<HTMLDivElement, ReportStackProps>(function
               id={id}
               inert={!open}
               className={cn(
-                "grid motion-safe:transition-[grid-template-rows,opacity,visibility] motion-safe:duration-[240ms] motion-safe:ease-out",
+                "grid motion-safe:transition-[grid-template-rows,opacity,visibility] motion-safe:duration-[380ms] motion-safe:ease-out",
                 open ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
               )}
             >

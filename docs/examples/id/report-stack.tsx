@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { ReportStack } from "../../../registry/id/report-stack";
 
 const reports = [
@@ -40,8 +40,13 @@ function Week({ values, label }: { values: number[]; label: string }) {
           >
             <span className="flex items-end overflow-hidden rounded-sm bg-(--id-subtle)">
               <span
-                style={{ height: `${(value / Math.max(...values)) * 100}%` }}
-                className="w-full rounded-sm bg-(--id-series) opacity-40 group-hover:opacity-75 group-aria-pressed:opacity-100 motion-safe:transition-opacity"
+                style={
+                  {
+                    "--id-delay": `${i * 28}ms`,
+                    height: `${(value / Math.max(...values)) * 100}%`,
+                  } as CSSProperties
+                }
+                className="id-report-bar w-full rounded-sm bg-(--id-series) opacity-40 group-hover:opacity-75 group-aria-pressed:opacity-100 "
               />
             </span>
             {days[i]}

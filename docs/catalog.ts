@@ -700,7 +700,7 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     group: "Collaboration",
     summary: "Track progress across groups of assigned tasks.",
     description:
-      "Expand a group to add tasks or mark them done. Use unique task IDs across all groups. The parent owns completion state.",
+      "Each task fills one segment of the ring. Expand a group to add tasks or mark them done. Use unique task IDs across all groups. The parent owns completion state.",
     props: [
       ["label", "string", "Required"],
       ["groups", "ChecklistGroup[]", "Required"],
@@ -715,10 +715,11 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     group: "Collaboration",
     summary: "Review role changes before saving them together.",
     description:
-      "Edit a member's role, then discard or save the changes. Locked roles stay read-only. The demo keeps changes in memory. In your app, authorize updates on the server and refresh members when saving succeeds.",
+      "Select a role to compare the old and new permissions beneath the member’s name. Discard or save the changes. Locked roles stay read-only. The demo keeps changes in memory. In your app, authorize updates on the server and refresh members when saving succeeds.",
     props: [
       ["members", "Member[]", "Required"],
       ["roles", "string[]", "Required"],
+      ["permissions", "Record<string, readonly string[]>", "—"],
       ["onSave", "(changes: RoleChange[]) => void | Promise<void>", "Required"],
       ["disabled", "boolean", "false"],
     ],
@@ -729,7 +730,7 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     group: "Interactions",
     summary: "Switch between reports without losing selections.",
     description:
-      "Open a report to explore its daily totals. Select a bar, then switch reports and return to your selection. Use a unique ID per report. Pass null to collapse the stack.",
+      "Pull a report out of the stack to see its daily totals. Select a bar, then switch reports and return to your selection. Use a unique ID per report. Pass null to collapse the stack.",
     props: [
       ["reports", "Report[]", "Required"],
       ["value", "string | null", "—"],
@@ -744,10 +745,11 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     group: "Interactions",
     summary: "Combine conditions and see results change.",
     description:
-      "Add or remove conditions to narrow down a list of builds. Each condition must match. The parent owns the rules and renders the results.",
+      "Add or remove conditions to narrow down a list of builds. Each condition must match. Pass matches with short, unique labels to move results between the two rows as the rules change.",
     props: [
       ["fields", "Record<string, string[]>", "Required"],
       ["value", "Filter[]", "Required"],
+      ["matches", "{ label: string, included: boolean }[]", "—"],
       ["onValueChange", "(rules) => void", "Required"],
       ["children", "ReactNode", "—"],
       ["disabled", "boolean", "false"],

@@ -24,19 +24,79 @@ export const TaskChecklist = forwardRef<HTMLDivElement, TaskChecklistProps>(func
 ) {
   const tasks = groups.flatMap((group) => group.tasks);
   const done = tasks.filter((task) => task.done).length;
+  const complete = tasks.length > 0 && done === tasks.length;
+  const fraction = done / (tasks.length || 1);
   return (
     <div ref={ref} className={cn("id-panel", className)} {...props}>
       <div className="id-row">
+        <svg
+          className="shrink-0"
+          width="44"
+          height="44"
+          viewBox="0 0 44 44"
+          aria-hidden="true"
+          fill="none"
+        >
+          <circle cx="22" cy="22" r="18" stroke="var(--id-line)" strokeWidth="3" />
+          <circle
+            cx="22"
+            cy="22"
+            r="18"
+            transform="rotate(-90 22 22)"
+            pathLength="100"
+            strokeDasharray="100"
+            strokeDashoffset={100 * (1 - fraction)}
+            strokeLinecap="round"
+            stroke="var(--id-success)"
+            strokeWidth="3"
+            className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-500"
+          />
+          <path
+            d="M14 22l5 5 11-11"
+            pathLength="1"
+            strokeDasharray="1"
+            strokeDashoffset={complete ? 0 : 1}
+            stroke="var(--id-success)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={cn(
+              "motion-safe:transition-[stroke-dashoffset] motion-safe:duration-300",
+              complete && "motion-safe:delay-300",
+            )}
+          />
+          {!complete && (
+            <text
+              x="22"
+              y="25.5"
+              fontSize="10"
+              fontWeight="600"
+              textAnchor="middle"
+              fill="currentColor"
+            >
+              {Math.round(fraction * 100)}%
+            </text>
+          )}
+        </svg>
         <strong className="id-title">{label}</strong>
         <span role="status" className="id-note tabular-nums">
           {done} of {tasks.length} done
         </span>
       </div>
-      <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-(--id-highlight)">
-        <div
-          className="h-full rounded-full bg-(--id-success) motion-safe:transition-[width] motion-safe:duration-300"
-          style={{ width: `${(done * 100) / (tasks.length || 1)}%` }}
-        />
+      <div aria-hidden="true" className="flex gap-1">
+        {tasks.map((task) => (
+          <span
+            key={task.id}
+            className="h-1 flex-1 overflow-hidden rounded-full bg-(--id-highlight)"
+          >
+            <span
+              className={cn(
+                "block size-full origin-left bg-(--id-success) motion-safe:transition-transform motion-safe:duration-300",
+                !task.done && "scale-x-0",
+              )}
+            />
+          </span>
+        ))}
       </div>
       <div className="grid gap-1.5">
         {groups.map((group, i) => {
@@ -66,8 +126,8 @@ export const TaskChecklist = forwardRef<HTMLDivElement, TaskChecklistProps>(func
                       label={
                         <span
                           className={cn(
-                            "cursor-pointer motion-safe:transition-colors",
-                            task.done && "text-(--id-muted) line-through",
+                            "cursor-pointer bg-linear-to-r from-current to-current bg-left bg-no-repeat motion-safe:transition-[background-size,color] motion-safe:duration-300",
+                            task.done ? "text-(--id-muted) bg-size-[100%_1px]" : "bg-size-[0%_1px]",
                           )}
                         >
                           {task.label}

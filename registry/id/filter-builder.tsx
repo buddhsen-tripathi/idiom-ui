@@ -1,5 +1,5 @@
 "use client";
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type CSSProperties, forwardRef } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
 import { Icon } from "./internal/icon";
@@ -7,13 +7,14 @@ import "./theme.css";
 
 export type Filter = { field: string; operator: "is" | "is not"; value: string };
 export type FilterBuilderProps = Omit<ComponentPropsWithoutRef<"div">, "onChange"> & {
+  matches?: { label: string; included: boolean }[];
   fields: Record<string, readonly string[]>;
   value: Filter[];
   onValueChange: (rules: Filter[]) => void;
   disabled?: boolean;
 };
 export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(function FilterBuilder(
-  { fields, value, onValueChange, disabled, children, className, ...props },
+  { fields, matches, value, onValueChange, disabled, children, className, ...props },
   ref,
 ) {
   const names = Object.keys(fields).filter((name) => fields[name]?.length);
@@ -22,7 +23,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
     onValueChange(value.map((rule, i) => (i === index ? next : rule)));
   }
   return (
-    <div {...props} ref={ref} className={cn("id-panel", className)}>
+    <div {...props} ref={ref} className={cn("id-panel @container", className)}>
       <div className="id-row">
         <span className="id-title">
           <Icon name="filter" />
@@ -46,10 +47,13 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
       </div>
       {!value.length && <span className="id-note">Showing all results</span>}
       {value.map((rule, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: fully controlled rows have editable, non-unique values and no local state
-        <div key={index} className="id-row id-enter flex-nowrap gap-1">
+        <div
+          // biome-ignore lint/suspicious/noArrayIndexKey: fully controlled rows have editable, non-unique values and no local state
+          key={index}
+          className="id-row id-enter flex-nowrap gap-1 @max-[300px]:grid @max-[300px]:grid-cols-[1fr_1fr_auto]"
+        >
           <Dropdown
-            className="flex-1 px-2"
+            className="flex-1 px-2 @max-[300px]:col-span-2"
             aria-label={`Field ${index + 1}, ${rule.field}`}
             disabled={disabled}
             selected={rule.field}
@@ -62,7 +66,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
             }))}
           />
           <Dropdown
-            className="border-0 bg-transparent px-1"
+            className="border-0 bg-transparent px-1 @max-[300px]:row-start-2"
             aria-label={`Operator ${index + 1}, ${rule.operator}`}
             disabled={disabled}
             selected={rule.operator}
@@ -72,7 +76,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
             }))}
           />
           <Dropdown
-            className="flex-1 px-2"
+            className="flex-1 px-2 @max-[300px]:col-span-2 @max-[300px]:row-start-2"
             aria-label={`Value ${index + 1}, ${rule.value}`}
             disabled={disabled}
             selected={rule.value}
@@ -84,7 +88,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
           <button
             type="button"
             disabled={disabled}
-            className="id-action border-0 px-1"
+            className="id-action border-0 px-1 @max-[300px]:col-start-3 @max-[300px]:row-start-1"
             aria-label={`Remove filter ${index + 1}`}
             onClick={() => onValueChange(value.filter((_, i) => i !== index))}
           >
@@ -92,6 +96,51 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
           </button>
         </div>
       ))}
+      {!!matches?.length && (
+        <div className="id-rail grid gap-1.5 text-xs">
+          <div className="id-row justify-between">
+            <span>Matches</span>
+            <span className="id-note tabular-nums">
+              {matches.filter((item) => item.included).length} / {matches.length}
+            </span>
+          </div>
+          <div aria-hidden="true" className="relative h-16">
+            <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-(--id-control)" />
+            {matches.map(({ label, included }, i) => (
+              <span
+                key={label}
+                style={
+                  {
+                    left: `${(100 * i) / matches.length}%`,
+                    width: `${100 / matches.length}%`,
+                    "--id-delay": `${Math.min(i, 8) * 28}ms`,
+                  } as CSSProperties
+                }
+                className={cn(
+                  "absolute px-0.5 motion-safe:delay-(--id-delay) motion-safe:transition-[top,color,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(.16,.75,.25,1)]",
+                  included ? "top-0 text-(--id-link)" : "top-9 text-(--id-muted)",
+                )}
+              >
+                <span
+                  className={cn(
+                    "block truncate rounded-(--id-radius) py-1.5 text-center text-[11px] font-medium motion-safe:transition-colors",
+                    included && "bg-(--id-surface) shadow-(--id-shadow)",
+                  )}
+                >
+                  {label}
+                </span>
+              </span>
+            ))}
+          </div>
+          <span className="id-note">Excluded</span>
+          <span className="sr-only" aria-live="polite">
+            {matches
+              .filter((item) => item.included)
+              .map((item) => item.label)
+              .join(" · ") || "No matches"}
+          </span>
+        </div>
+      )}
       {children}
     </div>
   );

@@ -98,7 +98,13 @@ export const ProjectPanel = forwardRef<HTMLDivElement, ProjectPanelProps>(functi
           Resources
         </button>
       </div>
-      <div className="relative min-h-80">
+      <div className="relative min-h-96 bg-(--id-subtle)">
+        {open && !docked && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-7 top-11 h-72 -rotate-6 rounded-xl border border-(--id-line) bg-(--id-surface) shadow-(--id-shadow) before:absolute before:inset-1 before:rotate-12 before:rounded-xl before:border before:border-(--id-line) before:bg-(--id-surface) @min-[26rem]:hidden"
+          />
+        )}
         <div
           className={cn(
             "p-4 motion-safe:transition-[padding] motion-safe:duration-200",
@@ -111,22 +117,23 @@ export const ProjectPanel = forwardRef<HTMLDivElement, ProjectPanelProps>(functi
         {snap && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-[min(15rem,100%)] border-l border-dashed border-(--id-primary) bg-(--id-primary)/10"
+            className="id-snap pointer-events-none absolute inset-y-0 right-0 w-[min(15rem,100%)] border-l border-dashed border-(--id-primary) bg-(--id-primary)/10"
           />
         )}
         <div
           id={panelId}
-          hidden={!open}
+          inert={!open}
+          data-open={open}
+          data-dragging={moving}
           data-docked={docked}
           className={cn(
-            "z-10 flex flex-col bg-(--id-surface) text-(--id-card-fg)",
-            !open && "hidden",
-            !moving &&
-              "motion-safe:transition-[right,top,border-radius,box-shadow] motion-safe:duration-200",
+            "id-drawer z-10 flex flex-col bg-(--id-surface) text-(--id-card-fg)",
+            !open && "invisible pointer-events-none",
             docked && !moving
               ? "relative w-full border-t border-(--id-line) @min-[26rem]:absolute @min-[26rem]:inset-y-0 @min-[26rem]:right-0 @min-[26rem]:w-60 @min-[26rem]:border-t-0 @min-[26rem]:border-l"
               : "absolute top-4 max-h-[calc(100%-2rem)] w-[min(15rem,calc(100%-2rem))] rounded-[calc(var(--id-radius)+4px)] border border-(--id-line) shadow-[0_8px_24px_#0002,0_1px_4px_#0001]",
             snap && "border-(--id-primary)",
+            !open && "absolute top-0 right-0",
           )}
           style={
             !docked || moving
