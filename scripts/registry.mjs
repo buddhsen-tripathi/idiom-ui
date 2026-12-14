@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { posix } from "node:path";
+import { parseSync } from "vite";
 import collections from "../collections.json" with { type: "json" };
+import showcase from "../registry/id/showcase.json" with { type: "json" };
 
 const manifest = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -10,17 +14,55 @@ const manifest = {
 };
 const outputs = new Map();
 const names = new Set();
-const supportingFiles = new Map([
-  ["id/date-range-picker.tsx", ["id/checkbox.tsx"]],
-  ["id/environment-editor.tsx", ["id/dropdown.tsx"]],
-  ["id/member-access.tsx", ["id/dropdown.tsx"]],
-  ["id/project-panel.tsx", ["id/input.tsx"]],
-  ["id/signature-card.tsx", ["id/button.tsx"]],
-  ["id/task-checklist.tsx", ["id/checkbox.tsx"]],
-  ["id/filter-builder.tsx", ["id/dropdown.tsx"]],
-  ["cf/date-picker.tsx", ["cf/internal/calendar.tsx"]],
-  ["cf/date-range-picker.tsx", ["cf/internal/calendar.tsx", "cf/select.tsx"]],
-]);
+const imports = new Map();
+async function localImports(path) {
+  if (imports.has(path)) return imports.get(path);
+  const source = await readFile(path, "utf8");
+  const parsed = parseSync(path, source);
+  assert.equal(parsed.errors.length, 0, `Cannot parse ${path}`);
+  const files = [];
+  for (const { moduleRequest } of parsed.module.staticImports) {
+    const specifier = moduleRequest.value;
+    if (!specifier.startsWith(".")) continue;
+    const base = posix.join(posix.dirname(path), specifier);
+    const resolved = [base, `${base}.tsx`, `${base}.ts`].find(
+      (candidate) =>
+        candidate.startsWith("registry/") &&
+        /\.(tsx?|css)$/.test(candidate) &&
+        existsSync(candidate),
+    );
+    assert(resolved, `${path} imports ${specifier}, which must resolve to a registry source file`);
+    files.push(resolved);
+  }
+  imports.set(path, files);
+  return files;
+}
+
+// Each install must work with its Usage example, even in an otherwise empty project.
+async function componentFiles(id, file) {
+  const entry = `registry/${id}/${file}`;
+  const example = `docs/examples/${id}/${file}`;
+  const paths = new Set([entry]);
+  if (existsSync(example)) {
+    for (const path of await localImports(example)) paths.add(path);
+  }
+  // Set iteration visits new imports once, including dependencies of shared controls.
+  for (const path of paths) {
+    if (path.endsWith(".css")) continue;
+    for (const imported of await localImports(path)) paths.add(imported);
+  }
+  // Keep shared styling and utilities last in the Source tabs.
+  for (const path of [
+    `registry/${id}/theme.css`,
+    `registry/${id}/semantic.css`,
+    "registry/lib/utils.ts",
+    "registry/lib/custom.css",
+  ]) {
+    paths.delete(path);
+    paths.add(path);
+  }
+  return paths;
+}
 
 for (const [id, { title, aliases }] of Object.entries(collections)) {
   assert.match(id, /^[a-z]{2}$/, "Use two lowercase letters per collection");
@@ -54,26 +96,13 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
       .map((part) => part[0].toUpperCase() + part.slice(1))
       .join("");
     const files = [];
-    const entry = `${id}/${file}`;
-    for (const path of [
-      entry,
-      ...(supportingFiles.get(entry) ?? []),
-      ...(id === "id" ? ["id/internal/icon.tsx"] : []),
-      ...(["dialog", "dropdown", "status-filter"].includes(slug) ||
-      supportingFiles.get(entry)?.includes("id/dropdown.tsx")
-        ? ["lib/scope.tsx"]
-        : []),
-      `${id}/theme.css`,
-      `${id}/semantic.css`,
-      "lib/utils.ts",
-      "lib/custom.css",
-    ]) {
-      const content = await readFile(`registry/${path}`, "utf8");
+    for (const path of await componentFiles(id, file)) {
+      const content = await readFile(path, "utf8");
       assert(content.trim(), `Empty file: ${path}`);
       files.push({
-        path: `registry/${path}`,
+        path,
         type: "registry:file",
-        target: `@components/idiom/${path}`,
+        target: path.replace("registry/", "@components/idiom/"),
         content,
       });
     }
@@ -82,10 +111,12 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
     const dependencies = ["clsx", "tailwind-merge"];
     if (files.some(({ content }) => content.includes('"@base-ui/react/')))
       dependencies.push("@base-ui/react");
+    const title = id === "id" ? (showcase[slug] ?? component) : component;
+    assert(source.includes(`export const ${title} =`), `Missing featured export: ${title}`);
     const item = {
       name: `${id}-${slug}`,
       type: "registry:component",
-      title: component,
+      title,
       dependencies,
     };
     manifest.items.push({ ...item, files: files.map(({ content: _, ...rest }) => rest) });

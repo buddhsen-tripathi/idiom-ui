@@ -13,13 +13,15 @@ Use the [local setup](README.md#run-locally) to preview changes. Keep each contr
 
 Start with a real task. Prefer an example that demonstrates a meaningful interaction, failure recovery or data visualization. Keep example navigation local so trying a control never changes the docs route. Keep actual navigation working for consumers.
 
-Idiom originals live in `registry/id/` with metadata in `originals`. Reuse existing controls, include their source in the registry item and check the install in isolation. Animate changes that help people follow an action. Respect reduced motion and preserve keyboard focus.
+Idiom originals live in `registry/id/` with metadata in `originals`. Reuse the collection’s Dropdown or Select for menus, including those inside popovers. Test the install in isolation and check that closing a nested menu returns focus to its trigger.
+
+Give every Idiom component an interaction that explains a change in the underlying data or task. Demonstrate the trigger, the result and what happens if someone interrupts the animation. Test the demo on its own and alongside other components in the gallery. Keep every action usable with reduced motion.
 
 ## Add a component
 
 1. Write a typed named export and props type in `registry/<collection>/<slug>.tsx`. Follow the Button pattern for forwarded refs, native props and merged class names. Specify default values, use semantic HTML and cover focus, keyboard and disabled behavior.
 2. Import `./theme.css` and `../lib/utils`. Define tokens in the collection theme for both modes and expose them through the optional `semantic.css` Tailwind entry point. Use complete Tailwind v4 class strings so the scanner can find them in a consuming app.
-3. Run `pnpm registry:update` after adding or renaming a file or changing dependencies. The build derives each item from its filename and detects Base UI imports. List additional local source files in `supportingFiles` in `scripts/registry.mjs` to include them in both the CLI install and the Source tab. Commit the regenerated `registry.json` and any component list changes in [SKILL.md](skills/idiom-ui/SKILL.md). The build publishes a copy at `/SKILL.md` and checks that the list matches the registry. Run `pnpm registry` after source edits to refresh install files and the Source view.
+3. Run `pnpm registry:update` after adding or renaming a file or changing dependencies. The build follows relative TypeScript and CSS imports from each component and its Usage example to assemble the CLI install and Source tab. Keep reusable files under `registry/` and demo data in `docs/examples/`. Featured exports that share a file with a basic control are listed in `registry/id/showcase.json`. Commit the regenerated `registry.json` and any component list changes in [SKILL.md](skills/idiom-ui/SKILL.md). The build publishes a copy at `/SKILL.md` and checks that the list matches the registry. Run `pnpm registry` after source edits to refresh install files and the Source view.
 4. Add a typed example to `docs/examples/<id>/<slug>.tsx` and a short gallery summary, description, group and prop table to `docs/catalog.ts`. The site renders the example and shows its source with the installed import path. Use native elements or the item’s own dependencies so the example works after a single install.
 5. Test the ref, class overrides, variants, interaction and axe results in Vitest. Exercise the built page and files in Playwright. Check keyboard-only use and narrow screens in each theme.
 
