@@ -122,7 +122,13 @@ Before your first browser run, install Chromium with `pnpm exec playwright insta
 
 ## Deploy to Cloudflare Workers
 
-The site runs as a static-assets Worker. Its name comes from `package.json`. If you are deploying a fork, choose an unused name in your account. Sign in with `pnpm dlx cf@1.1.0 auth login`, preview the deployment with `pnpm run deploy --dry-run`, then run `pnpm run deploy` to publish the build. The docs and the JSON registry share the same origin.
+The docs and JSON registry run on one static-assets Worker. Its name comes from `package.json`.
+
+In this repository, [GitHub Actions](.github/workflows/ci.yml) publishes the tested `dist/` directory to [idiom.buddhsen.com](https://idiom.buddhsen.com) after the checks pass on `main`. The deployment skips superseded commits. Pull requests and forks only run the checks.
+
+The `production` GitHub environment allows deployments from `main` and holds `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. To rotate the token, give its replacement Workers Scripts write access on the target account, update the environment secret, verify the next deployment, then revoke the previous token.
+
+For a manual deployment, sign in with `pnpm dlx cf@1.1.0 auth login`, preview with `pnpm run deploy --dry-run`, then publish with `pnpm run deploy`. If you deploy a fork, choose an unused Worker name in your account first.
 
 The production Worker, `idiom-ui`, serves [idiom.buddhsen.com](https://idiom.buddhsen.com) through a Workers Custom Domain. Cloudflare manages the hostname separately from the build. For a fork, attach your own hostname under **Settings → Domains & Routes** in the Workers dashboard.
 
