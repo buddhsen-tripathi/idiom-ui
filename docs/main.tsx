@@ -162,7 +162,7 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
             className="nav-group"
             key={group}
             open={
-              collection.slug === "id" ||
+              group === "Highlights" ||
               group === "Core" ||
               items.some((item) => item.slug === active)
             }
@@ -197,7 +197,7 @@ function Search() {
   const [query, setQuery] = useState("");
   const matches = searchDocs(query);
   const results = navigation.filter((item) =>
-    matches(item.title, item.site, searchKeywords[item.slug]),
+    matches(item.title, item.site, searchKeywords[item.slug] ?? item.slug),
   );
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -430,7 +430,11 @@ function App() {
           <main data-collection={collection.slug} ref={main} tabIndex={-1}>
             <SectionContext.Provider value={route.section}>
               <Suspense fallback={<p role="status">Loading…</p>}>
-                {"Page" in page ? <page.Page /> : <Detail item={page} key={page.slug} />}
+                {"Page" in page ? (
+                  <page.Page key={page.slug === "overview" ? collection.slug : page.slug} />
+                ) : (
+                  <Detail item={page} key={page.slug} />
+                )}
               </Suspense>
             </SectionContext.Provider>
             {page.slug === "overview" && (

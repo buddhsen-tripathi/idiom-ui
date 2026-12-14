@@ -21,6 +21,8 @@ test("docs dashboard supports discovery across collections and keyboard editing 
   await page.goto("/");
   await expect(page).toHaveURL("/id/overview");
   await expect(page.getByRole("heading", { level: 1, name: "Components" })).toBeVisible();
+  await expect(page.locator('article a[href="/id/particle-chart"]')).toBeVisible();
+  await expect(page.locator('article a[href="/id/button"]')).toBeVisible();
   await page.locator('article:has(a[href="/id/inline-edit"])').scrollIntoViewIfNeeded();
   const open = page.getByRole("button", { name: /Edit Workspace name/ });
   await expect(open).toBeVisible();

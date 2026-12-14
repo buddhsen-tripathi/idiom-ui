@@ -87,7 +87,7 @@
     {
       "name": "id-badge",
       "type": "registry:component",
-      "title": "Badge",
+      "title": "EventStream",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
@@ -186,7 +186,7 @@
     {
       "name": "id-checkbox",
       "type": "registry:component",
-      "title": "Checkbox",
+      "title": "DocumentFolder",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
@@ -548,7 +548,7 @@
     {
       "name": "id-input",
       "type": "registry:component",
-      "title": "Input",
+      "title": "PixelAvatar",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
@@ -753,7 +753,7 @@
     {
       "name": "id-radio",
       "type": "registry:component",
-      "title": "Radio",
+      "title": "LayoutSelector",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
@@ -872,13 +872,18 @@
     {
       "name": "id-switch",
       "type": "registry:component",
-      "title": "Switch",
+      "title": "DayNightSwitch",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
           "path": "registry/id/switch.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/switch.tsx"
+        },
+        {
+          "path": "registry/id/switch.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/switch.css"
         },
         {
           "path": "registry/id/theme.css",
@@ -3169,6 +3174,11 @@
           "path": "registry/id/switch.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/switch.tsx"
+        },
+        {
+          "path": "registry/id/switch.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/switch.css"
         },
         {
           "path": "registry/id/table.tsx",

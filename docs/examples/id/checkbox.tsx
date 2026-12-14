@@ -1,6 +1,9 @@
 "use client";
-import { Checkbox } from "../../../registry/id/checkbox";
+import { useState } from "react";
+import { DocumentFolder } from "../../../registry/id/checkbox";
 
+const files = ["Invoices", "Receipts", "Statements"];
 export default function Example() {
-  return <Checkbox label="Notify teammates" defaultChecked />;
+  const [selected, setSelected] = useState(["Invoices", "Statements"]);
+  return <DocumentFolder files={files} value={selected} onValueChange={setSelected} />;
 }

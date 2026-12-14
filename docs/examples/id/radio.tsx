@@ -1,11 +1,7 @@
 "use client";
-import { Radio } from "../../../registry/id/radio";
-
+import { useState } from "react";
+import { type Layout, LayoutSelector } from "../../../registry/id/radio";
 export default function Example() {
-  return (
-    <fieldset className="flex gap-4" aria-label="Repository visibility">
-      <Radio name="visibility" label="Private" value="private" />
-      <Radio name="visibility" label="Public" value="public" defaultChecked />
-    </fieldset>
-  );
+  const [layout, setLayout] = useState<Layout>("Board");
+  return <LayoutSelector value={layout} onValueChange={setLayout} />;
 }

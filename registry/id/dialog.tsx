@@ -26,11 +26,11 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     <Base.Root {...props}>
       <Base.Trigger render={trigger} />
       <Base.Portal {...scope}>
-        <Base.Backdrop className="fixed inset-0 z-50 bg-black/30 motion-safe:transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <Base.Backdrop className="id-veil fixed inset-0 z-50 bg-black/30 motion-safe:transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Base.Popup
           ref={ref}
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-[calc(var(--id-radius)+6px)] motion-safe:transition-[opacity,filter] data-starting-style:blur-[2px] data-starting-style:opacity-0 data-ending-style:blur-[2px] data-ending-style:opacity-0 border border-(--id-line) bg-(--id-popover) p-5 font-(family-name:--id-font) text-sm text-(--id-popover-fg) shadow-xl",
+            "id-dialog fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-[calc(var(--id-radius)+6px)]  border border-(--id-line) bg-(--id-popover) p-5 font-(family-name:--id-font) text-sm text-(--id-popover-fg) shadow-xl",
             size === "sm" ? "max-w-sm" : "max-w-lg",
             className,
           )}

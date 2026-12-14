@@ -17,12 +17,13 @@ const sizes = {
 };
 
 export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+  progress?: number;
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant = "primary", size = "md", type = "button", ...props },
+  { className, variant = "primary", size = "md", type = "button", progress, children, ...props },
   ref,
 ) {
   return (
@@ -30,12 +31,27 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-(--id-radius) font-(family-name:--id-font) font-[550] motion-safe:transition-colors motion-safe:duration-150 enabled:active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--id-focus) disabled:cursor-not-allowed disabled:bg-(--id-subtle) disabled:text-(--id-muted) disabled:shadow-none",
+        "id-button relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-(--id-radius) font-(family-name:--id-font) font-[550] motion-safe:transition-colors motion-safe:duration-150 enabled:active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--id-focus) disabled:cursor-not-allowed disabled:bg-(--id-subtle) disabled:text-(--id-muted) disabled:shadow-none",
         variants[variant],
         sizes[size],
         className,
       )}
       {...props}
-    />
+    >
+      {progress !== undefined && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 rounded-[inherit] bg-current/20 motion-safe:transition-[clip-path] motion-safe:duration-200 motion-safe:ease-linear"
+          style={{ clipPath: `inset(0 ${100 - Math.max(0, Math.min(100, progress))}% 0 0)` }}
+        />
+      )}
+      {typeof children === "string" && progress === undefined ? (
+        <span key={children} className="id-button-label">
+          {children}
+        </span>
+      ) : (
+        children
+      )}
+    </button>
   );
 });

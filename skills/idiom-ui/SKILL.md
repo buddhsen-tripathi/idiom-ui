@@ -23,6 +23,8 @@ If a collection lacks a requested component, explain the closest available optio
 
 ## Add a component
 
+For the animated Idiom examples, import the featured export from the matching `id` file. Use `DayNightSwitch` from `switch`, `PixelAvatar` from `input`, `EventStream` from `badge`, `LayoutSelector` from `radio` and `DocumentFolder` from `checkbox`. The same files also export their shared controls.
+
 Check for React 19, TypeScript, Tailwind CSS v4, and existing Idiom files. Reuse installed source and respect local changes. For a new component, substitute the two-letter collection ID and slug in `https://idiom.buddhsen.com/r/{id}/{slug}.json`. Read the registry item's source or local types to confirm exports, props, and events. If you cannot access either, ask for the relevant file before guessing a custom API.
 
 For an app with `components.json`, use its aliases and package manager. The shadcn CLI copies source. Idiom needs no runtime package or shadcn/ui components.

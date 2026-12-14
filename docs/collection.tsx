@@ -6,6 +6,7 @@ import { Card } from "../registry/cf/card";
 import { Dialog, DialogClose } from "../registry/cf/dialog";
 import { Input } from "../registry/cf/input";
 import { Table } from "../registry/cf/table";
+import showcase from "../registry/id/showcase.json";
 import { catalog, originals, vercelOnly } from "./catalog";
 import { Icon } from "./icon";
 
@@ -299,6 +300,103 @@ const vercel = {
     ...shared.map((item) => example("vc", { ...item, group: "Core" })),
   ],
 };
+const featured: Record<string, string> = showcase;
+const motionControls: Record<
+  string,
+  {
+    summary: string;
+    description: string;
+    props?: ComponentDoc["props"];
+  }
+> = {
+  button: {
+    summary: "Publish a release, cancel midway or undo.",
+    description:
+      "Set progress from 0 to 100 to fill the button as work completes. Keep the action and its current state in the label.",
+    props: [["progress", "number (0–100)", "—"]],
+  },
+  input: {
+    summary: "Type a team name to build its pixel mark.",
+    description:
+      "A name generates the same mirrored pixel pattern every time. Pass a new name to animate the changed pixels. The file also exports Input.",
+    props: [["name", "string", "Required"]],
+  },
+  badge: {
+    summary: "Pause the stream to flatten its waveform.",
+    description:
+      "Pass signal levels between 0 and 1. Pausing flattens the waveform in sequence. The file also exports Badge.",
+    props: [
+      ["samples", "readonly number[] (up to 100)", "Required"],
+      ["paused", "boolean", "Required"],
+      ["onPausedChange", "(paused: boolean) => void", "Required"],
+      ["label", "string", "Event stream"],
+    ],
+  },
+  card: {
+    summary: "Turn the card over for a usage breakdown.",
+    description:
+      "Set reverse to supply a second face and flipped to choose which face is interactive. Keep the flip control outside the card so it retains focus.",
+    props: [
+      ["reverse", "ReactNode", "—"],
+      ["flipped", "boolean", "false"],
+    ],
+  },
+  dialog: {
+    summary: "Publish a draft from a folding dialog.",
+    description:
+      "The dialog tilts into view above the draft. Press Escape to dismiss it and return focus to the trigger.",
+  },
+  table: {
+    summary: "Resample the data and watch regions change rank.",
+    description:
+      "Reorder rows with stable React keys to move them between positions. Resample generates simulated readings. The example sorts by latency and reports the direction with aria-sort.",
+  },
+  switch: {
+    summary: "Slide from sunlight to moonlight.",
+    description:
+      "Toggle the mountain landscape with a click or Space. Connect checked and onChange to your theme preference. The file also exports the compact Switch.",
+    props: [
+      ["checked", "boolean", "Uncontrolled"],
+      ["defaultChecked", "boolean", "false"],
+      ["onChange", "ChangeEventHandler", "—"],
+      ["label", "ReactNode", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  checkbox: {
+    summary: "Pack selected files into a folder.",
+    description:
+      "A check draws across the box as each document slides into the folder. Pass unique file names to track the selection. The file also exports Checkbox.",
+    props: [
+      ["files", "readonly string[]", "Required"],
+      ["value", "readonly string[]", "Required"],
+      ["onValueChange", "(selected: string[]) => void", "Required"],
+      ["label", "string", "Export documents"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  radio: {
+    summary: "Rearrange the same tiles into three layouts.",
+    description:
+      "Use the arrow keys to move between layouts. The same six tiles move between board, grid and list positions. The file also exports Radio.",
+    props: [
+      ["value", "Board | Grid | List", "Required"],
+      ["onValueChange", "(layout: Layout) => void", "Required"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  tabs: {
+    summary: "Switch time scales and compare activity.",
+    description:
+      "The indicator tracks the active tab. Scrub the bars or focus the chart and use the arrow keys to inspect an interval.",
+  },
+  "input-area": {
+    summary: "Write a team update and seal it in an envelope.",
+    description:
+      "Set showCount and maxLength to display the remaining characters and a ring that fills as you type.",
+    props: [["showCount", "boolean", "false"]],
+  },
+};
 const idiom = {
   slug: "id",
   ...sites.id,
@@ -306,7 +404,16 @@ const idiom = {
     ...originals.map((item) => example("id", item)),
     ...shared
       .filter((item) => item.slug !== "dropdown")
-      .map((item) => example("id", { ...item, group: "Building blocks" })),
+      .map((item) => {
+        const motion = motionControls[item.slug];
+        return example("id", {
+          ...item,
+          ...motion,
+          title: featured[item.slug] ?? item.title,
+          props: [...(featured[item.slug] ? [] : item.props), ...(motion?.props ?? [])],
+          group: "Building blocks",
+        });
+      }),
   ],
 };
 export const collections = [idiom, cloudflare, vercel];

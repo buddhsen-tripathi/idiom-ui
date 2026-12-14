@@ -1,17 +1,11 @@
-import { Badge } from "../../../registry/id/badge";
+"use client";
+import { useState } from "react";
+import { EventStream } from "../../../registry/id/badge";
 
+const samples = Array.from({ length: 44 }, (_, i) =>
+  Math.abs(Math.cos(i * 0.52) * Math.sin(i * 0.34)),
+);
 export default function Example() {
-  return (
-    <div className="flex flex-wrap justify-center gap-2">
-      <Badge variant="success" dot>
-        Active
-      </Badge>
-      <Badge variant="warning" dot>
-        Pending
-      </Badge>
-      <Badge variant="danger" dot>
-        Expired
-      </Badge>
-    </div>
-  );
+  const [paused, setPaused] = useState(false);
+  return <EventStream samples={samples} paused={paused} onPausedChange={setPaused} />;
 }

@@ -71,7 +71,8 @@ function Sample({
 }
 
 export function Overview() {
-  const { components, href } = useDocs();
+  const { collection, components, href } = useDocs();
+  const idiom = collection.slug === "id";
   const [list, setList] = useState(false);
   const [category, setCategory] = useState("All");
   const groups = [...new Set(components.map((item) => item.group ?? "Core"))];
@@ -81,7 +82,11 @@ export function Overview() {
       <Outline slug="overview" key={category} />
       <section className="page">
         <PageTitle title="Components" section="Components" />
-        <p>Open a component to try it, copy its source, or install it.</p>
+        <p>
+          {idiom
+            ? "Animated React components for dashboards and developer tools. Try them here, then open one to copy the source."
+            : "Open a component to try it, copy its source, or install it."}
+        </p>
         <div className="gallery-controls">
           {groups.length > 1 && (
             <DocsSelect
@@ -90,7 +95,10 @@ export function Overview() {
               value={category}
               items={[
                 { value: "All", label: "All categories" },
-                ...groups.map((group) => ({ value: group, label: group })),
+                ...groups.map((group) => ({
+                  value: group,
+                  label: group,
+                })),
               ]}
               onChange={(group) => {
                 setCategory(group);

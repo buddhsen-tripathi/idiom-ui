@@ -1,1 +1,7 @@
-{}
+{
+  "switch": "DayNightSwitch",
+  "input": "PixelAvatar",
+  "badge": "EventStream",
+  "radio": "LayoutSelector",
+  "checkbox": "DocumentFolder"
+}
