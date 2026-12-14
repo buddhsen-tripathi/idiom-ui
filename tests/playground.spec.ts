@@ -164,7 +164,10 @@ test("playground options share the docs styling and support keyboard editing", a
       const list = page.getByRole("listbox", { name });
       await expect(list).toBeInViewport({ ratio: 1 });
       await expect(list.getByRole("option", { selected: true })).toHaveCount(1);
-      if (name === "Shadow") await audit(page);
+      if (name === "Shadow") {
+        await expect(tools.locator(".docs-popup[data-open]")).toHaveCSS("opacity", "1");
+        await audit(page);
+      }
       await page.keyboard.press("Escape");
       await expect(field).toBeFocused();
       await expect(list).toBeHidden();
