@@ -292,7 +292,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.id-panel, .id-action, .id-popup) {
+  :is(.id-panel, .id-action, .id-popup, .id-sidebar) {
     --id-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
@@ -354,7 +354,7 @@
     .id-panel [role="alert"] {
       opacity: 0;
     }
-    :is(.id-panel, .id-action):is(:focus-within, :hover) .id-change {
+    :is(.id-panel, .id-action, .id-sidebar):is(:focus-within, :hover) .id-change {
       opacity: 0.4;
       filter: blur(1.25px);
     }

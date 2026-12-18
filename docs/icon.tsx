@@ -1,4 +1,5 @@
 const paths = {
+  "workspace-sidebar": "M3 4h18v16H3zM9 4v16M6 8h.1M6 12h.1M12 8h6m-6 4h4",
   "signature-card": "M3 20h18M4 16q6-14 8-11t-4 11q6-6 6-3t6-2",
   "project-panel": "M3 4h18v16H3zM14 4v16m2-12h3m-3 4h3",
   "report-stack": "M3 3h18v12H3zM5 18h14M7 21h10M7 12V9m5 3V6m5 6V8",

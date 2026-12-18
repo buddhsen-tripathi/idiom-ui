@@ -581,6 +581,23 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "workspace-sidebar",
+    title: "WorkspaceSidebar",
+    group: "Highlights",
+    summary: "Switch spaces and return to your last album.",
+    description:
+      "Choose an album to reveal its cover. Switch sections with the icon rail, then return to pick up where you left off. Each section takes an id, label, icon, items and an optional group of items. Give each item a unique id, label and icon. Add count, preview or href as needed. Items with an href render as links.",
+    props: [
+      ["label", "string", "Required"],
+      ["sections", "SidebarSection[]", "Required"],
+      ["mark", "ReactNode", "—"],
+      ["value", "string", "—"],
+      ["defaultValue", "string", "First item"],
+      ["onValueChange", "(id: string) => void", "—"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "activity-heatmap",
     title: "ActivityHeatmap",
     group: "Highlights",
