@@ -6,7 +6,7 @@ import { cn } from "../lib/utils";
 import "./theme.css";
 
 export type TabsProps = Omit<ComponentPropsWithoutRef<"div">, "defaultValue"> & {
-  items: { id: string; label: string; content: ReactNode; disabled?: boolean }[];
+  items: { id: string; label: ReactNode; content: ReactNode; disabled?: boolean }[];
   label: string;
   defaultValue?: string;
   value?: string;

@@ -1,4 +1,8 @@
 const paths = {
+  bell: "M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7Zm5 10q2 3 4 0",
+  home: "M3 10 12 3l9 7v10H3ZM9 20v-6h6v6",
+  recent: "M4 11a8 8 0 1 1 2 7M4 5v6h6m2-4v5l3 2",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
   pulse: "M2 12h5l3-8 4 16 3-8h5",
   panel: "M3 4h18v16H3zM14 4v16",
   grip: "M9 6h.1M15 6h.1M9 12h.1M15 12h.1M9 18h.1M15 18h.1",

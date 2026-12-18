@@ -217,6 +217,84 @@
       ]
     },
     {
+      "name": "id-console-sidebar",
+      "type": "registry:component",
+      "title": "ConsoleSidebar",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/console-sidebar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/console-sidebar.tsx"
+        },
+        {
+          "path": "registry/id/internal/nav-art.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/nav-art.tsx"
+        },
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/input.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/internal/navigation.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/navigation.tsx"
+        },
+        {
+          "path": "registry/id/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/tabs.tsx"
+        },
+        {
+          "path": "registry/id/console-sidebar.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/console-sidebar.css"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/internal/navigation.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/navigation.css"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
       "name": "id-date-range-picker",
       "type": "registry:component",
       "title": "DateRangePicker",
@@ -570,6 +648,74 @@
           "path": "registry/id/input.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/input.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-ledger-sidebar",
+      "type": "registry:component",
+      "title": "LedgerSidebar",
+      "dependencies": ["clsx", "tailwind-merge", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/id/ledger-sidebar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/ledger-sidebar.tsx"
+        },
+        {
+          "path": "registry/id/internal/nav-art.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/nav-art.tsx"
+        },
+        {
+          "path": "registry/id/internal/icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/icon.tsx"
+        },
+        {
+          "path": "registry/id/internal/navigation.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/navigation.tsx"
+        },
+        {
+          "path": "registry/id/ledger-sidebar.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/ledger-sidebar.css"
+        },
+        {
+          "path": "registry/id/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/internal/navigation.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/navigation.css"
+        },
+        {
+          "path": "registry/lib/scope.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/scope.tsx"
         },
         {
           "path": "registry/id/theme.css",

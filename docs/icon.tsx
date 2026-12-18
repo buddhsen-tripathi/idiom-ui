@@ -1,4 +1,6 @@
 const paths = {
+  "console-sidebar": "M3 4h18v16H3zM10 4v16M6 8h1m-1 4h1m-1 4h1M13 9l2 2-2 2m3 1h2",
+  "ledger-sidebar": "M3 4h18v16H3zM9 4v16m3-6 2-3 2 1 2-4",
   "workspace-sidebar": "M3 4h18v16H3zM9 4v16M6 8h.1M6 12h.1M12 8h6m-6 4h4",
   "signature-card": "M3 20h18M4 16q6-14 8-11t-4 11q6-6 6-3t6-2",
   "project-panel": "M3 4h18v16H3zM14 4v16m2-12h3m-3 4h3",
