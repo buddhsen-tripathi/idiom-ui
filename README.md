@@ -49,7 +49,7 @@ export function Activity() {
 }
 ```
 
-To install manually, open **Source** on the component page. Copy the files into the paths listed under `target` in the [registry](registry.json), replacing `@components` with your components directory. Preserve the `lib` and `internal` folders. Install the listed dependencies and ensure Tailwind scans those files. Each component imports its collection’s stylesheet.
+To install manually, open **Source** on the component page and run the dependency command. Select each file and copy it to the path shown above the code. Replace `components/` with your components directory, preserve the `lib` and `internal` folders and ensure Tailwind scans those files. Each component imports its collection’s stylesheet.
 
 ## Switch designs with one import
 

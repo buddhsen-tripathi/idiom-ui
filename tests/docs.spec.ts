@@ -105,7 +105,14 @@ for (const site of Object.keys(collections)) {
         await expect(page.getByText("Loading preview…")).toHaveCount(0);
         await audit(page);
         await page.getByRole("button", { name: "Source", exact: true }).click();
-        await expect(page.getByRole("button", { name: `${slug}.tsx` })).toBeVisible();
+        const preview = page.locator("#preview");
+        await expect(
+          preview.getByText(`npm install ${item.dependencies.join(" ")}`, { exact: true }),
+        ).toBeVisible();
+        await expect(preview.locator(".source-path")).toHaveText(
+          `components/idiom/${site}/${slug}.tsx`,
+        );
+        await expect(page.getByRole("button", { name: `${slug}.tsx`, exact: true })).toBeVisible();
         await expect(
           page.getByText(`export const ${item.title} =`, { exact: false }),
         ).toBeVisible();
@@ -114,6 +121,7 @@ for (const site of Object.keys(collections)) {
         await expect(page.getByRole("button", { name: "semantic.css" })).toBeVisible();
         await expect(page.getByRole("button", { name: "custom.css" })).toBeVisible();
         await page.getByRole("button", { name: "utils.ts" }).click();
+        await expect(preview.locator(".source-path")).toHaveText("components/idiom/lib/utils.ts");
         await expect(page.getByText("function cn(")).toBeVisible();
       }
     });
@@ -212,6 +220,29 @@ test("mobile outline jumps to guide sections and collapses", async ({ page }) =>
   await audit(page);
 });
 
+test("manual installs copy the registry dependencies and nested source verbatim", async ({
+  page,
+  context,
+  request,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 320, height: 740 });
+  const item = await (await request.get("/r/id/console-sidebar.json")).json();
+  await page.goto("/id/console-sidebar");
+  const preview = page.locator("#preview");
+  await preview.getByRole("button", { name: "Source", exact: true }).click();
+  const read = () => page.evaluate(() => navigator.clipboard.readText());
+  await preview.getByRole("button", { name: "Copy dependencies" }).click();
+  await expect.poll(read).toBe(`npm install ${item.dependencies.join(" ")}`);
+  const destination = "components/idiom/id/internal/navigation.tsx";
+  await preview.getByRole("button", { name: "internal/navigation.tsx", exact: true }).click();
+  await expect(preview.locator(".source-path")).toHaveText(destination);
+  await preview.getByRole("button", { name: `Copy ${destination}` }).click();
+  const file = item.files.find((entry: { target: string }) => entry.target === `@${destination}`);
+  await expect.poll(read).toBe(file.content);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("guide snippets and source files wrap without nested scrollbars", async ({ page }) => {
   const main = page.getByRole("main");
   for (const width of [1280, 360]) {
@@ -224,7 +255,7 @@ test("guide snippets and source files wrap without nested scrollbars", async ({ 
     for (const file of ["button.tsx", "theme.css", "semantic.css", "custom.css", "utils.ts"]) {
       await page.getByRole("button", { name: file, exact: true }).click();
       if (file === "semantic.css") {
-        await expect(main.locator("pre").first()).toContainText(
+        await expect(main.locator(".source-path + .snippet pre")).toContainText(
           "--color-cf-primary: var(--cf-primary)",
         );
       }

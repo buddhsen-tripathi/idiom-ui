@@ -14,7 +14,7 @@ import { Outline, PageTitle, useCopy } from "./navigation";
 import { ThemeBrowser } from "./theme-picker";
 
 const Compare = lazy(() => import("./compare"));
-export function Snippet({ text }: { text: string }) {
+export function Snippet({ text, copyLabel = "Copy code" }: { text: string; copyLabel?: string }) {
   const { feedback, copy } = useCopy();
   return (
     <div className="snippet">
@@ -29,8 +29,8 @@ export function Snippet({ text }: { text: string }) {
         type="button"
         className="icon-button"
         onClick={() => copy(text)}
-        aria-label="Copy code"
-        title="Copy code"
+        aria-label={copyLabel}
+        title={copyLabel}
       >
         <Icon name={feedback === "Copied" ? "check" : "copy"} />
       </button>
@@ -168,16 +168,22 @@ export function Overview() {
   );
 }
 
-type SourceFile = { path: string; content: string };
+type SourceItem = {
+  dependencies: string[];
+  files: { target: string; content: string }[];
+};
 function Source({ url }: { url: string }) {
-  const [files, setFiles] = useState<SourceFile[]>([]);
+  const [item, setItem] = useState<SourceItem>();
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     fetch(url, { signal: controller.signal })
-      .then((response) => response.json())
-      .then((item) => setFiles(item.files))
+      .then((response) => {
+        if (!response.ok) throw new Error("Source unavailable");
+        return response.json();
+      })
+      .then(setItem)
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });
@@ -185,26 +191,25 @@ function Source({ url }: { url: string }) {
   }, [url]);
   if (failed)
     return <p role="alert">Could not load source. Switch to Preview and back to retry.</p>;
-  if (!files.length) return <p role="status">Loading source…</p>;
+  const selected = item?.files[index];
+  if (!item || !selected) return <p role="status">Loading source…</p>;
+  const destination = selected.target.replace(/^@components\//, "components/");
   return (
     <>
+      <Snippet text={`npm install ${item.dependencies.join(" ")}`} copyLabel="Copy dependencies" />
       <div className="file-tabs">
-        {files.map((file, i) => (
-          <button
-            type="button"
-            key={file.path}
-            onClick={() => setIndex(i)}
-            aria-pressed={i === index}
-          >
-            {file.path.endsWith("/lib/scope.tsx")
+        {item.files.map(({ target }, i) => (
+          <button type="button" key={target} onClick={() => setIndex(i)} aria-pressed={i === index}>
+            {target.endsWith("/lib/scope.tsx")
               ? "lib/scope.tsx"
-              : file.path.includes("/internal/")
-                ? `internal/${file.path.split("/").pop()}`
-                : file.path.split("/").pop()}
+              : target.includes("/internal/")
+                ? `internal/${target.split("/").pop()}`
+                : target.split("/").pop()}
           </button>
         ))}
       </div>
-      <Snippet text={files[index]?.content ?? ""} />
+      <code className="source-path">{destination}</code>
+      <Snippet key={destination} text={selected.content} copyLabel={`Copy ${destination}`} />
     </>
   );
 }
@@ -317,15 +322,20 @@ export function Detail({ item }: { item: ComponentDoc }) {
               <Compare slug={slug} />
             </Suspense>
           ) : view === "source" ? (
-            <Source url={endpoint(slug)} />
+            <Source key={slug} url={endpoint(slug)} />
           ) : (
             <div className="canvas">{item.group ? <Sample Preview={Preview} /> : <Preview />}</div>
           )}
         </div>
         {collection.slug === "id" &&
-          ["date-range-picker", "filter-builder", "environment-editor", "member-access"].includes(
-            slug,
-          ) && (
+          [
+            "date-range-picker",
+            "filter-builder",
+            "environment-editor",
+            "member-access",
+            "console-sidebar",
+            "ledger-sidebar",
+          ].includes(slug) && (
             <p>
               Built with <a href={href("dropdown")}>Dropdown</a>. The install command includes its
               source.
@@ -337,6 +347,13 @@ export function Detail({ item }: { item: ComponentDoc }) {
             <a href={href("filter-builder")}>FilterBuilder</a>,{" "}
             <a href={href("member-access")}>MemberAccess</a> and{" "}
             <a href={href("environment-editor")}>EnvironmentEditor</a>.
+          </p>
+        )}
+        {collection.slug === "id" && slug === "console-sidebar" && (
+          <p>
+            If you already use Idiom, update <code>tabs.tsx</code> and{" "}
+            <code>internal/icon.tsx</code> for the navigation icons. Compare your versions with
+            Source before replacing local edits.
           </p>
         )}
         <h2 data-section="" id="installation">
@@ -480,20 +497,17 @@ export function Installation() {
         <InstallTheme />
         <p>
           The installer writes to your configured components directory. Each item includes the theme
-          and class helper. Keep any local edits when the CLI asks about existing files. The
-          collection theme works immediately. You can also{" "}
+          and class helper. If you already have a shared file, compare it with the version in
+          Source. Merge updates into files you customized. You can also{" "}
           <a href={href("theming/custom-theme")}>use your own theme</a>.
         </p>
         <h2 data-section="" id="copy-files-manually">
           Copy files manually
         </h2>
-        <p>Install the class helpers. Include @base-ui/react when the component imports it.</p>
-        <Snippet text="npm install clsx tailwind-merge" />
         <p>
-          Open Source on a component page. Copy the component files and theme.css to{" "}
-          <code>components/idiom/{collection.slug}/</code> and place utils.ts and any scope.tsx
-          helper in <code>components/idiom/lib/</code>. Preserve the <code>internal/</code> folder
-          for shared calendar and icon files. For{" "}
+          Open Source on a component page and run the dependency command. Select each file and copy
+          it to the path shown above the code. Replace <code>components/</code> with your components
+          directory and keep the nested folders. For{" "}
           <a href={href("theming")}>semantic Tailwind classes</a>, copy <code>semantic.css</code>{" "}
           beside <code>theme.css</code>. Keep these folders within Tailwind’s scan path.
         </p>

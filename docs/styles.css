@@ -833,6 +833,17 @@ body:has(dialog[open]) {
   margin: 0;
   border-radius: 0;
 }
+.example .snippet + .file-tabs {
+  padding-block: 10px;
+}
+.source-path {
+  display: block;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--docs-secondary);
+  overflow-wrap: anywhere;
+}
 .example > p {
   padding: 16px;
 }
