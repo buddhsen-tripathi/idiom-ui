@@ -1554,6 +1554,10 @@ main[data-collection="id"] .semantic-demo {
 [data-collection="id"] .example .canvas {
   min-height: 300px;
 }
+[data-collection="id"] .example[data-component="agent-task-card"] .canvas {
+  align-items: flex-start;
+  min-height: 354px;
+}
 .compare {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));

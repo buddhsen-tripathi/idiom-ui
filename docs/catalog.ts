@@ -674,6 +674,26 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "agent-task-card",
+    title: "AgentTaskCard",
+    group: "Highlights",
+    summary: "Follow a task as it passes between agents.",
+    description:
+      "Open the card to start the demo. Fold it while the agents work, then reopen it to see the latest step and any retries. Use the menu to pause or replay the run. In your app, pass updated steps and progress as work finishes. Give each step a stable ID and reuse the same name and icon for each agent.",
+    props: [
+      ["label", "string", "Required"],
+      ["steps", "AgentTaskStep[]", "Required"],
+      ["progress", "number", "0 to 100"],
+      ["elapsed", "string", "Required"],
+      ["priority", '"Low" | "Normal" | "High" | "Urgent"', '"Normal"'],
+      ["actions", 'DropdownProps["items"]', "Optional"],
+      ["expanded", "boolean", "Controlled"],
+      ["defaultExpanded", "boolean", "false"],
+      ["onExpandedChange", "(expanded: boolean) => void", "Optional"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "parallel-run",
     title: "ParallelRun",
     group: "Highlights",

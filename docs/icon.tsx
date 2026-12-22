@@ -5,6 +5,7 @@ const paths = {
   "signature-card": "M3 20h18M4 16q6-14 8-11t-4 11q6-6 6-3t6-2",
   "project-panel": "M3 4h18v16H3zM14 4v16m2-12h3m-3 4h3",
   "report-stack": "M3 3h18v12H3zM5 18h14M7 21h10M7 12V9m5 3V6m5 6V8",
+  "agent-task-card": "M3 4h18v16H3ZM7 9h.1M7 15h.1M11 9h6m-6 6h4",
   "parallel-run":
     "M5 4v12q0 3 3 3h6M5 5h9M5 12h9M19 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
   "particle-chart": "M3 17h.1M5 13h.1M7 16h.1M8 10h.1M10 13h.1M12 9l4 5 5-9M13 16h.1M16 19h.1",
