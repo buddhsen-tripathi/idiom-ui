@@ -34,6 +34,7 @@ test("console search, history and workspace usage share the selected destination
   await expect(button(/Deployments/)).toHaveAttribute("aria-current", "true");
   await expect(button("Notifications, unread")).toHaveCount(0);
   await expect(page).toHaveURL(/\/id\/console-sidebar$/);
+  await expect(page.getByRole("menu", { includeHidden: true })).toHaveCount(0);
   await audit(page);
 });
 
