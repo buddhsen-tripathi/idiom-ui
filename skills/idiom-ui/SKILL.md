@@ -1,7 +1,7 @@
 ---
 
 name: idiom-ui
-description: Use when someone asks to build, install, theme, or switch React components with Idiom UI, including its id, cf, and vc collections.
+description: Use when someone asks to build, install, theme, or switch React and React Native components with Idiom UI, including its id, cf, and vc collections.
 ---
 
 # Build with Idiom UI
@@ -17,11 +17,13 @@ If a collection lacks a requested component, explain the closest available optio
 ## Component slugs
 
 - All collections share badge, button, card, checkbox, dialog, dropdown, input, input-area, radio, switch, table, tabs.
-- Idiom (`id`) also has activity-heatmap, agent-task-card, api-key-manager, console-sidebar, date-range-picker, deployment-timeline, environment-editor, filter-builder, inline-edit, ledger-sidebar, member-access, parallel-run, particle-chart, project-panel, report-stack, signature-card, task-checklist, workspace-sidebar.
+- Idiom (`id`) also has activity-heatmap, agent-task-card, api-key-manager, console-sidebar, date-range-picker, deployment-timeline, environment-editor, filter-builder, inline-edit, ledger-sidebar, member-access, parallel-run, particle-chart, postcard-deck, project-panel, report-stack, run-badge, signature-card, task-checklist, week-agenda, workspace-sidebar.
 - Cloudflare (`cf`) also has autocomplete, banner, breadcrumbs, button-group, chart, clipboard-text, code-highlighted, collapsible, combobox, command-palette, date-picker, date-range-picker, delete-resource, empty, field, inline-copy-text, input-group, layer-card, layer-dialog, loader, meter, pagination, popover, resource-list, sankey-chart, select, sensitive-input, sidebar, skeleton-line, slider, table-of-contents, tag-input, timeseries-chart, toast, toolbar, tooltip.
 - Vercel (`vc`) also has status-filter.
 
 ## Add a component
+
+For React Native or Expo, use `id/postcard-deck`, `id/week-agenda` or `id/run-badge`. Copy the component and `internal/native.ts` from the corresponding registry JSON, or use an existing configured CLI. Keep the relative imports. Use native `style` and `colors` props, respect reduced motion and test gestures on a device or simulator. Skip the web setup, CSS and kit instructions below for native apps.
 
 For the animated Idiom examples, import the featured export from the matching `id` file. Use `DayNightSwitch` from `switch`, `PixelAvatar` from `input`, `EventStream` from `badge`, `LayoutSelector` from `radio` and `DocumentFolder` from `checkbox`. The same files also export their shared controls.
 

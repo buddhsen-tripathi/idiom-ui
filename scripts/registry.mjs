@@ -21,9 +21,13 @@ async function localImports(path) {
   const parsed = parseSync(path, source);
   assert.equal(parsed.errors.length, 0, `Cannot parse ${path}`);
   const files = [];
+  const packages = new Set();
   for (const { moduleRequest } of parsed.module.staticImports) {
     const specifier = moduleRequest.value;
-    if (!specifier.startsWith(".")) continue;
+    if (!specifier.startsWith(".")) {
+      packages.add(specifier);
+      continue;
+    }
     const base = posix.join(posix.dirname(path), specifier);
     const resolved = [base, `${base}.tsx`, `${base}.ts`].find(
       (candidate) =>
@@ -34,22 +38,35 @@ async function localImports(path) {
     assert(resolved, `${path} imports ${specifier}, which must resolve to a registry source file`);
     files.push(resolved);
   }
-  imports.set(path, files);
-  return files;
+  const result = { files, packages };
+  imports.set(path, result);
+  return result;
 }
 
 // Each install must work with its Usage example, even in an otherwise empty project.
-async function componentFiles(id, file) {
+async function componentFiles(id, file, native) {
   const entry = `registry/${id}/${file}`;
   const example = `docs/examples/${id}/${file}`;
   const paths = new Set([entry]);
   if (existsSync(example)) {
-    for (const path of await localImports(example)) paths.add(path);
+    for (const path of (await localImports(example)).files) paths.add(path);
   }
   // Set iteration visits new imports once, including dependencies of shared controls.
   for (const path of paths) {
     if (path.endsWith(".css")) continue;
-    for (const imported of await localImports(path)) paths.add(imported);
+    for (const imported of (await localImports(path)).files) paths.add(imported);
+  }
+  if (native) {
+    for (const path of paths) {
+      assert(!path.endsWith(".css"), `${entry} imports a stylesheet`);
+      for (const name of (await localImports(path)).packages) {
+        assert(
+          name === "react" || name === "react-native",
+          `${entry} needs a registry dependency for ${name}`,
+        );
+      }
+    }
+    return paths;
   }
   // Keep shared styling and utilities last in the Source tabs.
   for (const path of [
@@ -95,8 +112,9 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
       .split("-")
       .map((part) => part[0].toUpperCase() + part.slice(1))
       .join("");
+    const native = (await localImports(`${dir}/${file}`)).packages.has("react-native");
     const files = [];
-    for (const path of await componentFiles(id, file)) {
+    for (const path of await componentFiles(id, file, native)) {
       const content = await readFile(path, "utf8");
       assert(content.trim(), `Empty file: ${path}`);
       files.push({
@@ -108,7 +126,7 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
     }
     const source = files[0].content;
     assert(source.includes(`export const ${component} =`), `Missing export: ${component}`);
-    const dependencies = ["clsx", "tailwind-merge"];
+    const dependencies = native ? [] : ["clsx", "tailwind-merge"];
     if (files.some(({ content }) => content.includes('"@base-ui/react/')))
       dependencies.push("@base-ui/react");
     const title = id === "id" ? (showcase[slug] ?? component) : component;

@@ -1,6 +1,6 @@
 # idiom
 
-Animated React components for dashboards and developer tools. [Turn a calendar into a skyline](https://idiom.buddhsen.com/id/activity-heatmap), [trace parallel checks](https://idiom.buddhsen.com/id/parallel-run) or [seal a signed agreement](https://idiom.buddhsen.com/id/signature-card). Bring your own colors and take the TypeScript source into your app.
+Animated React and React Native components for dashboards, developer tools and mobile apps. [Turn a calendar into a skyline](https://idiom.buddhsen.com/id/activity-heatmap), [trace parallel checks](https://idiom.buddhsen.com/id/parallel-run) or [seal a signed agreement](https://idiom.buddhsen.com/id/signature-card). Bring your own colors and take the TypeScript source into your app.
 
 [Browse components](https://idiom.buddhsen.com/id/overview) · [Open the playground](https://idiom.buddhsen.com/id/playground) · [Installation guide](https://idiom.buddhsen.com/id/installation)
 
@@ -15,6 +15,18 @@ For agents that support [Skills CLI](https://github.com/vercel-labs/skills), ins
 ```sh
 npx skills add buddhsen-tripathi/idiom-ui --skill idiom-ui
 ```
+
+## React Native
+
+[PostcardDeck](https://idiom.buddhsen.com/id/postcard-deck), [WeekAgenda](https://idiom.buddhsen.com/id/week-agenda) and [RunBadge](https://idiom.buddhsen.com/id/run-badge) use React Native’s built-in controls and Animated API. Try them in the [mobile gallery](https://idiom.buddhsen.com/id/overview/react-native). The docs use React Native Web for previews.
+
+In an Expo or React Native TypeScript app, open **Source** and copy the component and `internal/native.ts` into the indicated folders. Use **Copy example** to try the interaction, adjusting the `@/` imports to match your app. With the shadcn CLI already configured, you can also install the same two files directly.
+
+```sh
+npx shadcn add https://idiom.buddhsen.com/r/id/postcard-deck.json
+```
+
+Native components follow system appearance and reduced motion. Use the `colors` prop for palette overrides and `style` for the root view. They require no Tailwind setup or additional packages.
 
 ## Start with one component
 

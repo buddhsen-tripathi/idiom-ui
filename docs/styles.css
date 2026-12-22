@@ -1558,6 +1558,16 @@ main[data-collection="id"] .semantic-demo {
   align-items: flex-start;
   min-height: 354px;
 }
+.page .native-platform {
+  color: var(--id-info-fg);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.example[data-component="postcard-deck"] .sample,
+.gallery article[data-group="React Native"] .sample {
+  touch-action: pan-y;
+}
 .compare {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));

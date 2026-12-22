@@ -674,6 +674,56 @@ export const originals: Omit<ComponentDoc, "Preview" | "usage">[] = [
     ],
   },
   {
+    slug: "postcard-deck",
+    title: "PostcardDeck",
+    group: "React Native",
+    summary: "Swipe through a stack of illustrated travel prints.",
+    description:
+      "Swipe left or right to turn a postcard, tap the front to advance or pick a thumbnail. Supply a unique ID, a title, a caption and artwork for each card. The artwork can be a React Native Image or a custom view.",
+    props: [
+      ["cards", "Postcard[]", "Required"],
+      ["defaultId", "string", "First card"],
+      ["onSelectCard", "(card: Postcard) => void", "—"],
+      ["colors", "Partial<NativePalette>", "System"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
+    slug: "week-agenda",
+    title: "WeekAgenda",
+    group: "React Native",
+    summary: "Switch days and save a workshop to your schedule.",
+    description:
+      "Select a date to slide its schedule into view. Pass up to seven days with stable IDs, short weekday and date strings, a full label and a content view. Keep saved sessions in the parent so they persist when the day changes.",
+    props: [
+      ["label", "string", "Required"],
+      ["days", "AgendaDay[]", "Required"],
+      ["selectedId", "string", "Controlled"],
+      ["defaultId", "string", "First day"],
+      ["onDayChange", "(day: AgendaDay) => void", "—"],
+      ["colors", "Partial<NativePalette>", "System"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
+    slug: "run-badge",
+    title: "RunBadge",
+    group: "React Native",
+    summary: "Earn a medal and turn it over for your run stats.",
+    description:
+      "Finish the sample run to unlock a medal. Tap it to see your time and pace, then tap again to turn it back. Set earned when your app confirms the milestone. The example uses sample data.",
+    props: [
+      ["title", "string", "Required"],
+      ["distance", "string", "Required"],
+      ["time", "string", "Required"],
+      ["pace", "string", "Required"],
+      ["earned", "boolean", "Required"],
+      ["onFlip", "(showingStats: boolean) => void", "—"],
+      ["colors", "Partial<NativePalette>", "System"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "agent-task-card",
     title: "AgentTaskCard",
     group: "Highlights",

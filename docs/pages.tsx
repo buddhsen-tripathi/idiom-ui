@@ -84,7 +84,7 @@ export function Overview() {
         <PageTitle title="Components" section="Components" />
         <p>
           {idiom
-            ? "Animated React components for dashboards and developer tools. Try them here, then open one to copy the source."
+            ? "Animated components for React and React Native. Try them here, then open one to copy the source."
             : "Open a component to try it, copy its source, or install it."}
         </p>
         <div className="gallery-controls">
@@ -196,7 +196,14 @@ function Source({ url }: { url: string }) {
   const destination = selected.target.replace(/^@components\//, "components/");
   return (
     <>
-      <Snippet text={`npm install ${item.dependencies.join(" ")}`} copyLabel="Copy dependencies" />
+      {item.dependencies.length ? (
+        <Snippet
+          text={`npm install ${item.dependencies.join(" ")}`}
+          copyLabel="Copy dependencies"
+        />
+      ) : (
+        <p>Uses React Native only. Copy both TypeScript files into the paths shown below.</p>
+      )}
       <div className="file-tabs">
         {item.files.map(({ target }, i) => (
           <button type="button" key={target} onClick={() => setIndex(i)} aria-pressed={i === index}>
@@ -282,12 +289,14 @@ export function Detail({ item }: { item: ComponentDoc }) {
       site !== collection && site.components.some((candidate) => candidate.slug === item.slug),
   );
   const { slug, title, description, Preview, props, usage } = item;
+  const native = item.group === "React Native";
   const names = slug === "dialog" ? "Dialog, DialogClose" : title;
   return (
     <>
       <Outline slug={slug} />
       <section className="page">
         <PageTitle title={title} />
+        {native && <p className="native-platform">React Native</p>}
         <p>{description}</p>
         <div className="example" data-component={slug} data-section="Preview" id="preview">
           <div className="file-tabs">
@@ -359,19 +368,35 @@ export function Detail({ item }: { item: ComponentDoc }) {
         <h2 data-section="" id="installation">
           Installation
         </h2>
-        <p>
-          Run in a <a href={href("installation")}>configured project</a> or copy the files from
-          Source.
-          {collection.slug === "id" &&
-            " Then use Copy example to get the full interactive preview."}
-        </p>
+        {native ? (
+          <p>
+            In an Expo or React Native TypeScript app, copy the files from Source and use Copy
+            example. If you already have a configured shadcn CLI, you can also run the command
+            below. Keep the relative paths and adjust the example’s @ alias to match your app.
+          </p>
+        ) : (
+          <p>
+            Run in a <a href={href("installation")}>configured project</a> or copy the files from
+            Source.
+            {collection.slug === "id" &&
+              " Then use Copy example to get the full interactive preview."}
+          </p>
+        )}
         <Snippet text={install(slug)} />
         {collections.every((site) => site.components.some((item) => item.slug === slug)) && (
           <p>
             To change designs with one import, try the <a href={href("playground")}>playground</a>.
           </p>
         )}
-        <InstallTheme />
+        {native ? (
+          <p>
+            The browser preview uses React Native Web. The native component follows the system
+            appearance and reduced motion settings. Pass <code>colors</code> to override the
+            palette.
+          </p>
+        ) : (
+          <InstallTheme />
+        )}
         <h2 data-section="" id="usage">
           Usage
         </h2>
@@ -386,9 +411,11 @@ export function Detail({ item }: { item: ComponentDoc }) {
           Props
         </h2>
         <p>
-          {slug === "dialog"
-            ? "The ref and className apply to the popup. Use DialogClose inside the modal to dismiss it."
-            : "Use className and the forwarded ref to customize the component. See Source for its complete TypeScript interface."}
+          {native
+            ? "Use style and the forwarded ref to customize the root View."
+            : slug === "dialog"
+              ? "The ref and className apply to the popup. Use DialogClose inside the modal to dismiss it."
+              : "Use className and the forwarded ref to customize the component. See Source for its complete TypeScript interface."}
         </p>
         <div className="props">
           <table>
@@ -402,7 +429,7 @@ export function Detail({ item }: { item: ComponentDoc }) {
             <tbody>
               {[
                 ...props.filter(([name]) => name !== "className"),
-                ["className", "string", "—"],
+                native ? ["style", "StyleProp<ViewStyle>", "—"] : ["className", "string", "—"],
               ].map(([name, type, value]) => (
                 <tr key={name}>
                   <th scope="row">
@@ -472,10 +499,15 @@ export function Installation() {
       <Outline slug="installation" />
       <section className="page">
         <PageTitle title="Installation" />
-        <p>
-          idiom gives you the React source to edit in your own project. Start with React 19,
-          TypeScript and Tailwind CSS v4.
-        </p>
+        <p>For web projects, start with React 19, TypeScript and Tailwind CSS v4.</p>
+        {collection.slug === "id" && (
+          <p>
+            For Expo or React Native, pick a{" "}
+            <a href={href("overview/react-native")}>mobile component</a> and copy its two TypeScript
+            files from Source. The native examples use the built-in Animated API and need no CSS
+            setup.
+          </p>
+        )}
         <AgentSkill />
         <h2 data-section="" id="install-with-the-cli">
           Install with the CLI

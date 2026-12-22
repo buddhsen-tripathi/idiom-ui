@@ -5,6 +5,9 @@ const paths = {
   "signature-card": "M3 20h18M4 16q6-14 8-11t-4 11q6-6 6-3t6-2",
   "project-panel": "M3 4h18v16H3zM14 4v16m2-12h3m-3 4h3",
   "report-stack": "M3 3h18v12H3zM5 18h14M7 21h10M7 12V9m5 3V6m5 6V8",
+  "postcard-deck": "m5 7 13-3 3 14-13 3ZM2 6l2 15M9 16l3-5 3 2 2-2 3 3",
+  "week-agenda": "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m3 0h.1M7 17h2m3 0h2",
+  "run-badge": "M18 15a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM8 10 4 3h6l3 6m1-6h6l-4 7M10 16l2-3 2 3",
   "agent-task-card": "M3 4h18v16H3ZM7 9h.1M7 15h.1M11 9h6m-6 6h4",
   "parallel-run":
     "M5 4v12q0 3 3 3h6M5 5h9M5 12h9M19 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm0 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",

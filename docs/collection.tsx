@@ -276,7 +276,34 @@ function example(
   if (!load || !source) throw new Error(`Missing example for ${item.slug}`);
   return {
     ...item,
-    Preview: lazy(load),
+    Preview:
+      item.group === "React Native"
+        ? lazy(async () => {
+            const [{ default: Demo }, { NativeColors }] = await Promise.all([
+              load(),
+              import("../registry/id/internal/native"),
+            ]);
+            return {
+              default: () => (
+                <NativeColors.Provider
+                  value={{
+                    surface: "var(--id-surface)",
+                    ink: "var(--id-card-fg)",
+                    muted: "var(--id-muted)",
+                    line: "var(--id-line)",
+                    soft: "var(--id-subtle)",
+                    accent: "var(--id-info-fg)",
+                    tint: "var(--id-info-bg)",
+                    primary: "var(--id-primary)",
+                    onPrimary: "var(--id-on-primary)",
+                  }}
+                >
+                  <Demo />
+                </NativeColors.Provider>
+              ),
+            };
+          })
+        : lazy(load),
     usage: source.replaceAll("../../../registry/", "@/components/idiom/").trim(),
   };
 }

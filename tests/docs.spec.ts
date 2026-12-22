@@ -106,9 +106,14 @@ for (const site of Object.keys(collections)) {
         await audit(page);
         await page.getByRole("button", { name: "Source", exact: true }).click();
         const preview = page.locator("#preview");
-        await expect(
-          preview.getByText(`npm install ${item.dependencies.join(" ")}`, { exact: true }),
-        ).toBeVisible();
+        const native = item.files.some((file) => file.path.endsWith("/internal/native.ts"));
+        if (native) {
+          expect(item.dependencies).toEqual([]);
+          await expect(preview.getByText(/Uses React Native only/)).toBeVisible();
+        } else
+          await expect(
+            preview.getByText(`npm install ${item.dependencies.join(" ")}`, { exact: true }),
+          ).toBeVisible();
         await expect(preview.locator(".source-path")).toHaveText(
           `components/idiom/${site}/${slug}.tsx`,
         );
@@ -116,6 +121,17 @@ for (const site of Object.keys(collections)) {
         await expect(
           page.getByText(`export const ${item.title} =`, { exact: false }),
         ).toBeVisible();
+        if (native) {
+          await preview.getByRole("button", { name: "internal/native.ts" }).click();
+          await expect(preview.locator(".source-path")).toHaveText(
+            "components/idiom/id/internal/native.ts",
+          );
+          await expect(
+            preview.getByText("function useReducedMotion", { exact: false }),
+          ).toBeVisible();
+          await expect(preview.getByRole("button", { name: /\.css$/ })).toHaveCount(0);
+          continue;
+        }
         await page.getByRole("button", { name: "theme.css" }).click();
         await expect(page.getByText(`--${site}-surface: var(--idiom-surface, #fff)`)).toBeVisible();
         await expect(page.getByRole("button", { name: "semantic.css" })).toBeVisible();

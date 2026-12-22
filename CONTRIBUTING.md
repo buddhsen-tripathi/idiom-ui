@@ -25,6 +25,10 @@ Give every Idiom component an interaction that explains a change in the underlyi
 4. Add a typed example to `docs/examples/<id>/<slug>.tsx` and a short gallery summary, description, group and prop table to `docs/catalog.ts`. The site renders the example and shows its source with the installed import path. Use native elements or the item’s own dependencies so the example works after a single install.
 5. Test the ref, class overrides, variants, interaction and axe results in Vitest. Exercise the built page and files in Playwright. Check keyboard-only use and narrow screens in each theme.
 
+## React Native components
+
+Use the React Native group and import from `react-native` in the component entry. The registry follows the native imports and omits the web styles and utilities. Forward a View ref and merge the caller’s style last. Use the helpers in `registry/id/internal/native.ts` for palette and reduced motion. Include the component and its example in the React Native lint override in `biome.json`. Test the copied files in a clean Expo app and verify the same example through the browser preview.
+
 ## Add a collection
 
 Reserve exactly two lowercase letters in `collections.json` and include a display title and an array of any legacy aliases. The optional `logo` URL is only for the docs picker, which falls back to the collection ID. For example, Cloudflare uses `cf`. Create `registry/<id>/` and use the same ID for the theme prefix, such as `--cf-primary`. Match the existing component names, public props, defaults and keyboard behavior. Keep differences in tokens and styling. Register each item separately so an app can install one component at a time. Use the optional `--idiom-*` variables from [custom.css](registry/lib/custom.css) with collection-specific fallbacks in both modes. Leave that stylesheet out of component imports so the app controls whether it uses a custom theme.

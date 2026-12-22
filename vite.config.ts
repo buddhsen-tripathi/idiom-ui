@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  define: { global: "globalThis" },
+  resolve: { alias: [{ find: /^react-native$/, replacement: "react-native-web" }] },
   plugins: [react(), tailwindcss()],
   build: {
     license: { fileName: "third-party-licenses.md" },

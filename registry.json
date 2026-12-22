@@ -922,6 +922,24 @@
       ]
     },
     {
+      "name": "id-postcard-deck",
+      "type": "registry:component",
+      "title": "PostcardDeck",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/postcard-deck.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/postcard-deck.tsx"
+        },
+        {
+          "path": "registry/id/internal/native.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/native.ts"
+        }
+      ]
+    },
+    {
       "name": "id-project-panel",
       "type": "registry:component",
       "title": "ProjectPanel",
@@ -1032,6 +1050,24 @@
           "path": "registry/lib/custom.css",
           "type": "registry:file",
           "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-run-badge",
+      "type": "registry:component",
+      "title": "RunBadge",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/run-badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/run-badge.tsx"
+        },
+        {
+          "path": "registry/id/internal/native.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/native.ts"
         }
       ]
     },
@@ -1227,6 +1263,24 @@
           "path": "registry/lib/custom.css",
           "type": "registry:file",
           "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
+      "name": "id-week-agenda",
+      "type": "registry:component",
+      "title": "WeekAgenda",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/week-agenda.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/week-agenda.tsx"
+        },
+        {
+          "path": "registry/id/internal/native.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/native.ts"
         }
       ]
     },
