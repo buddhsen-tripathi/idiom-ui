@@ -151,7 +151,8 @@ export function MotionIcon({
       if (event.type === "blur") focused = false;
       if (!held || hovering || focused) return;
       for (const animation of animations) {
-        if (animation.playbackRate > 0) animation.reverse();
+        // reverse() defers the rate change, so a same-frame refocus can miss it.
+        animation.playbackRate = -1;
       }
     }
     function play(event: Event) {
@@ -169,14 +170,14 @@ export function MotionIcon({
           for (const animation of animations) {
             if (animation.playbackRate < 0) {
               animation.onfinish = null;
-              animation.reverse();
+              animation.playbackRate = 1;
             } else if (replay) {
               // Replay from the held pose without jumping to the first frame.
               animation.onfinish = () => {
                 animation.onfinish = null;
-                if (hovering || focused) animation.reverse();
+                if (hovering || focused) animation.playbackRate = 1;
               };
-              animation.reverse();
+              animation.playbackRate = -1;
             }
           }
           return;
