@@ -1,8 +1,8 @@
-import { lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { Suspense, use, useContext, useEffect, useRef, useState } from "react";
 import { CodeHighlighted } from "../registry/cf/code-highlighted";
 import { Checkbox } from "../registry/id/checkbox";
 import skill from "../skills/idiom-ui/SKILL.md?raw";
-import { type ComponentDoc, collections, useDocs } from "./collection";
+import { type ComponentDoc, useDocs } from "./collection";
 
 import cliConfig from "./components.json?raw";
 import { DocsSelect } from "./controls";
@@ -13,7 +13,6 @@ import { Icon } from "./icon";
 import { Outline, PageTitle, useCopy } from "./navigation";
 import { ThemeBrowser } from "./theme-picker";
 
-const Compare = lazy(() => import("./compare"));
 export function Snippet({ text, copyLabel = "Copy code" }: { text: string; copyLabel?: string }) {
   const { feedback, copy } = useCopy();
   return (
@@ -84,7 +83,7 @@ export function Overview() {
         <PageTitle title="Components" section="Components" />
         <p>
           {idiom
-            ? "Animated components for React and React Native. Try them here, then open one to copy the source."
+            ? "Animated components for React and React Native apps."
             : "Open a component to try it, copy its source, or install it."}
         </p>
         <div className="gallery-controls">
@@ -189,8 +188,7 @@ function Source({ url }: { url: string }) {
       });
     return () => controller.abort();
   }, [url]);
-  if (failed)
-    return <p role="alert">Could not load source. Switch to Preview and back to retry.</p>;
+  if (failed) return <p role="alert">Could not load source. Reopen Source to retry.</p>;
   const selected = item?.files[index];
   if (!item || !selected) return <p role="status">Loading source…</p>;
   const destination = selected.target.replace(/^@components\//, "components/");
@@ -259,7 +257,7 @@ function CopyExample({ usage }: { usage: string }) {
   const { copy, feedback } = useCopy();
   async function copyExample() {
     if (await copy(usage)) return;
-    const code = document.querySelector("#usage + .snippet code");
+    const code = document.querySelector("#usage ~ .snippet code");
     if (!code) return;
     code.scrollIntoView({ block: "center" });
     window.getSelection()?.selectAllChildren(code);
@@ -283,14 +281,15 @@ function CopyExample({ usage }: { usage: string }) {
   );
 }
 
+function useUsage({ usage }: ComponentDoc) {
+  return typeof usage === "string" ? usage : use(usage());
+}
+
 export function Detail({ item }: { item: ComponentDoc }) {
   const { collection, href, endpoint, install } = useDocs();
-  const [view, setView] = useState<"preview" | "source" | "compare">("preview");
-  const shared = collections.some(
-    (site) =>
-      site !== collection && site.components.some((candidate) => candidate.slug === item.slug),
-  );
-  const { slug, title, description, Preview, props, usage } = item;
+  const [view, setView] = useState<"preview" | "source">("preview");
+  const { slug, title, description, Preview, props } = item;
+  const usage = useUsage(item);
   const native = item.group === "React Native";
   const names = slug === "dialog" ? "Dialog, DialogClose" : title;
   return (
@@ -317,22 +316,9 @@ export function Detail({ item }: { item: ComponentDoc }) {
               <Icon name="code" size={15} />
               Source
             </button>
-            {shared && (
-              <button
-                type="button"
-                aria-pressed={view === "compare"}
-                onClick={() => setView("compare")}
-              >
-                <Icon name="compare" size={15} /> Compare
-              </button>
-            )}
             {collection.slug === "id" && view === "preview" && <CopyExample usage={usage} />}
           </div>
-          {view === "compare" ? (
-            <Suspense fallback="Loading previews…">
-              <Compare slug={slug} />
-            </Suspense>
-          ) : view === "source" ? (
+          {view === "source" ? (
             <Source key={slug} url={endpoint(slug)} />
           ) : (
             <div className="canvas">{item.group ? <Sample Preview={Preview} /> : <Preview />}</div>
@@ -378,11 +364,6 @@ export function Detail({ item }: { item: ComponentDoc }) {
           </p>
         )}
         <Snippet text={install(slug)} />
-        {collections.every((site) => site.components.some((item) => item.slug === slug)) && (
-          <p>
-            To change designs with one import, try the <a href={href("playground")}>playground</a>.
-          </p>
-        )}
         {native ? (
           <p>
             The browser preview uses React Native Web. The native component follows the system
@@ -489,12 +470,13 @@ export function Installation() {
     (item) => item.slug === "inline-edit" || item.slug === "button",
   );
   if (!example) throw new Error("Missing installation example");
+  const usage = useUsage(example);
   return (
     <>
       <Outline slug="installation" />
       <section className="page">
         <PageTitle title="Installation" />
-        <p>For web projects, start with React 19, TypeScript and Tailwind CSS v4.</p>
+        <p>For web components, start with React 19, TypeScript and Tailwind CSS v4.</p>
         {collection.slug === "id" && (
           <p>
             For Expo or React Native, pick a{" "}
@@ -519,7 +501,7 @@ export function Installation() {
         </p>
         <Snippet text={install(example.slug)} />
         <p>
-          Open the <a href={href("playground")}>playground</a> to install all three designs.
+          Use the <a href={href("playground")}>playground</a> to customize a set of controls.
         </p>
         <InstallTheme />
         <p>
@@ -544,7 +526,7 @@ export function Installation() {
         <Snippet
           text={
             collection.slug === "id"
-              ? example.usage
+              ? usage
               : `import { Button } from "@/components/idiom/${collection.slug}/button";\n\nexport function Action() {\n  return <Button>Save changes</Button>;\n}`
           }
         />
@@ -573,13 +555,12 @@ export function Theming() {
           Browse themes
         </h2>
         <p>
-          Collections change component implementations. Themes adjust colors, typography, shadows
-          and corners across all collections. Switch between light and dark in the header. Your
-          choice stays in this browser. Ratios flag primary button text contrast below 4.5:1 in the
-          current mode.
+          Themes adjust colors, typography, shadows and corners. Switch between light and dark in
+          the header. Your choice stays in this browser. Ratios flag primary button text contrast
+          below 4.5:1 in the current mode.
         </p>
         <p>
-          <a href={href("playground")}>Open the playground</a> to switch designs and export a local
+          <a href={href("playground")}>Open the playground</a> to fine-tune and export a local
           theme.
         </p>
         <ThemeBrowser />
@@ -598,7 +579,7 @@ export function Theming() {
           Tailwind v4 CSS or registry JSON. The preview reads literal colors, radius, shadow and
           font family values from <code>:root</code> and <code>.dark</code>. Load any custom fonts
           in your app. Use <code>class="dark"</code> on the html element for dark exports and
-          portalled dialogs. Remove the import to return to collection defaults.
+          portalled dialogs. Remove the import to return to the defaults.
         </p>
         <h2 data-section="" id="semantic-utilities">
           Semantic Tailwind classes
@@ -614,7 +595,7 @@ export function Theming() {
         <p>
           If your app already defines these names, keep your own <code>@theme</code> rules after the
           imports. Use <code>bg-{collection.slug}-primary</code> or{" "}
-          <code>text-{collection.slug}-muted</code> to target this collection directly.
+          <code>text-{collection.slug}-muted</code> to target these components directly.
         </p>
         <h2 data-section="" id="color-tokens">
           Color tokens
@@ -654,7 +635,7 @@ export function Theming() {
         <div className="semantic-demo">
           <ThemeExample />
         </div>
-        <Snippet text={themeExampleSource.trim().replaceAll("-cf", `-${collection.slug}`)} />
+        <Snippet text={themeExampleSource.trim().replaceAll("-id", `-${collection.slug}`)} />
         <h2 data-section="" id="dark-mode">
           Dark mode
         </h2>

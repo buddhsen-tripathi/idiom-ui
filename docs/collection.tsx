@@ -148,7 +148,7 @@ export type ComponentDoc = {
   summary: string;
   description: string;
   Preview: ComponentType;
-  usage: string;
+  usage: string | (() => Promise<string>);
   props: [string, string, string][];
 };
 
@@ -261,7 +261,6 @@ const components: ComponentDoc[] = [
 
 const previews = import.meta.glob<{ default: ComponentType }>("./examples/*/*.tsx");
 const examples = import.meta.glob<string>("./examples/*/*.tsx", {
-  eager: true,
   query: "?raw",
   import: "default",
 });
@@ -274,6 +273,7 @@ function example(
   const load = previews[file];
   const source = examples[file];
   if (!load || !source) throw new Error(`Missing example for ${item.slug}`);
+  let usage: Promise<string> | undefined;
   return {
     ...item,
     Preview:
@@ -304,7 +304,12 @@ function example(
             };
           })
         : lazy(load),
-    usage: source.replaceAll("../../../registry/", "@/components/idiom/").trim(),
+    usage() {
+      usage ??= source().then((text) =>
+        text.replaceAll("../../../registry/", "@/components/idiom/").trim(),
+      );
+      return usage;
+    },
   };
 }
 
@@ -443,12 +448,15 @@ const idiom = {
       }),
   ],
 };
-export const collections = [idiom, cloudflare, vercel];
+export const collections = [idiom, cloudflare, vercel] as const;
 export const CollectionContext = createContext(idiom);
 
 export function useDocs() {
   const collection = useContext(CollectionContext);
-  const href = (page: string, slug = collection.slug) => `/${slug}/${page}`;
+  const href = (page: string, slug = collection.slug) => {
+    const root = page === "playground" ? "id" : slug;
+    return `/${root}/${page}`;
+  };
   const endpoint = (slug: string) => `/r/${collection.slug}/${slug}.json`;
   const install = (slug: string) => `npx shadcn add ${location.origin}${endpoint(slug)}`;
   return { collection, components: collection.components, href, endpoint, install };

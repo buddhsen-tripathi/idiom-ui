@@ -224,8 +224,7 @@ export function ThemePicker({ mode, setMode }: { mode: string; setMode: (mode: s
           </button>
         </div>
         <p className="px-4 text-xs text-(--quiet)">
-          Themes keep the {collection.title} components. Ratios flag primary button text contrast
-          below 4.5:1 in this mode.
+          Ratios flag primary button text contrast below 4.5:1 in this mode.
         </p>
         {open && <ThemeBrowser close={() => panel.current?.hidePopover()} />}
         <div className="theme-picker-footer">

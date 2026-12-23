@@ -1,6 +1,6 @@
 import "@fontsource-variable/dm-sans/index.css";
 import "./styles.css";
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CollectionContext, collections, useDocs } from "./collection";
 import { PreviewTheme } from "./custom-theme";
@@ -14,23 +14,25 @@ const Playground = lazy(() => import("./playground"));
 const dashboardHref = "/id/overview";
 const repository = "buddhsen-tripathi/idiom-ui";
 const repo = `https://github.com/${repository}`;
+const library = [{ slug: "overview", title: "Components", Page: Overview }] as const;
 const guides = [
-  { slug: "overview", title: "Components", Page: Overview },
   { slug: "playground", title: "Playground", Page: Playground },
   { slug: "installation", title: "Installation", Page: Installation },
   { slug: "theming", title: "Theming", Page: Theming },
 ] as const;
 function currentRoute() {
   const path = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
-  const [, collectionSlug = "", pageSlug, rawSection] = path.split("/");
+  const [, collectionSlug = "", pageSlug, segment] = path.split("/");
   const collection =
-    collections.find(
-      (item) => item.slug === collectionSlug || item.aliases.includes(collectionSlug),
+    collections.find((item) =>
+      pageSlug === "playground"
+        ? item.slug === "id"
+        : item.slug === collectionSlug || item.aliases.includes(collectionSlug),
     ) ?? collections[0];
-  if (!collection) throw new Error("Missing collection");
   const page =
-    [...guides, ...collection.components].find((item) => item.slug === pageSlug) ?? guides[0];
-  const section = rawSection?.replaceAll("%20", "-");
+    [...library, ...guides, ...collection.components].find((item) => item.slug === pageSlug) ??
+    library[0];
+  const section = segment?.replaceAll("%20", "-");
   const pathname = `/${collection.slug}/${page.slug}${section ? `/${section}` : ""}`;
   return { collection, page, section, pathname };
 }
@@ -84,53 +86,9 @@ function GitHubLink() {
   );
 }
 
-function CollectionMark({ logo, slug }: { logo?: string; slug: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!logo || failed)
-    return (
-      <span aria-hidden="true" className="collection-mark" data-site={slug}>
-        {slug}
-      </span>
-    );
-  return (
-    <img
-      className="collection-mark"
-      data-site={slug}
-      src={logo}
-      alt=""
-      width={30}
-      height={30}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
 function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) {
-  const { collection, components, href } = useDocs();
-  const [open, setOpen] = useState(false);
-  const picker = useRef<HTMLFieldSetElement>(null);
+  const { components, href } = useDocs();
   const groups = [...new Set(components.map((item) => item.group ?? "Core"))];
-  useEffect(() => {
-    if (!open) return;
-    function close(event: PointerEvent) {
-      if (!picker.current?.contains(event.target as Node)) setOpen(false);
-    }
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      event.preventDefault();
-      setOpen(false);
-      picker.current?.querySelector("button")?.focus();
-    }
-    window.addEventListener("pointerdown", close);
-    window.addEventListener("keydown", closeOnEscape);
-    return () => {
-      window.removeEventListener("pointerdown", close);
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [open]);
-
   function links(items: readonly { slug: string; title: string }[]) {
     return items.map(({ slug, title }) => (
       <a
@@ -147,56 +105,9 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
 
   return (
     <nav aria-label="Documentation">
-      <fieldset
-        className="picker"
-        aria-label="Collections"
-        ref={picker}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-        }}
-      >
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <CollectionMark logo={collection.logo} slug={collection.slug} />
-          <span>
-            {collection.title}
-            <small>{components.length} components</small>
-          </span>
-          <span className="sr-only">Switch collection</span>
-          <Icon name="down" size={14} />
-        </button>
-        {open && (
-          <div className="choices">
-            <span>Collections</span>
-            {collections.map((option) => (
-              <a
-                key={option.slug}
-                href={href(
-                  [...guides, ...option.components].some((item) => item.slug === active)
-                    ? active
-                    : "overview",
-                  option.slug,
-                )}
-                onClick={() => {
-                  setOpen(false);
-                  dismiss?.();
-                }}
-              >
-                <CollectionMark logo={option.logo} slug={option.slug} />
-                {option.title}
-                {option === collection && <Icon name="check" size={16} />}
-              </a>
-            ))}
-            <a
-              href={`${repo}/issues/new?template=collection.md`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Request a collection <Icon name="external" size={14} />
-            </a>
-          </div>
-        )}
-      </fieldset>
-      <h2>Getting started</h2>
+      <h2>Library</h2>
+      {links(library)}
+      <h2>Guides</h2>
       {links(guides)}
       {groups.map((group) => {
         const items = components.filter((item) => (item.group ?? "Core") === group);
@@ -237,14 +148,17 @@ const searchKeywords: Record<string, string> = {
 function Search() {
   const { collection, href } = useDocs();
   const navigation = [
-    ...guides.map((guide) => ({ ...guide, site: collection })),
+    ...[...library, ...guides].map((guide) => ({ ...guide, site: collection })),
     { slug: "installation/ai-skill", title: "AI skill", site: collection },
-    ...[collection, ...collections.filter((site) => site !== collection)].flatMap((site) =>
-      site.components.map((item) => ({ ...item, site })),
-    ),
+    ...collection.components.map((item) => ({ ...item, site: collection })),
   ];
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const showSearch = useCallback(() => {
+    setOpen(true);
+    dialog.current?.showModal();
+  }, []);
   const matches = searchDocs(query);
   const results = navigation.filter((item) =>
     matches(item.title, item.site, searchKeywords[item.slug] ?? item.slug),
@@ -257,19 +171,19 @@ function Search() {
         event.key.toLowerCase() === "k"
       ) {
         event.preventDefault();
-        dialog.current?.showModal();
+        showSearch();
       }
     };
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);
-  }, []);
+  }, [showSearch]);
   return (
     <>
       <button
         type="button"
         className="search"
         aria-keyshortcuts="Meta+K Control+K"
-        onClick={() => dialog.current?.showModal()}
+        onClick={showSearch}
       >
         <Icon name="search" size={16} />
         <span className="max-[730px]:sr-only">Search docs</span>
@@ -279,7 +193,10 @@ function Search() {
         ref={dialog}
         className="search-modal"
         aria-label="Search docs"
-        onClose={() => setQuery("")}
+        onClose={() => {
+          setOpen(false);
+          setQuery("");
+        }}
         onKeyDown={(event) => {
           if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
           const targets = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("input, a"));
@@ -312,16 +229,17 @@ function Search() {
           </button>
         </div>
         {results.length === 0 && <p>No pages found.</p>}
-        {results.map((item) => (
-          <a
-            href={href(item.slug, item.site.slug)}
-            key={item.site.slug + item.slug}
-            onClick={() => dialog.current?.close()}
-          >
-            <Icon name={item.slug} />
-            {item.title} <small className="ml-auto text-(--quiet)">{item.site.title}</small>
-          </a>
-        ))}
+        {open &&
+          results.map((item) => (
+            <a
+              href={href(item.slug, item.site.slug)}
+              key={item.site.slug + item.slug}
+              onClick={() => dialog.current?.close()}
+            >
+              <Icon name={item.slug} />
+              {item.title} <small className="ml-auto text-(--quiet)">{item.site.title}</small>
+            </a>
+          ))}
       </dialog>
     </>
   );
@@ -387,16 +305,10 @@ function App() {
     if (location.pathname !== route.pathname || location.hash.startsWith("#/")) {
       history.replaceState(history.state, "", route.pathname + location.search);
     }
-    const switchingDesign =
-      previous.current.page === page &&
-      page.slug === "playground" &&
-      previous.current.collection !== collection &&
-      !route.section;
-    if (previous.current !== route && !switchingDesign)
-      main.current?.focus({ preventScroll: true });
+    if (previous.current !== route) main.current?.focus({ preventScroll: true });
     previous.current = route;
-    if (!switchingDesign && !route.section) window.scrollTo(0, 0);
-  }, [route, page, collection]);
+    if (!route.section) window.scrollTo(0, 0);
+  }, [route]);
   useEffect(() => {
     const current = document.querySelector("aside [aria-current=page]");
     if (
@@ -410,21 +322,28 @@ function App() {
         ? `${page.title} · idiom`
         : `${page.title} · ${collection.title} · idiom`;
   }, [page, collection]);
+  useEffect(() => {
+    if (collection.slug === "id") return;
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.append(robots);
+    return () => robots.remove();
+  }, [collection]);
   function toggleTheme() {
     setMode(dark ? "light" : "dark");
   }
   return (
     <PreviewTheme dark={dark} scoped={page.slug === "playground"}>
-      <CollectionContext.Provider
-        value={collection}
-        key={page.slug === "playground" ? "playground" : collection.slug}
-      >
+      <CollectionContext.Provider value={collection} key={collection.slug}>
         <header>
           <div className="topbar">
             <button
               className="icon-button menu"
               type="button"
               aria-label="Open navigation"
+              aria-haspopup="dialog"
+              aria-controls="navigation-drawer"
               onClick={() => drawer.current?.showModal()}
             >
               <Icon name="menu" />
@@ -460,7 +379,7 @@ function App() {
             </div>
           </div>
         </header>
-        <dialog className="drawer" ref={drawer} aria-label="Navigation">
+        <dialog id="navigation-drawer" className="drawer" ref={drawer} aria-label="Navigation">
           <button
             type="button"
             className="icon-button"

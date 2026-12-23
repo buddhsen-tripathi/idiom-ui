@@ -1,13 +1,11 @@
 import { type ChangeEvent, useContext, useLayoutEffect, useRef, useState } from "react";
 import { Checkbox } from "../registry/id/checkbox";
-import { type Appearance, Scope, type Site } from "../registry/lib/kit";
+import { type Appearance, Scope } from "../registry/lib/kit";
 import { ProjectSettings } from "../registry/project-settings";
 import template from "../registry/ui.tsx?raw";
-import { collections, useDocs } from "./collection";
 import { DocsSelect } from "./controls";
 import { imported, type ThemeChoice, ThemeContext } from "./custom-theme";
 import { Icon } from "./icon";
-import { kits } from "./kits";
 import { Outline, PageTitle, useCopy } from "./navigation";
 import { Snippet } from "./pages";
 import { parseTheme } from "./theme-import";
@@ -87,20 +85,16 @@ export function Settings({ dark = false }) {
 }`;
 
 export default function Playground() {
-  const { collection, href } = useDocs();
   const { active, current, dark, apply } = useContext(ThemeContext);
-  const site = collection.slug as Site;
   const [changes, setChanges] = useState<Changes>({ colorsOnly: true });
   const [error, setError] = useState("");
   const { feedback, copy } = useCopy();
   const theme = appearance(current, changes);
   const mode = dark ? "dark" : "light";
-  const config = template
-    .replace("./cf/index", `./${site}/index`)
-    .replace(
-      "const theme: Appearance = {};",
-      () => `const theme: Appearance = ${JSON.stringify(appearance(active, changes), null, 2)};`,
-    );
+  const config = template.replace(
+    "const theme: Appearance = {};",
+    () => `const theme: Appearance = ${JSON.stringify(appearance(active, changes), null, 2)};`,
+  );
   function update(patch: Changes) {
     setChanges((prev) => ({ ...prev, ...patch }));
   }
@@ -138,37 +132,27 @@ export default function Playground() {
       <Outline slug="playground" />
       <section className="page studio">
         <PageTitle title="Playground" />
-        <p>Switch designs without losing your edits or colors.</p>
+        <p>Try a palette, adjust the details and export your theme.</p>
         <div className="studio-frame" data-section="Design" id="design">
           <div className="studio-bar">
-            <nav aria-label="Preview design">
-              {collections.map((c) => (
-                <a
-                  key={c.slug}
-                  href={href("playground", c.slug)}
-                  aria-current={site === c.slug ? "page" : undefined}
-                >
-                  {c.title}
-                </a>
-              ))}
-            </nav>
+            <strong>Live preview</strong>
             <button
               type="button"
               popoverTarget="theme-picker"
               aria-label={`Choose palette, ${current?.name ?? "Default"}`}
             >
-              <span style={{ backgroundColor: theme[mode]?.primary ?? `var(--${site}-primary)` }} />
+              <span style={{ backgroundColor: theme[mode]?.primary ?? `var(--id-primary)` }} />
               {current?.name ?? "Default"} <Icon name="down" size={13} />
             </button>
           </div>
           <Scope
             theme={theme}
-            site={site}
+            site="id"
             dark={dark}
             className="studio-stage"
-            style={{ backgroundColor: `var(--${site}-background)` }}
+            style={{ backgroundColor: `var(--id-background)` }}
           >
-            <ProjectSettings controls={kits[site]} />
+            <ProjectSettings />
           </Scope>
           <div className="studio-tools">
             <div className="studio-row">
@@ -188,11 +172,11 @@ export default function Playground() {
               </button>
             </div>
             {error && <p role="alert">{error}</p>}
-            <Scope site={site} theme={theme} dark={dark} className="studio-swatches">
+            <Scope site="id" theme={theme} dark={dark} className="studio-swatches">
               {swatches.map(([key, label, token]) => (
                 <label key={key} htmlFor={`swatch-${key}`}>
                   {label}
-                  <span style={{ backgroundColor: `var(--${site}-${token})` }}>
+                  <span style={{ backgroundColor: `var(--id-${token})` }}>
                     <ColorInput
                       id={`swatch-${key}`}
                       label={label}
@@ -256,13 +240,11 @@ export default function Playground() {
         <h2 id="install" data-section="">
           Use in your app
         </h2>
-        <p>Install the 12 shared controls for all three designs.</p>
-        <Snippet text={`npx shadcn add ${location.origin}/r/kit.json`} />
+        <p>Install the controls used in this preview.</p>
+        <Snippet text={`npx shadcn add ${location.origin}/r/id/kit.json`} />
         <p>
-          Save your configuration as <code>components/idiom/ui.tsx</code>. To switch designs later,
-          change the import to <code>cf</code>, <code>vc</code> or <code>id</code>.
+          Save your configuration as <code>components/idiom/ui.tsx</code>.
         </p>
-        <Snippet text={`import * as design from "./${site}/index";`} />
         <div className="file-actions">
           <button type="button" onClick={download}>
             Download ui.tsx

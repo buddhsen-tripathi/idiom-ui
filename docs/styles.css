@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@import "../registry/cf/semantic.css";
+@import "../registry/id/semantic.css";
 @source "../registry";
 @source ".";
 
@@ -45,7 +45,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--cf-focus);
+  outline: 2px solid var(--id-focus);
   outline-offset: 2px;
 }
 main:focus {
@@ -58,7 +58,6 @@ svg {
 .actions,
 .search,
 .github,
-.picker button,
 :is(aside, .drawer) nav a,
 .section-heading,
 .cluster,
@@ -183,7 +182,6 @@ svg {
 }
 .icon-button:hover,
 .search:hover,
-.picker button:hover,
 :is(aside, .drawer) nav a:hover,
 .search-modal a:hover,
 .search-modal a:focus-visible {
@@ -217,70 +215,6 @@ aside {
 aside:hover {
   scrollbar-color: var(--line) transparent;
 }
-.picker {
-  position: sticky;
-  top: 0;
-  padding-bottom: 6px;
-  background: var(--shell);
-  z-index: 2;
-}
-.picker button {
-  width: 100%;
-  gap: 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  text-align: left;
-  padding: 6px 8px;
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.25;
-}
-.picker small {
-  display: block;
-  color: var(--docs-secondary);
-  font-size: 11px;
-  font-weight: 430;
-}
-.picker button > svg,
-.choices a svg {
-  margin-left: auto;
-  color: var(--quiet);
-}
-.picker button > svg {
-  fill: currentColor;
-}
-.collection-mark {
-  flex: none;
-  object-fit: contain;
-  width: 30px;
-  height: 30px;
-}
-span.collection-mark {
-  background: #f77826;
-  color: #251102;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font:
-    750 14px ui-monospace,
-    monospace;
-  letter-spacing: -0.05em;
-}
-.choices {
-  background: var(--paper);
-  position: absolute;
-  inset: calc(100% - 2px) 0 auto;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  box-shadow: 0 5px 20px #0001;
-}
-.choices > span {
-  display: block;
-  color: var(--quiet);
-  font-size: 12px;
-  padding: 5px 8px;
-}
 .nav-group summary,
 :is(aside, .drawer) nav h2 {
   font-size: 12px;
@@ -305,8 +239,6 @@ span.collection-mark {
 :is(aside, .drawer) nav a svg,
 .search-modal a svg {
   color: var(--quiet);
-  fill: color-mix(in srgb, currentColor 16%, transparent);
-  stroke-width: 1.8;
 }
 :is(aside, .drawer) nav a[aria-current] {
   background: var(--active);
@@ -551,7 +483,7 @@ main > footer {
   background: var(--active);
 }
 .component-group article:has(h3 a:focus-visible) {
-  outline: 2px solid var(--cf-focus);
+  outline: 2px solid var(--id-focus);
   outline-offset: 2px;
 }
 .component-group article > p {
@@ -907,8 +839,8 @@ body:has(dialog[open]) {
   min-height: 1px;
   width: min(100%, 290px);
   text-align: center;
-  color: var(--cf-fg);
-  font-family: var(--cf-font);
+  color: var(--id-fg);
+  font-family: var(--id-font);
   font-size: 14px;
 }
 .sample > :is(div, section, nav, pre, ul, figure, details) {
@@ -1111,47 +1043,34 @@ body:has(dialog[open]) {
   }
 }
 
-.dark img.collection-mark[data-site="vc"] {
-  filter: invert(1);
-}
-span.collection-mark[data-site="vc"] {
-  color: var(--paper);
-  background: var(--ink);
-}
-.choices .collection-mark {
-  width: 18px;
-  height: 18px;
-  font-size: 10px;
-}
-
 /* The docs compile one set of semantic utilities. Scope the live example to its collection. */
 main[data-collection="vc"] .semantic-demo {
-  --cf-fg: var(--vc-fg);
-  --cf-card-fg: var(--vc-card-fg);
-  --cf-muted: var(--vc-muted);
-  --cf-font: var(--vc-font);
-  --cf-surface: var(--vc-surface);
-  --cf-line: var(--vc-line);
-  --cf-success: var(--vc-success);
-  --cf-success-bg: var(--vc-success-bg);
-  --cf-radius: var(--vc-radius);
-  --cf-space: var(--vc-space);
-  --cf-shadow: var(--vc-shadow);
-  --cf-focus: var(--vc-focus);
+  --id-fg: var(--vc-fg);
+  --id-card-fg: var(--vc-card-fg);
+  --id-muted: var(--vc-muted);
+  --id-font: var(--vc-font);
+  --id-surface: var(--vc-surface);
+  --id-line: var(--vc-line);
+  --id-success: var(--vc-success);
+  --id-success-bg: var(--vc-success-bg);
+  --id-radius: var(--vc-radius);
+  --id-space: var(--vc-space);
+  --id-shadow: var(--vc-shadow);
+  --id-focus: var(--vc-focus);
 }
-main[data-collection="id"] .semantic-demo {
-  --cf-fg: var(--id-fg);
-  --cf-card-fg: var(--id-card-fg);
-  --cf-muted: var(--id-muted);
-  --cf-font: var(--id-font);
-  --cf-surface: var(--id-surface);
-  --cf-line: var(--id-line);
-  --cf-success: var(--id-success);
-  --cf-success-bg: var(--id-success-bg);
-  --cf-radius: var(--id-radius);
-  --cf-space: var(--id-space);
-  --cf-shadow: var(--id-shadow);
-  --cf-focus: var(--id-focus);
+main[data-collection="cf"] .semantic-demo {
+  --id-fg: var(--cf-fg);
+  --id-card-fg: var(--cf-card-fg);
+  --id-muted: var(--cf-muted);
+  --id-font: var(--cf-font);
+  --id-surface: var(--cf-surface);
+  --id-line: var(--cf-line);
+  --id-success: var(--cf-success);
+  --id-success-bg: var(--cf-success-bg);
+  --id-radius: var(--cf-radius);
+  --id-space: var(--cf-space);
+  --id-shadow: var(--cf-shadow);
+  --id-focus: var(--cf-focus);
 }
 
 .nav-group summary {
@@ -1568,24 +1487,6 @@ main[data-collection="id"] .semantic-demo {
 .gallery article[data-group="React Native"] .sample {
   touch-action: pan-y;
 }
-.compare {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-  gap: 6px;
-}
-.compare section {
-  min-width: 0;
-}
-.compare a {
-  display: block;
-  padding: 10px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 550;
-}
-.compare a:hover {
-  text-decoration: underline;
-}
 .studio-frame {
   margin: 28px 0 0;
   border: 1px solid var(--line);
@@ -1596,7 +1497,6 @@ main[data-collection="id"] .semantic-demo {
 .studio-bar,
 .studio-row,
 .file-actions,
-.studio-bar nav,
 .studio-bar button {
   display: flex;
   align-items: center;
@@ -1608,12 +1508,6 @@ main[data-collection="id"] .semantic-demo {
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
 }
-.studio-bar nav {
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--faint);
-  gap: 2px;
-}
 .studio-bar :is(a, button),
 .file-actions :is(a, button) {
   padding: 6px 12px;
@@ -1622,7 +1516,6 @@ main[data-collection="id"] .semantic-demo {
   font-weight: 550;
   font-size: 13px;
 }
-.studio-bar a[aria-current],
 .file-actions :is(a, button),
 .studio-bar button {
   background: var(--paper);
@@ -1631,7 +1524,6 @@ main[data-collection="id"] .semantic-demo {
     0 0 0 1px var(--line),
     0 1px 3px #0001;
 }
-.studio-bar a:hover,
 .studio-bar button:hover,
 .file-actions :is(a, button):hover {
   background: var(--active);

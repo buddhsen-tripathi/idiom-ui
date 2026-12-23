@@ -14,13 +14,18 @@ test("root and logo open the docs dashboard without an extra history entry", asy
   await expect(page).toHaveURL("/cf/button/usage");
 });
 
-test("docs dashboard supports discovery across collections and keyboard editing on a phone", async ({
+test("docs dashboard supports component discovery and keyboard editing on a phone", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
   await expect(page).toHaveURL("/id/overview");
-  await expect(page.getByRole("heading", { level: 1, name: "Components" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Components", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Animated components for React and React Native apps."),
+  ).toBeVisible();
   await expect(page.locator('article a[href="/id/particle-chart"]')).toBeVisible();
   await expect(page.locator('article a[href="/id/button"]')).toBeVisible();
   await page.locator('article:has(a[href="/id/inline-edit"])').scrollIntoViewIfNeeded();
@@ -51,9 +56,9 @@ test("docs dashboard supports discovery across collections and keyboard editing 
   await search.press("Enter");
   await expect(page).toHaveURL("/id/date-range-picker");
   await page.keyboard.press("Control+k");
-  await search.fill("breadcrumbs");
+  await search.fill("themes");
   await search.press("Enter");
-  await expect(page).toHaveURL("/cf/breadcrumbs");
+  await expect(page).toHaveURL("/id/theming");
 });
 
 test("environment rows mask, validate and discard changes without affecting saved rows", async ({
@@ -138,9 +143,7 @@ test("multiple filters combine and removing a condition restores results", async
   await expect(results).toHaveText("Web · API");
 });
 
-test("custom dates validate, and comparison syncs values without swapping collections", async ({
-  page,
-}) => {
+test("custom dates validate and keep the preview in Idiom", async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 3, 20));
   await page.goto("/id/date-range-picker");
   const preview = page.locator("#preview");
@@ -164,16 +167,8 @@ test("custom dates validate, and comparison syncs values without swapping collec
   );
   await dialog.getByText("Apply dates").press("Enter");
   await expect(preview).toContainText("2026-04-14");
-  await preview.getByText("Compare", { exact: true }).click();
-  await preview.getByRole("region", { name: "Idiom" }).getByRole("button").click();
-  await page.getByRole("button", { name: "Last 7 days", exact: true }).click();
-  await expect(preview.getByRole("region", { name: "Cloudflare" })).toContainText("Last 7 days");
-  await preview.getByRole("link", { name: /Cloudflare/ }).click();
-  await expect(page).toHaveURL("/cf/date-range-picker/installation");
-  await page.goto("/vc/input");
-  await preview.getByText("Compare").click();
-  await preview.getByRole("textbox").first().fill("new.example");
-  await expect(preview.getByRole("textbox").last()).toHaveValue("new.example");
+  await expect(preview.getByRole("button", { name: "Compare", exact: true })).toHaveCount(0);
+  await expect(page).toHaveURL("/id/date-range-picker");
 });
 
 test("original theme selection is separate from installation and searchable by original name", async ({

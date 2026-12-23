@@ -1,5 +1,5 @@
 "use client";
-import * as design from "./cf/index";
+import * as design from "./id/index";
 import { type Appearance, Scope, type ThemeProps } from "./lib/kit";
 
 const theme: Appearance = {};

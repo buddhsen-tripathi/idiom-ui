@@ -1,10 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { audit } from "./accessibility";
 
-test("one form keeps its state, palette and texture across all three designs", async ({
-  page,
-  context,
-}) => {
+test("the playground exports an Idiom theme and retains form edits", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/cf/playground");
   const preview = page.locator(".studio-stage");
@@ -19,24 +16,18 @@ test("one form keeps its state, palette and texture across all three designs", a
   await page.getByRole("option", { name: "Linen", exact: true }).click();
   await expect(page.getByLabel("Primary", { exact: true })).toHaveValue("#00675f");
   const save = preview.getByRole("button", { name: "Save changes" });
-  const design = page.getByRole("navigation", { name: "Preview design" });
-  for (const [title, slug, height] of [
-    ["Cloudflare", "cf", "40px"],
-    ["Idiom", "id", "34px"],
-    ["Vercel", "vc", "36px"],
-  ] as const) {
-    await design.getByRole("link", { name: title }).press("Enter");
-    await expect(page).toHaveURL(`/${slug}/playground`);
-    await expect(name).toHaveValue("Studio");
-    await expect(preview.getByRole("switch")).not.toBeChecked();
-    await expect(preview.getByRole("button", { name: /Environment/ })).toContainText("Preview");
-    await expect(save).toHaveCSS("height", height);
-    await expect(save).toHaveCSS("background-color", "rgb(0, 103, 95)");
-    await expect(preview.locator(":scope > div")).toHaveCSS(
-      "background-image",
-      /repeating-linear-gradient/,
-    );
-  }
+  await expect(page).toHaveURL("/id/playground");
+  await expect(page.getByRole("navigation", { name: "Preview design" })).toHaveCount(0);
+  await expect(page.getByText(/npx shadcn add .*\/r\/id\/kit.json/)).toBeVisible();
+  await expect(name).toHaveValue("Studio");
+  await expect(preview.getByRole("switch")).not.toBeChecked();
+  await expect(preview.getByRole("button", { name: /Environment/ })).toContainText("Preview");
+  await expect(save).toHaveCSS("height", "34px");
+  await expect(save).toHaveCSS("background-color", "rgb(0, 103, 95)");
+  await expect(preview.locator(":scope > div")).toHaveCSS(
+    "background-image",
+    /repeating-linear-gradient/,
+  );
   await page.getByLabel("Use only colors").uncheck();
   await expect(save).toHaveCSS("border-radius", "12px");
   await page.getByRole("combobox", { name: "Corners" }).click();
@@ -44,7 +35,7 @@ test("one form keeps its state, palette and texture across all three designs", a
   await expect(save).toHaveCSS("border-radius", "4px");
   await page.getByRole("button", { name: "Copy ui.tsx" }).click();
   const config = await page.evaluate(() => navigator.clipboard.readText());
-  expect(config).toContain('from "./vc/index"');
+  expect(config).toContain('from "./id/index"');
   expect(config).toContain('"primary": "#00675f"');
   expect(config).toContain('"texture": "linen"');
   expect(config).toContain('"radius": "4px"');
@@ -101,26 +92,32 @@ test("shared controls remain accessible on narrow screens", async ({ page, reque
   expect(paths).toContain("@components/idiom/project-settings.tsx");
   for (const slug of ["vc", "cf", "id"]) {
     expect(paths).toContain(`@components/idiom/${slug}/index.ts`);
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(`/${slug}/playground`);
-    await page.getByRole("tab", { name: "Access" }).press("Enter");
-    await page.getByRole("radio", { name: "Public" }).press("Space");
-    await expect(page.getByRole("radio", { name: "Public" })).toBeChecked();
-    await page.getByRole("textbox", { name: "Release notes" }).fill("Test");
-    await page.addStyleTag({ content: "*{transition:none!important}" });
-    await audit(page);
-    await page.getByRole("button", { name: /Switch to (light|dark) mode/ }).click();
-    await page.getByRole("tab", { name: "General" }).press("Enter");
-    await audit(page);
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
+  const current = await (await request.get("/r/id/kit.json")).json();
+  expect(current.files.every(({ target }: { target: string }) => !/\/(cf|vc)\//.test(target))).toBe(
+    true,
+  );
+  expect(
+    current.files.find(({ target }: { target: string }) => target.endsWith("/ui.tsx")).content,
+  ).toContain('from "./id/index"');
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/id/playground");
+  await page.getByRole("tab", { name: "Access" }).press("Enter");
+  await page.getByRole("radio", { name: "Public" }).press("Space");
+  await expect(page.getByRole("radio", { name: "Public" })).toBeChecked();
+  await page.getByRole("textbox", { name: "Release notes" }).fill("Test");
+  await page.addStyleTag({ content: "*{transition:none!important}" });
+  await audit(page);
+  await page.getByRole("button", { name: /Switch to (light|dark) mode/ }).click();
+  await page.getByRole("tab", { name: "General" }).press("Enter");
+  await audit(page);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 for (const width of [1600, 360]) {
-  test(`playground controls stay in place across designs at ${width}px`, async ({ page }) => {
+  test(`playground controls stay in place when switching tabs at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 960 });
     await page.goto("/id/playground");
-    const designs = page.getByRole("navigation", { name: "Preview design" });
     const toolbar = page.locator(".studio-tools");
     await expect(toolbar).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
@@ -132,16 +129,11 @@ for (const width of [1600, 360]) {
       );
       return tops;
     });
-    for (const title of ["Cloudflare", "Vercel", "Idiom"]) {
-      const link = designs.getByRole("link", { name: title });
-      await link.click();
-      await expect(link).toHaveAttribute("aria-current", "page");
-      expect(await toolbar.boundingBox()).toEqual(bounds);
-      await page.getByRole("tab", { name: "Access" }).click();
-      await expect(page.getByLabel("Release notes")).toBeVisible();
-      expect(await toolbar.boundingBox()).toEqual(bounds);
-      await page.getByRole("tab", { name: "General" }).click();
-    }
+    await page.getByRole("tab", { name: "Access" }).click();
+    await expect(page.getByLabel("Release notes")).toBeVisible();
+    expect(await toolbar.boundingBox()).toEqual(bounds);
+    await page.getByRole("tab", { name: "General" }).click();
+    expect(await toolbar.boundingBox()).toEqual(bounds);
     expect(await positions.evaluate((tops) => [...tops])).toEqual([bounds?.y]);
   });
 }

@@ -145,66 +145,62 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
     }
   }
 }
-// The optional kit is the union of the public exports. Keep single installs independent.
-const kitPaths = new Set([
-  "registry/ui.tsx",
-  "registry/lib/kit.tsx",
-  "registry/project-settings.tsx",
-]);
-for (const id of Object.keys(collections)) {
-  const index = `registry/${id}/index.ts`;
-  kitPaths.add(index);
-  const source = await readFile(index, "utf8");
-  for (const [, slug] of source.matchAll(/export \* from "\.\/([a-z-]+)"/g)) {
-    const item = manifest.items.find((entry) => entry.name === `${id}-${slug}`);
-    assert(item, `Unknown kit component ${id}/${slug}`);
-    for (const file of item.files) kitPaths.add(file.path);
+async function buildKit(ids, legacy) {
+  const kitPaths = new Set([
+    "registry/ui.tsx",
+    "registry/lib/kit.tsx",
+    "registry/project-settings.tsx",
+  ]);
+  for (const id of ids) {
+    const index = `registry/${id}/index.ts`;
+    kitPaths.add(index);
+    const source = await readFile(index, "utf8");
+    for (const [, slug] of source.matchAll(/export \* from "\.\/([a-z-]+)"/g)) {
+      const item = manifest.items.find((entry) => entry.name === `${id}-${slug}`);
+      assert(item, `Unknown kit component ${id}/${slug}`);
+      for (const file of item.files) kitPaths.add(file.path);
+    }
   }
+  const kit = {
+    name: legacy ? "idiom-kit" : "id-kit",
+    type: "registry:component",
+    title: legacy ? "Switchable UI kit" : "Idiom controls",
+    dependencies: ["clsx", "tailwind-merge", "@base-ui/react"],
+    files: [...kitPaths].map((path) => ({
+      path,
+      type: "registry:file",
+      target: path.replace("registry/", "@components/idiom/"),
+    })),
+  };
+  if (!legacy) manifest.items.push(kit);
+  const folder = legacy ? "public/r" : "public/r/id";
+  outputs.set(`${folder}/kit.json`, {
+    folder,
+    data: {
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      ...kit,
+      files: await Promise.all(
+        kit.files.map(async (file) => ({
+          ...file,
+          content:
+            legacy && file.path === "registry/ui.tsx"
+              ? (await readFile(file.path, "utf8")).replace("./id/index", "./cf/index")
+              : await readFile(file.path, "utf8"),
+        })),
+      ),
+    },
+  });
 }
-const kit = {
-  name: "idiom-kit",
-  type: "registry:component",
-  title: "Switchable UI kit",
-  dependencies: ["clsx", "tailwind-merge", "@base-ui/react"],
-  files: [...kitPaths].map((path) => ({
-    path,
-    type: "registry:file",
-    target: path.replace("registry/", "@components/idiom/"),
-  })),
-};
-manifest.items.push(kit);
-outputs.set("public/r/kit.json", {
-  folder: "public/r",
-  data: {
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    ...kit,
-    files: await Promise.all(
-      kit.files.map(async (file) => ({
-        ...file,
-        content: await readFile(file.path, "utf8"),
-      })),
-    ),
-  },
-});
+await buildKit(Object.keys(collections), true);
+// Existing install URLs remain valid. Only Idiom is listed in the public catalog.
+manifest.items = manifest.items.filter((item) => item.name.startsWith("id-"));
+await buildKit(["id"], false);
 const skillPath = "skills/idiom-ui/SKILL.md";
 const skill = await readFile(skillPath, "utf8");
-const sites = Object.entries(collections).map(([id, { title }]) => ({
-  id,
-  title,
-  slugs: manifest.items
-    .filter((item) => item.name.startsWith(`${id}-`))
-    .map((item) => item.name.slice(id.length + 1))
-    .sort(),
-}));
-const shared = sites[0].slugs.filter((slug) => sites.every((site) => site.slugs.includes(slug)));
-const catalog = [
-  `- All collections share ${shared.join(", ")}.`,
-  ...sites.map(({ id, title, slugs }) => {
-    const other = slugs.filter((slug) => !shared.includes(slug));
-    const description = other.length ? `also has ${other.join(", ")}` : "has the shared controls";
-    return `- ${title} (\`${id}\`) ${description}.`;
-  }),
-].join("\n");
+const catalog = manifest.items
+  .filter((item) => item.name !== "id-kit")
+  .map((item) => item.name.slice(3))
+  .join(", ");
 const updatedSkill = skill.replace(
   /## Component slugs\n[\s\S]*?(?=## Add a component)/,
   `## Component slugs\n\n${catalog}\n\n`,

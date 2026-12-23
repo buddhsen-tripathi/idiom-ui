@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import collections from "../collections.json" with { type: "json" };
 import registry from "../registry.json" with { type: "json" };
@@ -22,10 +23,8 @@ test("GitHub navigation opens a new tab and keeps the docs open", async ({ page,
   await github.close();
   await expect(page).toHaveURL("/id/overview");
 
-  await page.getByRole("button", { name: /Switch collection/ }).click();
-  const request = page.getByRole("link", { name: "Request a collection" });
-  await expect(request).toHaveAttribute("href", `${repo}/issues/new?template=collection.md`);
-  await expect(request).toHaveAttribute("target", "_blank");
+  await expect(page.getByRole("button", { name: /Switch collection/ })).toHaveCount(0);
+  await expect(page.locator('a[href^="/cf/"], a[href^="/vc/"]')).toHaveCount(0);
 });
 
 test("the repository link survives unavailable star data on small phones", async ({ page }) => {
@@ -78,7 +77,14 @@ test("maker credit clears the outline and stays below the content on phones", as
 });
 
 for (const site of Object.keys(collections)) {
-  const items = registry.items.filter((item) => item.name.startsWith(`${site}-`));
+  // Keep testing archived direct links even though they are absent from the public manifest.
+  const items: typeof registry.items =
+    site === "id"
+      ? registry.items.filter((item) => item.name !== "id-kit")
+      : readdirSync(`dist/r/${site}`)
+          .filter((file) => file.endsWith(".json"))
+          .map((file) => JSON.parse(readFileSync(`dist/r/${site}/${file}`, "utf8")));
+
   for (const theme of ["light", "dark"]) {
     test(`all ${site} ${theme} previews are accessible and link to installable source`, async ({
       page,
@@ -151,15 +157,6 @@ test("search, dialog focus wrap and keyboard dismissal", async ({ page }) => {
   await search.fill("dialog");
   await search.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dialog");
-  const picker = page.getByRole("button", { name: /switch collection/i });
-  await picker.click();
-  await expect(
-    page
-      .getByRole("navigation", { name: "Documentation" })
-      .getByRole("link", { name: "Cloudflare" }),
-  ).toHaveAttribute("href", "/cf/dialog");
-  await page.keyboard.press("Escape");
-  await expect(picker).toBeFocused();
   const trigger = page.getByRole("button", { name: "Open dialog" });
   await trigger.press("Enter");
   const popup = page.getByRole("dialog", { name: "Enable caching?" });
@@ -306,25 +303,10 @@ test("semantic utilities track both themes and local token overrides", async ({ 
   await expect(label).toHaveCSS("color", "rgb(170, 187, 204)");
 });
 
-test("the picker falls back to the site ID if the logo is unavailable", async ({ page }) => {
-  await page.route("https://cdn.simpleicons.org/**", (route) => route.abort());
-  await page.goto("/cf/theming");
-  const picker = page.getByRole("button", { name: /switch collection/i });
-  await expect(picker.getByText("cf", { exact: true })).toBeVisible();
-  await picker.click();
-  await expect(page.getByRole("link", { name: "Cloudflare", exact: true })).toHaveAttribute(
-    "href",
-    "/cf/theming",
-  );
-});
-
-test("switching collections preserves shared pages and falls back to a valid overview", async ({
+test("archived dialog links retain their original install paths and interactions", async ({
   page,
 }) => {
-  await page.goto("/cf/dialog");
-  const picker = page.getByRole("button", { name: /switch collection/i });
-  await picker.click();
-  await page.getByRole("link", { name: "Vercel", exact: true }).click();
+  await page.goto("/vc/dialog");
   await expect(page).toHaveURL(/\/vc\/dialog$/);
   await expect(page.getByText(/npx shadcn add .*\/r\/vc\/dialog.json/)).toBeVisible();
   const trigger = page.getByRole("button", { name: "Open dialog" });
@@ -332,11 +314,6 @@ test("switching collections preserves shared pages and falls back to a valid ove
   await expect(page.getByRole("dialog", { name: "Promote to production?" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  await page.goto("/cf/date-range-picker");
-  await picker.click();
-  await page.getByRole("link", { name: "Vercel", exact: true }).click();
-  await expect(page).toHaveURL(/\/vc\/overview$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Components");
 });
 
 test("Vercel previews accept keyboard input on mobile in both themes", async ({ page }) => {
@@ -404,35 +381,26 @@ test("multi-word sections scroll, survive reload and accept old links", async ({
   await expect(tools).toHaveCount(0);
 });
 
-test("search supports collection names, IDs and keyboard result selection", async ({ page }) => {
+test("search stays in Idiom and supports keyboard result selection", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Control+k");
   const modal = page.getByRole("dialog", { name: "Search docs" });
   const search = modal.getByRole("textbox");
   const results = modal.getByRole("link");
-  for (const query of ["vercel button", "button vercel", "vc-button"]) {
+  for (const query of ["vercel button", "cf-button", "date range cloudflare"]) {
     await search.fill(query);
-    await expect(results).toHaveCount(1);
-    await expect(results).toHaveAttribute("href", "/vc/button");
+    await expect(modal).toContainText("No pages found.");
   }
   await search.fill("themes");
   await expect(results).toHaveAttribute("href", "/id/theming");
-  await search.fill("date range");
   await search.press("ArrowDown");
   await expect(results.first()).toBeFocused();
   await page.keyboard.press("ArrowUp");
   await expect(search).toBeFocused();
   await search.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  await expect(results.nth(1)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(modal).toBeHidden();
-  await expect(page).toHaveURL("/cf/date-range-picker");
-  await page.keyboard.press("Control+k");
-  await search.fill("date range cloudflare");
-  await expect(results).toHaveAttribute("href", "/cf/date-range-picker");
-  await search.fill("vc date range");
-  await expect(modal).toContainText("No pages found.");
+  await expect(page).toHaveURL("/id/theming");
 });
 
 test("legacy deep links and copied paths stay on the requested design", async ({ page }) => {
@@ -484,7 +452,7 @@ test("when clipboard access fails the agent instructions are selectable on a pho
   await page.getByRole("button", { name: "Copy for chat" }).click();
   const preview = page.locator(".skill-preview pre");
   await expect(preview).toBeVisible();
-  await expect(preview).toContainText("/r/cf/button.json");
+  await expect(preview).toContainText("/r/id/button.json");
   expect(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   await audit(page);
 });

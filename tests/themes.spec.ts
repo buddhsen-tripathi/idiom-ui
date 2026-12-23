@@ -43,8 +43,7 @@ test("custom CSS follows navigation, mode and portals and can be removed", async
     "border-radius",
     "11px",
   );
-  await page.getByRole("button", { name: /switch collection/i }).click();
-  await page.getByRole("link", { name: "Vercel", exact: true }).click();
+  await page.goto("/vc/button");
   const button = page.getByRole("button", { name: "Deploy", exact: true });
   await expect(button).toHaveCSS("background-color", "rgb(18, 52, 86)");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();

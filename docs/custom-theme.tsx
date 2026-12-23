@@ -206,7 +206,7 @@ export function ThemeEditor() {
       <div role="status">
         {active && (
           <>
-            <Icon name="check" size={15} /> Applied to all collections.{" "}
+            <Icon name="check" size={15} /> Theme applied.{" "}
             <a href={href("overview")}>View components</a>
           </>
         )}
