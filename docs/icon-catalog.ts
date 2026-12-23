@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { MotionIconProps } from "../registry/id/internal/motion-icon";
+import { descriptions } from "./icon-descriptions";
 
 const keywords: Record<string, string> = {
   Send: "paper plane message",
@@ -100,8 +101,25 @@ export const iconCatalog = Object.entries(drawings)
     const name = label.replaceAll(" ", "");
     const Drawing = exports[`${name}Icon`];
     if (!Drawing) throw new Error(`Missing ${name}Icon in ${file}`);
-    return { name, label, slug, Drawing, keywords: keywords[name] ?? "" };
+    const description = descriptions[slug];
+    if (!description) throw new Error(`Missing icon description for ${slug}`);
+    return { name, label, slug, Drawing, description, keywords: keywords[name] ?? "" };
   })
   .sort((a, b) => rank(a.slug) - rank(b.slug) || a.slug.localeCompare(b.slug));
 
 export const iconBySlug = new Map(iconCatalog.map((item) => [item.slug, item]));
+
+export function iconExample(
+  { name, label, slug }: Pick<(typeof iconCatalog)[number], "name" | "label" | "slug">,
+  example = `<${name}Icon size={24} />`,
+) {
+  return `import { ${name}Icon } from "@/components/idiom/id/icons/${slug}";
+
+export function ${name}Button() {
+  return (
+    <button type="button" aria-label="${label}">
+      ${example}
+    </button>
+  );
+}`;
+}

@@ -10,6 +10,8 @@ Use Idiom for the requested UI. Keep the app’s existing data flow, styling con
 
 Use Idiom’s original components and icons. Keep motion subtle and honor reduced motion. Browse https://idiom.buddhsen.com/id/overview and https://idiom.buddhsen.com/id/icons to choose an interaction.
 
+For machine-readable documentation, start at https://idiom.buddhsen.com/llms.txt or look up the export and platform in https://idiom.buddhsen.com/catalog.json. Fetch the item's Markdown URL for its example and props, then use its registry URL for the installable source and dependencies.
+
 ## Component slugs
 
 activity-heatmap, agent-task-card, api-key-manager, badge, button, card, checkbox, console-sidebar, date-range-picker, deployment-timeline, dialog, dropdown, environment-editor, filter-builder, inline-edit, input-area, input, ledger-sidebar, member-access, parallel-run, particle-chart, postcard-deck, project-panel, radio, report-stack, run-badge, signature-card, switch, table, tabs, task-checklist, week-agenda, workspace-sidebar

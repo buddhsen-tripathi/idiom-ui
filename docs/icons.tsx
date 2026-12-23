@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ReplayIcon } from "../registry/id/icons/replay";
 import { SearchIcon } from "../registry/id/icons/search";
 import { endpoint, href, install } from "./components";
-import { iconBySlug, iconCatalog } from "./icon-catalog";
+import { iconBySlug, iconCatalog, iconExample } from "./icon-catalog";
 import { Outline, PageTitle } from "./navigation";
 import { CopyExample, Snippet, Source } from "./pages";
 import "./icons.css";
@@ -91,15 +91,7 @@ export default function Icons({ selected }: { selected?: string }) {
         ${attributes.join("\n        ")}
       />`
     : `<${name}Icon ${attributes.join(" ")} />`;
-  const usage = `import { ${name}Icon } from "@/components/idiom/id/${path}";
-
-export function ${name}Button() {
-  return (
-    <button type="button" aria-label="${label}">
-      ${example}
-    </button>
-  );
-}`;
+  const usage = iconExample(current, example);
   return (
     <>
       <Outline slug={path} />
@@ -266,6 +258,7 @@ export function ${name}Button() {
         <h2 data-section="" id="usage">
           Usage
         </h2>
+        <p>{current.description}</p>
         <p>
           Wrap the icon in a labeled button or link. The whole control triggers motion. For a
           standalone image, give the SVG an <code>aria-label</code>.

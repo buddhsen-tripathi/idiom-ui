@@ -131,23 +131,36 @@ For agents that support [Skills CLI](https://github.com/vercel-labs/skills), ins
 npx skills add buddhsen-tripathi/idiom-ui --skill idiom-ui
 ```
 
+### Read the documentation without a browser
+
+Start with the [documentation index](https://idiom.buddhsen.com/llms.txt) or the [JSON catalog](https://idiom.buddhsen.com/catalog.json). Each catalog entry points to the HTML page and its Markdown version. Installable items also list the platform, exported symbol and registry URL.
+
+Append `.md` to a page URL to fetch just that reference, including its install command, example and props.
+
+```sh
+curl -fsSL https://idiom.buddhsen.com/id/activity-heatmap.md
+curl -fsSL https://idiom.buddhsen.com/id/icons/bell.md
+```
+
+Use [llms-full.txt](https://idiom.buddhsen.com/llms-full.txt) for a single snapshot of all guides and references.
+
 ## Run locally
 
-Use Node.js 22.18 or later and pnpm 10.30.1. Run these commands from the repository root.
+Use Node.js 22.18 or later and pnpm 10.30.1. Node.js 22.24 also supports the Cloudflare CLI used for deployment. Run these commands from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the URL printed by Vite, normally [localhost:5173](http://localhost:5173). The docs generate install links from the current origin, so local previews use your local registry.
+Open the URL printed by Vite, normally [localhost:5173](http://localhost:5173). The docs generate install links from the current origin, so local previews use your local registry. For the generated HTML, Markdown and machine-readable indexes, run `pnpm build` followed by `pnpm preview`.
 
 | Command                                    | Purpose                                                                     |
 | ------------------------------------------ | --------------------------------------------------------------------------- |
 | `pnpm registry:update`                     | Refresh the tracked manifest after adding components, icons or dependencies |
 | `pnpm registry`                            | Validate the manifest and generate install files under `public/r/`          |
 | `pnpm lint`, `pnpm typecheck`, `pnpm test` | Check formatting, TypeScript, behavior and accessibility                    |
-| `pnpm build`                               | Build the docs and registry into `dist/`                                    |
+| `pnpm build`                               | Generate HTML, Markdown, social images, the sitemap and registry in `dist/` |
 | `pnpm preview`                             | Serve the production build locally                                          |
 | `pnpm test:e2e`                            | Test the production build in Chromium                                       |
 

@@ -24,7 +24,7 @@
       "linter": { "rules": { "correctness": { "noReactNativeRawText": "error" } } }
     },
     {
-      "includes": ["registry/**/*.tsx", "docs/**/*.tsx", "!registry/cf/select.tsx"],
+      "includes": ["registry/**/*.tsx", "docs/**/*.tsx"],
       "linter": {
         "rules": {
           "correctness": {

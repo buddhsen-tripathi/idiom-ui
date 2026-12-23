@@ -1643,3 +1643,42 @@ label:has(> .docs-check) {
     padding: 16px 10px;
   }
 }
+
+.static-doc {
+  max-width: 50rem;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  overflow-wrap: anywhere;
+}
+.static-doc nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.static-doc h1,
+.static-doc h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.static-doc h1 {
+  font-size: 2rem;
+}
+.static-doc a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.static-doc pre {
+  white-space: pre-wrap;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: var(--paper);
+}
+.static-doc li {
+  margin: 0.5rem 0;
+}
+.static-doc :is(th, td) {
+  padding: 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}

@@ -41,7 +41,13 @@ Try each icon in its actual control. Hover can preview the action, while a chang
 
 Use `pathLength="1"` on each stroke animated with `trace`, `sweep`, `draw` or `reveal`. A trace rewrites a stroke. A sweep passes a gap around a contour. A temporary detail starts with `opacity="0"` and uses `draw`. Check the first and last frames against the resting icon and replay midway through the animation.
 
-The gallery automatically lists files in `registry/id/icons/`. Use the same export in the app or examples and add useful search terms to `docs/icon-catalog.ts`. Keep icons still until the user interacts. Run `pnpm registry:update` and check the CLI item at `/r/id/icons/<slug>.json`. Try replay, keyboard navigation, small sizes, different stroke widths and both color modes. Make sure the copied example reproduces the selected settings.
+The gallery automatically lists files in `registry/id/icons/`. Use the same export in the app or examples and add useful search terms to `docs/icon-catalog.ts`. Describe the action the icon represents in `docs/icon-descriptions.ts`. Keep icons still until the user interacts. Run `pnpm registry:update` and check the CLI item at `/r/id/icons/<slug>.json`. Try replay, keyboard navigation, small sizes, different stroke widths and both color modes. Make sure the copied example reproduces the selected settings.
+
+## Search and documentation
+
+The production build reads the same component metadata, examples and icon drawings as the interactive docs. Keep the summary, props and examples accurate. If you change a guide or a section URL, update `docs/metadata.ts` and `scripts/documents.tsx` so the HTML, Markdown and section routes stay in sync.
+
+Run `pnpm build` and `pnpm preview` to check the page with JavaScript disabled. Compare its Markdown counterpart and registry URL with the interactive example. The public sitemap includes canonical Idiom pages only. Keep documentation redirects working and leave generated files in `dist/`.
 
 ## Verify the change
 

@@ -439,6 +439,17 @@ function AgentSkill() {
         </a>
         <span role="status">{feedback}</span>
       </div>
+      <p>
+        Agents can read the{" "}
+        <a href="/llms.txt" target="_blank" rel="noreferrer">
+          documentation index
+        </a>{" "}
+        or find examples and install URLs in the{" "}
+        <a href="/catalog.json" target="_blank" rel="noreferrer">
+          JSON catalog
+        </a>
+        .
+      </p>
       <details ref={preview} className="skill-preview">
         <summary>Preview instructions</summary>
         <pre>{instructions}</pre>

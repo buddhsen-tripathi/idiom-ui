@@ -13,5 +13,12 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["docs", "registry", "tests", "vite.config.ts", "playwright.config.ts"]
+  "include": [
+    "scripts/**/*.tsx",
+    "docs",
+    "registry",
+    "tests",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ]
 }

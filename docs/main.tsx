@@ -6,6 +6,7 @@ import { components, href } from "./components";
 import { PreviewTheme } from "./custom-theme";
 import { Icon } from "./icon";
 import { iconBySlug, iconCatalog } from "./icon-catalog";
+import { componentInfo, guides as guideInfo, iconInfo, updateHead } from "./metadata";
 import { SectionContext } from "./navigation";
 import { Detail, Installation, Overview, Theming } from "./pages";
 import { searchDocs } from "./search";
@@ -313,6 +314,15 @@ function App() {
     )
       current.scrollIntoView({ block: "nearest" });
   }, [page.slug]);
+  useLayoutEffect(() => {
+    const icon = route.selected && iconBySlug.get(route.selected);
+    const info = icon
+      ? iconInfo(icon)
+      : "Preview" in page
+        ? componentInfo(page)
+        : guideInfo.find((entry) => entry.slug === page.slug);
+    if (info) updateHead(info);
+  }, [page, route.selected]);
   function toggleTheme() {
     setMode(dark ? "light" : "dark");
   }

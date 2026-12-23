@@ -11,3 +11,16 @@
   Access-Control-Allow-Origin: *
   Content-Type: text/markdown; charset=utf-8
   X-Content-Type-Options: nosniff
+
+/id/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://idiom.buddhsen.com/id/:splat>; rel="canonical"
+
+/llms*.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/catalog.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
