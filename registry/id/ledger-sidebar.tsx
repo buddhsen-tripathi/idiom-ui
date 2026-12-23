@@ -1,7 +1,8 @@
 "use client";
 import { forwardRef, type ReactNode, useId, useState } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { CollapseIcon } from "./icons/collapse";
+import { NextIcon } from "./icons/next";
 import {
   NavigationFooter,
   type NavigationItem,
@@ -36,7 +37,7 @@ function Group({ group, nav }: { group: LedgerGroup; nav: ReturnType<typeof useN
         onClick={() => setOpen(!open)}
         disabled={nav.disabled}
       >
-        {group.label} <Icon name="next" />
+        {group.label} <NextIcon size={16} />
       </button>
       <div id={id} className="id-nav-fold" inert={hidden} aria-hidden={hidden}>
         <div>
@@ -100,20 +101,7 @@ export const LedgerSidebar = forwardRef<HTMLElement, LedgerSidebarProps>(functio
           <span className="truncate">{label}</span>
         </div>
         <RailToggle nav={nav}>
-          <svg
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            viewBox="0 0 24 24"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m11 7-5 5 5 5" />
-            <path d="m18 7-5 5 5 5" opacity=".55" />
-          </svg>
+          <CollapseIcon size={16} />
         </RailToggle>
       </div>
       {items.map((item) => (

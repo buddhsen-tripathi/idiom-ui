@@ -10,7 +10,8 @@ import {
 import { useScope } from "../lib/scope";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
-import { Icon } from "./internal/icon";
+import { CalendarIcon } from "./icons/calendar";
+import { NextIcon } from "./icons/next";
 import "./theme.css";
 
 export type DateRange = { minutes: number } | { start: Date; end: Date };
@@ -77,7 +78,7 @@ function Calendar({ period, change }: { period: Period; change: (period: Period)
           onClick={() => navigate(pageMonth(cursor, -1))}
         >
           <span className="rotate-180">
-            <Icon name="next" />
+            <NextIcon size={16} />
           </span>
         </button>
         <strong aria-live="polite">{month}</strong>
@@ -87,7 +88,7 @@ function Calendar({ period, change }: { period: Period; change: (period: Period)
           className="id-action px-2"
           onClick={() => navigate(pageMonth(cursor, 1))}
         >
-          <Icon name="next" />
+          <NextIcon size={16} />
         </button>
       </div>
       <fieldset
@@ -252,12 +253,12 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
             className,
           )}
         >
-          <Icon name="calendar" />
+          <CalendarIcon size={16} />
           <span key={describe(current)} className="id-change">
             {describe(current)}
           </span>
           <span className="id-chevron">
-            <Icon name="next" />
+            <NextIcon size={16} />
           </span>
         </Popover.Trigger>
         <Popover.Portal {...scope}>

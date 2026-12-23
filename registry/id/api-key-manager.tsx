@@ -1,7 +1,11 @@
 "use client";
 import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { CheckIcon } from "./icons/check";
+import { CopyIcon } from "./icons/copy";
+import { EyeIcon } from "./icons/eye";
+import { HideIcon } from "./icons/hide";
+import { KeyIcon } from "./icons/key";
 import "./theme.css";
 
 export type ApiKeyManagerProps = ComponentPropsWithoutRef<"div"> & {
@@ -46,7 +50,7 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
     <div {...props} ref={ref} className={cn("id-panel @container", className)}>
       <div className="id-row">
         <span className="id-title">
-          <Icon name="key" />
+          <KeyIcon size={16} />
           {label}
         </span>
         <span className="id-note">{apiKey ? "Active" : "Inactive"}</span>
@@ -103,7 +107,8 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
               aria-label={revealed ? "Hide key" : "Reveal key"}
               onClick={() => setIntent(revealed ? null : { apiKey, action: "Reveal" })}
             >
-              <Icon name={revealed ? "hide" : "eye"} /> {revealed ? "Hide key" : "Reveal key"}
+              {revealed ? <HideIcon size={16} /> : <EyeIcon size={16} />}{" "}
+              {revealed ? "Hide key" : "Reveal key"}
             </button>
           </div>
           <button
@@ -120,7 +125,7 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
               }
             }}
           >
-            <Icon name={status === "Copied" ? "check" : "copy"} />
+            {status === "Copied" ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
           </button>
         </div>
       )}

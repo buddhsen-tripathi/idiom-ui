@@ -1,24 +1,5 @@
 import type { ReactNode } from "react";
 
-export function glyph(path: string, fill?: string) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {fill && <path d={fill} fill="currentColor" opacity=".4" stroke="none" />}
-      <path d={path} />
-    </svg>
-  );
-}
-
 export function tile(color: string, icon: ReactNode) {
   return (
     <span

@@ -1,7 +1,10 @@
 "use client";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { BranchIcon } from "./icons/branch";
+import { CheckIcon } from "./icons/check";
+import { CloseIcon } from "./icons/close";
+import { NextIcon } from "./icons/next";
 import "./theme.css";
 export type Stage = {
   name: string;
@@ -38,7 +41,7 @@ export const DeploymentTimeline = forwardRef<HTMLDivElement, DeploymentTimelineP
       <div {...props} ref={ref} className={cn("id-panel", className)}>
         <div className="id-row">
           <span className="id-title">
-            <Icon name="branch" />
+            <BranchIcon size={16} />
             {branch}
           </span>
           {children}
@@ -84,8 +87,8 @@ export const DeploymentTimeline = forwardRef<HTMLDivElement, DeploymentTimelineP
                             : "border border-(--id-line)",
                     )}
                   >
-                    {stage.status === "Complete" && <Icon name="check" />}
-                    {stage.status === "Failed" && <Icon name="close" />}
+                    {stage.status === "Complete" && <CheckIcon size={16} />}
+                    {stage.status === "Failed" && <CloseIcon size={16} />}
                   </span>
                   {stage.name}
                   <span key={stage.status} className="id-note id-change ml-auto tabular-nums">
@@ -93,7 +96,7 @@ export const DeploymentTimeline = forwardRef<HTMLDivElement, DeploymentTimelineP
                     {stage.duration}
                   </span>
                   <span className="id-disclosure">
-                    <Icon name="next" />
+                    <NextIcon size={16} />
                   </span>
                   {timing && (
                     <span

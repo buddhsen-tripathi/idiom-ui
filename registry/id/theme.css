@@ -379,9 +379,6 @@
   .id-running::after {
     animation: id-breathe 1.8s ease-in-out infinite;
   }
-  :is(.id-panel summary, .id-menu, .id-action) svg[data-check] {
-    animation: id-fade 220ms ease-out;
-  }
   @supports (interpolate-size: allow-keywords) {
     .id-panel details,
     .id-fold {

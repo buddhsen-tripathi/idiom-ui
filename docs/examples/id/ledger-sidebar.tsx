@@ -1,14 +1,28 @@
 "use client";
 import { useState } from "react";
-import { glyph, Portrait, tile } from "../../../registry/id/internal/nav-art";
+import { CalendarIcon } from "../../../registry/id/icons/calendar";
+import { ClockIcon } from "../../../registry/id/icons/clock";
+import { CoinsIcon } from "../../../registry/id/icons/coins";
+import { CreditCardIcon } from "../../../registry/id/icons/credit-card";
+import { DashboardIcon } from "../../../registry/id/icons/dashboard";
+import { DollarIcon } from "../../../registry/id/icons/dollar";
+import { FlagIcon } from "../../../registry/id/icons/flag";
+import { GaugeIcon } from "../../../registry/id/icons/gauge";
+import { HelpIcon } from "../../../registry/id/icons/help";
+import { HourglassIcon } from "../../../registry/id/icons/hourglass";
+import { InboxIcon } from "../../../registry/id/icons/inbox";
+import { OutboxIcon } from "../../../registry/id/icons/outbox";
+import { ReceiptIcon } from "../../../registry/id/icons/receipt";
+import { TrendIcon } from "../../../registry/id/icons/trend";
+import { Portrait, tile } from "../../../registry/id/internal/nav-art";
 import { LedgerSidebar } from "../../../registry/id/ledger-sidebar";
 
 const items = [
-  { id: "dashboard", label: "Dashboard", icon: glyph("m3 10 9-7 9 7v10H3Zm6 6h6") },
+  { id: "dashboard", label: "Dashboard", icon: <DashboardIcon size={18} /> },
   {
     id: "analytics",
     label: "Analytics",
-    icon: glyph("M3 15a9 9 0 1 1 18 0M12 12V8m3 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0"),
+    icon: <GaugeIcon size={18} />,
   },
 ];
 
@@ -41,32 +55,32 @@ const groups = [
       {
         id: "all",
         label: "All transactions",
-        icon: glyph("M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm2-1a7 7 0 0 1-9 11"),
+        icon: <CoinsIcon size={18} />,
         children: [
           {
             id: "income",
             label: "Income",
             badge: 12,
-            icon: glyph("M3 8h18v12H3Zm0 5h5q4 7 8 0h5M7 4h10"),
+            icon: <InboxIcon size={18} />,
           },
           {
             id: "expenses",
             label: "Expenses",
             badge: 8,
-            icon: glyph("M3 9h18v11H3Zm3-1 2-4h8l2 4m-6 9v-5m-3 3 3-3 3 3"),
+            icon: <OutboxIcon size={18} />,
           },
           {
             id: "pending",
             label: "Pending",
             badge: 5,
-            icon: glyph("M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2"),
+            icon: <ClockIcon size={18} />,
           },
         ],
       },
       {
         id: "recurring",
         label: "Recurring bills",
-        icon: glyph("M4 6h16v15H4ZM8 3v5m8-5v5M4 11h16"),
+        icon: <CalendarIcon size={18} />,
       },
     ],
   },
@@ -77,7 +91,7 @@ const groups = [
       {
         id: "bank",
         label: "Cards & bank",
-        icon: tile("#292929", glyph("M3 5h18v14H3ZM3 10h18m-13 5h3")),
+        icon: tile("#292929", <CreditCardIcon size={18} />),
         badge: (
           <span className="block size-2 rounded-full bg-[#f34521]">
             <span className="sr-only">New activity</span>
@@ -93,7 +107,7 @@ const groups = [
       {
         id: "savings",
         label: "Savings",
-        icon: tile("#315ded", glyph("M6 4h12v17l-6-4-6 4z")),
+        icon: tile("#315ded", <ReceiptIcon size={18} />),
         detail: balance(
           "$12,400.00",
           "+4.2%",
@@ -104,7 +118,7 @@ const groups = [
       {
         id: "investments",
         label: "Investments",
-        icon: tile("#f37916", glyph("M4 18 10 12l4 3 6-9M14 6h6v6")),
+        icon: tile("#f37916", <TrendIcon size={18} />),
         detail: balance(
           "$8,704.12",
           "+8.6%",
@@ -115,7 +129,7 @@ const groups = [
       {
         id: "loans",
         label: "Loans",
-        icon: tile("#119b54", glyph("M17 7c-1-3-10-3-10 1 0 5 10 2 10 7 0 5-9 5-10 1M12 3v18")),
+        icon: tile("#119b54", <DollarIcon size={18} />),
         detail: balance(
           "$2,120.00",
           "−6.3%",
@@ -129,11 +143,11 @@ const groups = [
     id: "goals",
     label: "Goals",
     items: [
-      { id: "goals", label: "Saving goals", icon: glyph("M6 21V3q4-2 8 1t7-1v9q-3 3-7 1t-8-1") },
+      { id: "goals", label: "Saving goals", icon: <FlagIcon size={18} /> },
       {
         id: "budget",
         label: "Budget limits",
-        icon: glyph("M5 3h14M5 21h14M7 3v4l10 10v4m0-18v4L7 17v4"),
+        icon: <HourglassIcon size={18} />,
       },
     ],
   },
@@ -165,7 +179,7 @@ export default function Example() {
           {
             id: "help",
             label: "Help center",
-            icon: glyph("M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"),
+            icon: <HelpIcon size={18} />,
           },
         ]}
         account={{

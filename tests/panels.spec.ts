@@ -4,7 +4,7 @@ import { audit } from "./accessibility";
 test("signature ink follows the pending action and resets with the example", async ({ page }) => {
   await page.goto("/id/signature-card");
   const panel = page.locator("#preview .canvas");
-  const ink = panel.locator("path[pathLength]");
+  const ink = panel.locator(".id-ink path[pathLength]");
   await expect(ink).toHaveAttribute("stroke-dashoffset", "1");
   await panel.getByRole("button", { name: "Sign", exact: true }).press("Enter");
   await expect(panel.getByRole("button", { name: "Signing…" })).toBeDisabled();

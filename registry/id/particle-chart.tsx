@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { PulseIcon } from "./icons/pulse";
 import "./theme.css";
 
 export type ChartPoint = { label: string; value: number; event?: string };
@@ -182,7 +182,7 @@ export const ParticleChart = forwardRef<HTMLDivElement, ParticleChartProps>(func
     <div ref={ref} className={cn("id-panel max-w-xl tabular-nums", className)} {...props}>
       <div className="id-row">
         <span className="grid size-9 place-items-center rounded-(--id-radius) bg-(--id-info-bg) text-(--id-info-fg)">
-          <Icon name="pulse" />
+          <PulseIcon size={16} />
         </span>
         <div className="min-w-0 flex-1">
           <strong className="id-title">{label}</strong>

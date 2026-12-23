@@ -8,7 +8,8 @@ import {
   useState,
 } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { CheckIcon } from "./icons/check";
+import { EditIcon } from "./icons/edit";
 import "./theme.css";
 
 export type InlineEditProps = ComponentPropsWithoutRef<"div"> & {
@@ -72,7 +73,7 @@ export const InlineEdit = forwardRef<HTMLDivElement, InlineEditProps>(function I
             role="status"
             className="id-change inline-flex items-center gap-1 text-xs text-(--id-success)"
           >
-            <Icon name="check" /> Saved
+            <CheckIcon size={16} /> Saved
           </span>
         )}
       </div>
@@ -92,7 +93,7 @@ export const InlineEdit = forwardRef<HTMLDivElement, InlineEditProps>(function I
             {value || "Add value"}
           </span>
           <span className="id-action">
-            <Icon name="edit" />
+            <EditIcon size={16} />
             Edit <span className="sr-only">{label}</span>
           </span>
         </button>

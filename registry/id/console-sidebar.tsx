@@ -2,8 +2,12 @@
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown, type DropdownProps } from "./dropdown";
+import { BellIcon } from "./icons/bell";
+import { CloseIcon } from "./icons/close";
+import { HomeIcon } from "./icons/home";
+import { RecentIcon } from "./icons/recent";
+import { SearchIcon } from "./icons/search";
 import { Input } from "./input";
-import { Icon } from "./internal/icon";
 import {
   NavigationFooter,
   type NavigationItem,
@@ -223,7 +227,7 @@ export const ConsoleSidebar = forwardRef<HTMLElement, ConsoleSidebarProps>(funct
             }))}
           >
             <span className="relative block">
-              <Icon name="bell" />
+              <BellIcon size={16} />
               {unread && (
                 <span className="absolute top-0 right-0 size-2 rounded-full border border-(--id-surface) bg-red-500" />
               )}
@@ -242,7 +246,7 @@ export const ConsoleSidebar = forwardRef<HTMLElement, ConsoleSidebarProps>(funct
             else setQuery("");
           }}
         >
-          <Icon name={query === null ? "search" : "close"} />
+          {query === null ? <SearchIcon size={16} /> : <CloseIcon size={16} />}
         </button>
         <RailToggle nav={nav} />
       </div>
@@ -292,7 +296,7 @@ export const ConsoleSidebar = forwardRef<HTMLElement, ConsoleSidebarProps>(funct
               disabled,
               label: (
                 <span>
-                  <Icon name="home" /> Home
+                  <HomeIcon size={16} /> Home
                 </span>
               ),
               content: home,
@@ -302,7 +306,7 @@ export const ConsoleSidebar = forwardRef<HTMLElement, ConsoleSidebarProps>(funct
               disabled,
               label: (
                 <span>
-                  <Icon name="recent" /> Recent
+                  <RecentIcon size={16} /> Recent
                 </span>
               ),
               content: history.length ? (

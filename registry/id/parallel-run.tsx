@@ -1,7 +1,11 @@
 "use client";
 import { type ComponentPropsWithoutRef, forwardRef, useId, useState } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { BranchIcon } from "./icons/branch";
+import { CheckIcon } from "./icons/check";
+import { CloseIcon } from "./icons/close";
+import { NextIcon } from "./icons/next";
+import { ReplayIcon } from "./icons/replay";
 import "./theme.css";
 import "./parallel-run.css";
 
@@ -68,7 +72,7 @@ export const ParallelRun = forwardRef<HTMLDivElement, ParallelRunProps>(function
       {tasks.length ? (
         <div className="id-circuit">
           <span className="id-port" aria-hidden="true">
-            <Icon name="branch" />
+            <BranchIcon size={16} />
           </span>
           <svg
             aria-hidden="true"
@@ -112,9 +116,9 @@ export const ParallelRun = forwardRef<HTMLDivElement, ParallelRunProps>(function
                 >
                   <span className="id-node" aria-hidden="true">
                     {task.state === "complete" ? (
-                      <Icon name="check" />
+                      <CheckIcon size={16} />
                     ) : task.state === "failed" ? (
-                      <Icon name="close" />
+                      <CloseIcon size={16} />
                     ) : null}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -130,7 +134,7 @@ export const ParallelRun = forwardRef<HTMLDivElement, ParallelRunProps>(function
             ))}
           </ol>
           <span className="id-port" aria-hidden="true" data-ready={complete === tasks.length}>
-            <Icon name={complete === tasks.length ? "check" : "next"} />
+            {complete === tasks.length ? <CheckIcon size={16} /> : <NextIcon size={16} />}
           </span>
         </div>
       ) : (
@@ -173,19 +177,7 @@ export const ParallelRun = forwardRef<HTMLDivElement, ParallelRunProps>(function
               onClick={() => onRetry(task)}
             >
               {" "}
-              <svg
-                aria-hidden="true"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                fill="none"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
-              </svg>
+              <ReplayIcon size={14} />
               <span className={failed.length === 1 ? "@max-[295px]:sr-only" : undefined}>
                 Retry{failed.length > 1 && ` ${task.label}`}
               </span>

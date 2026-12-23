@@ -1,35 +1,13 @@
 "use client";
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
+import { ArchiveIcon } from "../../../registry/id/icons/archive";
+import { ClockIcon } from "../../../registry/id/icons/clock";
+import { FolderIcon } from "../../../registry/id/icons/folder";
+import { GridIcon } from "../../../registry/id/icons/grid";
+import { HeartIcon } from "../../../registry/id/icons/heart";
+import { LibraryIcon } from "../../../registry/id/icons/library";
+import { PeopleIcon } from "../../../registry/id/icons/people";
 import { WorkspaceSidebar } from "../../../registry/id/workspace-sidebar";
-
-const icons = {
-  library: "M3 6h18v15H3zM6 3h12M3 17l5-5 4 4 3-3 6 6M16 10h.01",
-  shared:
-    "M15 20v-2a6 6 0 0 0-12 0v2M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 6.5M17 14a6 6 0 0 1 4 6",
-  archive: "M3 4h18v5H3zM5 9v11h14V9M10 13h4",
-  photos: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
-  heart: "M12 21 4 13C-2 6 6 0 12 7c6-7 14-1 8 6z",
-  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2",
-  folder: "M3 5h6l2 2h10v12H3z",
-};
-
-function glyph(name: keyof typeof icons, size = 16) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={icons[name]} />
-    </svg>
-  );
-}
 
 const landscapes = {
   dawn: ["#e97451", "#ffcf86", "#df7250", "#ad4743", "#572d43", "#2b2035"],
@@ -100,12 +78,12 @@ function Cover({ scene, small = false }: { scene: Scene; small?: boolean }) {
   );
 }
 
-function album(label: string, count: number, scene: Scene, icon?: keyof typeof icons) {
+function album(label: string, count: number, scene: Scene, icon?: ReactNode) {
   return {
     id: label,
     label,
     count,
-    icon: icon ? glyph(icon) : <Cover scene={scene} small />,
+    icon: icon ?? <Cover scene={scene} small />,
     preview: (
       <figure className="relative isolate overflow-hidden rounded-(--id-radius)">
         <Cover scene={scene} />
@@ -124,11 +102,11 @@ const sections = [
   {
     id: "library",
     label: "My library",
-    icon: glyph("library", 19),
+    icon: <LibraryIcon size={19} />,
     items: [
-      album("All photos", 186, "mist", "photos"),
-      album("Favorites", 29, "dawn", "heart"),
-      album("Recents", 12, "dusk", "clock"),
+      album("All photos", 186, "mist", <GridIcon size={16} />),
+      album("Favorites", 29, "dawn", <HeartIcon size={16} />),
+      album("Recents", 12, "dusk", <ClockIcon size={16} />),
     ],
     group: {
       label: "Albums",
@@ -142,8 +120,11 @@ const sections = [
   {
     id: "shared",
     label: "Shared",
-    icon: glyph("shared", 19),
-    items: [album("Shared with me", 64, "dusk", "shared"), album("My links", 24, "mist", "folder")],
+    icon: <PeopleIcon size={19} />,
+    items: [
+      album("Shared with me", 64, "dusk", <PeopleIcon size={16} />),
+      album("My links", 24, "mist", <FolderIcon size={16} />),
+    ],
     group: {
       label: "Contributors",
       items: [album("Ada Park", 22, "mist"), album("Tom Reyes", 42, "dawn")],
@@ -152,8 +133,8 @@ const sections = [
   {
     id: "archive",
     label: "Archive",
-    icon: glyph("archive", 19),
-    items: [album("All archived", 92, "dawn", "archive")],
+    icon: <ArchiveIcon size={19} />,
+    items: [album("All archived", 92, "dawn", <ArchiveIcon size={16} />)],
     group: {
       label: "By year",
       items: [album("2025", 31, "mist"), album("2024", 35, "dusk"), album("2023", 26, "dawn")],

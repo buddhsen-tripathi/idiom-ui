@@ -277,7 +277,12 @@ test("Dropdown is shared, keyboard operable and respects reduced motion", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await trigger.press("Enter");
   await expect(menu).toHaveCSS("transition-duration", "0s");
-  await expect(menu.locator("svg[data-check]")).toHaveCSS("animation-name", "none");
+  const selected = menu.getByRole("menuitem", { name: "Markdown" });
+  await expect(selected).toHaveAttribute("aria-current", "true");
+  await selected.hover();
+  const check = selected.locator("svg");
+  await expect(check).toBeVisible();
+  expect(await check.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   const standalone = await (await request.get("/r/id/dropdown.json")).json();

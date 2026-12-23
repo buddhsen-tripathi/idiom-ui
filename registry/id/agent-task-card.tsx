@@ -2,7 +2,15 @@
 import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId, useState } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown, type DropdownProps } from "./dropdown";
-import { Icon } from "./internal/icon";
+import { CheckIcon } from "./icons/check";
+import { ClockIcon } from "./icons/clock";
+import { CloseIcon } from "./icons/close";
+import { DiamondIcon } from "./icons/diamond";
+import { MoreIcon } from "./icons/more";
+import { NextIcon } from "./icons/next";
+import { PauseIcon } from "./icons/pause";
+import { RecentIcon } from "./icons/recent";
+import { SignalIcon } from "./icons/signal";
 import "./theme.css";
 import "./agent-task-card.css";
 
@@ -79,34 +87,18 @@ export const AgentTaskCard = forwardRef<HTMLDivElement, AgentTaskCardProps>(func
         >
           <span className="id-agent-emblem" aria-hidden="true">
             {complete ? (
-              <Icon name="check" />
+              <CheckIcon size={16} />
             ) : current?.state === "failed" ? (
-              <Icon name="close" />
+              <CloseIcon size={16} />
             ) : current?.state === "paused" ? (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                width="16"
-                height="16"
-                fill="currentColor"
-              >
-                <path d="M4 2h3v12H4zm5 0h3v12H9z" />
-              </svg>
+              <PauseIcon size={16} />
             ) : (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                width="18"
-                height="18"
-                fill="currentColor"
-              >
-                <path fillRule="evenodd" d="M10 0 20 10 10 20 0 10Zm0 5-5 5 5 5 5-5Z" />
-              </svg>
+              <DiamondIcon size={18} />
             )}
           </span>
           <span className="flex-1 text-[15px]">{label}</span>
           <span className="id-agent-arrow" aria-hidden="true">
-            <Icon name="next" />
+            <NextIcon size={16} />
           </span>
           <span className="id-agent-track" aria-hidden="true">
             <span style={{ width: `${percent}%` }} />
@@ -125,11 +117,7 @@ export const AgentTaskCard = forwardRef<HTMLDivElement, AgentTaskCardProps>(func
             disabled={disabled}
             className="-mr-1 size-8 justify-center border-0 p-0 [&_.id-chevron]:hidden"
           >
-            <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
-              {[4, 10, 16].map((x) => (
-                <circle key={x} cx={x} cy="10" r="1.4" />
-              ))}
-            </svg>
+            <MoreIcon size={18} />
           </Dropdown>
         ) : null}
       </div>
@@ -149,9 +137,9 @@ export const AgentTaskCard = forwardRef<HTMLDivElement, AgentTaskCardProps>(func
                   <li className="id-agent-step" key={step.id} data-state={step.state}>
                     <span className="id-agent-node" aria-hidden="true">
                       {step.state === "complete" ? (
-                        <Icon name="check" />
+                        <CheckIcon size={16} />
                       ) : step.state === "failed" ? (
-                        <Icon name="close" />
+                        <CloseIcon size={16} />
                       ) : null}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -164,7 +152,7 @@ export const AgentTaskCard = forwardRef<HTMLDivElement, AgentTaskCardProps>(func
                     </span>
                     {step.retries && step.retries > 0 ? (
                       <span className="id-note flex items-center gap-1">
-                        <Icon name="recent" />
+                        <RecentIcon size={16} />
                         {step.retries}
                         <span className="sr-only">
                           {step.retries === 1 ? " retry" : " retries"}
@@ -186,43 +174,16 @@ export const AgentTaskCard = forwardRef<HTMLDivElement, AgentTaskCardProps>(func
       <div className="id-agent-footer">
         <span className="flex items-center gap-1.5">
           <span className="sr-only">Priority </span>
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
+          <SignalIcon
+            size={16}
+            level={priority}
             className={priority === "Urgent" ? "text-(--id-danger)" : "text-(--id-series)"}
-            fill="currentColor"
-          >
-            {[0, 1, 2, 3].map((i) => (
-              <rect
-                key={i}
-                x={i * 4}
-                y={11 - i * 3}
-                width="3"
-                height={4 + i * 3}
-                rx=".75"
-                opacity={i <= ["Low", "Normal", "High", "Urgent"].indexOf(priority) ? 1 : 0.2}
-              />
-            ))}
-          </svg>
+          />
           {priority}
         </span>
         <span className="flex items-center gap-1.5 tabular-nums">
           <span className="sr-only">Runtime </span>
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          >
-            <circle cx="8" cy="8" r="6.5" />
-            <path d="M8 4v4l2.5 1.5" />
-          </svg>
+          <ClockIcon size={16} />
           {elapsed}
         </span>
         <div className="id-agent-team">

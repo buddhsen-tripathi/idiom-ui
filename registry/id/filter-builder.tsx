@@ -2,7 +2,9 @@
 import { type ComponentPropsWithoutRef, type CSSProperties, forwardRef } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
-import { Icon } from "./internal/icon";
+import { CloseIcon } from "./icons/close";
+import { FilterIcon } from "./icons/filter";
+import { PlusIcon } from "./icons/plus";
 import "./theme.css";
 
 export type Filter = { field: string; operator: "is" | "is not"; value: string };
@@ -26,7 +28,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
     <div {...props} ref={ref} className={cn("id-panel @container", className)}>
       <div className="id-row">
         <span className="id-title">
-          <Icon name="filter" />
+          <FilterIcon size={16} />
           Match all
         </span>
         <button
@@ -41,7 +43,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
               ]);
           }}
         >
-          <Icon name="plus" />
+          <PlusIcon size={16} />
           Add filter
         </button>
       </div>
@@ -92,7 +94,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
             aria-label={`Remove filter ${index + 1}`}
             onClick={() => onValueChange(value.filter((_, i) => i !== index))}
           >
-            <Icon name="close" />
+            <CloseIcon size={16} />
           </button>
         </div>
       ))}

@@ -1,48 +1,21 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AgentTaskCard, type AgentTaskStep } from "../../../registry/id/agent-task-card";
+import { AsteriskIcon } from "../../../registry/id/icons/asterisk";
+import { ShineIcon } from "../../../registry/id/icons/shine";
+import { StackIcon } from "../../../registry/id/icons/stack";
 
 const scout = {
   name: "Scout",
-  icon: (
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="#6884f6">
-      <path d="M10 0c1 7 3 9 10 10-7 1-9 3-10 10C9 13 7 11 0 10 7 9 9 7 10 0Z" />
-    </svg>
-  ),
+  icon: <ShineIcon size={18} color="#6884f6" strokeWidth={2.5} />,
 };
 const quill = {
   name: "Quill",
-  icon: (
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="#ed7143">
-      {[0, 45, 90, 135].map((angle) => (
-        <rect
-          key={angle}
-          x="8"
-          y="1"
-          width="4"
-          height="18"
-          rx="2"
-          transform={`rotate(${angle} 10 10)`}
-        />
-      ))}
-    </svg>
-  ),
+  icon: <AsteriskIcon size={18} color="#ed7143" strokeWidth={2.5} />,
 };
 const loom = {
   name: "Loom",
-  icon: (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="#13aa88"
-      strokeWidth="2.4"
-    >
-      <path d="M2 7 10 2l8 5-8 5ZM2 11l8 5 8-5" />
-    </svg>
-  ),
+  icon: <StackIcon size={18} color="#13aa88" strokeWidth={2.5} />,
 };
 
 const plan = [

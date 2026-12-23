@@ -2,7 +2,11 @@
 import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
-import { Icon } from "./internal/icon";
+import { CloseIcon } from "./icons/close";
+import { EyeIcon } from "./icons/eye";
+import { HideIcon } from "./icons/hide";
+import { PlusIcon } from "./icons/plus";
+import { VariableIcon } from "./icons/variable";
 import "./theme.css";
 
 export type Variable = { name: string; value: string };
@@ -96,7 +100,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
       <div {...props} ref={ref} className={cn("id-panel", className)}>
         <div className="id-row">
           <span className="id-title">
-            <Icon name="variable" />
+            <VariableIcon size={16} />
             {environments && onEnvironmentChange ? (
               <Dropdown
                 className="border-0 px-1"
@@ -118,7 +122,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
             disabled={locked}
             onClick={() => setShow(!show)}
           >
-            <Icon name={show ? "hide" : "eye"} />
+            {show ? <HideIcon size={16} /> : <EyeIcon size={16} />}
             {show ? "Hide" : "Reveal"}
           </button>
         </div>
@@ -163,7 +167,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
               disabled={locked}
               onClick={() => update(rows.filter((_, i) => i !== index))}
             >
-              <Icon name="close" />
+              <CloseIcon size={16} />
             </button>
           </div>
         ))}
@@ -175,7 +179,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
               disabled={locked}
               onClick={() => update([...rows, { name: "", value: "" }])}
             >
-              <Icon name="plus" />
+              <PlusIcon size={16} />
               Add variable
             </button>
             <button

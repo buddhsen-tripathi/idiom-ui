@@ -1,7 +1,7 @@
 "use client";
 import { type ComponentPropsWithoutRef, type ReactNode, useState } from "react";
 import { Dropdown, type DropdownProps } from "../dropdown";
-import { Icon } from "./icon";
+import { PanelIcon } from "../icons/panel";
 import "./navigation.css";
 
 export type NavigationItem = {
@@ -108,7 +108,7 @@ export function RailToggle({ nav, children }: { nav: Navigation; children?: Reac
       aria-expanded={!nav.compact}
       onClick={() => nav.setCompact(!nav.compact)}
     >
-      {children ?? <Icon name="panel" />}
+      {children ?? <PanelIcon size={16} />}
     </button>
   );
 }

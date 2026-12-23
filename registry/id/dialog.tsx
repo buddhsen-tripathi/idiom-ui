@@ -4,6 +4,7 @@ import { Dialog as Base } from "@base-ui/react/dialog";
 import { forwardRef, type ReactElement, type ReactNode } from "react";
 import { useScope } from "../lib/scope";
 import { cn } from "../lib/utils";
+import { CloseIcon } from "./icons/close";
 import "./theme.css";
 
 export type DialogProps = Pick<Base.Root.Props, "open" | "defaultOpen" | "onOpenChange"> & {
@@ -45,17 +46,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
             aria-label="Close dialog"
             className="absolute top-5 right-4 grid size-8 cursor-pointer place-items-center rounded-(--id-radius) hover:bg-(--id-subtle) focus-visible:outline-2 focus-visible:outline-(--id-focus)"
           >
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path d="m3 3 10 10M3 13 13 3" />
-            </svg>
+            <CloseIcon size={16} />
           </Base.Close>
           {children}
         </Base.Popup>

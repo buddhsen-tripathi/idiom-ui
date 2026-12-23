@@ -3,7 +3,8 @@ import { Menu } from "@base-ui/react/menu";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { useScope } from "../lib/scope";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { CheckIcon } from "./icons/check";
+import { NextIcon } from "./icons/next";
 import "./theme.css";
 
 export type DropdownProps = ComponentPropsWithoutRef<"button"> & {
@@ -29,7 +30,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
           {label}
         </span>
         <span className="id-chevron">
-          <Icon name="next" />
+          <NextIcon size={16} />
         </span>
       </Menu.Trigger>
       <Menu.Portal {...scope} role="region" aria-label="Menu options">
@@ -46,7 +47,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
                 className="id-option"
               >
                 {item.label}
-                {item.label === selected && <Icon name="check" />}
+                {item.label === selected && <CheckIcon size={16} />}
               </Menu.Item>
             ))}
           </Menu.Popup>

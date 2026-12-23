@@ -7,7 +7,8 @@ import {
   useState,
 } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { CalendarIcon } from "./icons/calendar";
+import { NextIcon } from "./icons/next";
 import "./theme.css";
 import "./activity-heatmap.css";
 
@@ -69,7 +70,7 @@ export const ActivityHeatmap = forwardRef<HTMLDivElement, ActivityHeatmapProps>(
         <div className="id-row">
           <div className="mr-auto">
             <strong className="id-title">
-              <Icon name="calendar" /> {label}
+              <CalendarIcon size={16} /> {label}
             </strong>
             <div className="id-note mt-0.5 tabular-nums">{events(total)}</div>
           </div>
@@ -175,7 +176,7 @@ export const ActivityHeatmap = forwardRef<HTMLDivElement, ActivityHeatmapProps>(
               <summary className="id-row cursor-pointer list-none text-[13px] font-semibold">
                 Selected day by source
                 <span className="id-disclosure ml-auto">
-                  <Icon name="next" />
+                  <NextIcon size={16} />
                 </span>
               </summary>
               <div key={day.date} className="id-change mt-2 grid gap-2">

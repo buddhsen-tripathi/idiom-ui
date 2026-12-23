@@ -2,7 +2,8 @@
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../lib/utils";
 import { Checkbox } from "./checkbox";
-import { Icon } from "./internal/icon";
+import { NextIcon } from "./icons/next";
+import { PlusIcon } from "./icons/plus";
 import "./theme.css";
 
 export type ChecklistGroup = {
@@ -113,7 +114,7 @@ export const TaskChecklist = forwardRef<HTMLDivElement, TaskChecklistProps>(func
                   {count}/{group.tasks.length}
                 </span>
                 <span className="id-disclosure">
-                  <Icon name="next" />
+                  <NextIcon size={16} />
                 </span>
               </summary>
               <div className="grid gap-3 px-3 pt-1 pb-3">
@@ -181,7 +182,7 @@ export const TaskChecklist = forwardRef<HTMLDivElement, TaskChecklistProps>(func
                       disabled={disabled}
                       aria-label={`Add task to ${group.label}`}
                     >
-                      <Icon name="plus" />
+                      <PlusIcon size={16} />
                     </button>
                   </form>
                 )}

@@ -1,38 +1,43 @@
 "use client";
 import { useState } from "react";
 import { ConsoleSidebar } from "../../../registry/id/console-sidebar";
-import { glyph, Portrait, tile } from "../../../registry/id/internal/nav-art";
+import { BotIcon } from "../../../registry/id/icons/bot";
+import { CloudIcon } from "../../../registry/id/icons/cloud";
+import { CubeIcon } from "../../../registry/id/icons/cube";
+import { DatabaseIcon } from "../../../registry/id/icons/database";
+import { DocumentIcon } from "../../../registry/id/icons/document";
+import { FlaskIcon } from "../../../registry/id/icons/flask";
+import { ModelIcon } from "../../../registry/id/icons/model";
+import { ServerIcon } from "../../../registry/id/icons/server";
+import { SettingsIcon } from "../../../registry/id/icons/settings";
+import { ShieldIcon } from "../../../registry/id/icons/shield";
+import { SnowflakeIcon } from "../../../registry/id/icons/snowflake";
+import { Portrait, tile } from "../../../registry/id/internal/nav-art";
 
-const flask = glyph("M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8", "M8 14h8l4 7H4Z");
+const flask = <FlaskIcon size={18} />;
 const items = [
   {
     id: "models",
     label: "Models",
     badge: 12,
-    icon: glyph(
-      "M3 12a9 9 0 1 0 9-9C8 3 5 7 5 12s3 9 7 9M3 12q9 6 18 0",
-      "M12 3a9 9 0 1 1-9 9Q3 4 12 3",
-    ),
+    icon: <ModelIcon size={18} />,
   },
   {
     id: "knowledge",
     label: "Knowledge bases",
     badge: 6,
-    icon: glyph(
-      "M4 6a8 3 0 1 0 16 0A8 3 0 1 0 4 6ZM4 6v12a8 3 0 0 0 16 0V6m-16 6a8 3 0 0 0 16 0",
-      "M4 6q8 6 16 0v6q-8 6-16 0Z",
-    ),
+    icon: <DatabaseIcon size={18} />,
   },
   {
     id: "deployments",
     label: "Deployments",
     badge: 8,
-    icon: glyph("M4 4h16v6H4zM4 14h16v6H4zM7 7h1m-1 10h1", "M4 4h16v6H4zM4 14h16v6H4z"),
+    icon: <ServerIcon size={18} />,
   },
   {
     id: "agents",
     label: "Agents",
-    icon: glyph("M4 8h16v11H4zM12 8V4m-2 0h4M9 13v1m6-1v1M2 12v3m20-3v3", "M4 8h16v11H4z"),
+    icon: <BotIcon size={18} />,
     badge: (
       <span className="rounded-full bg-linear-to-r from-orange-100 to-indigo-100 px-2 py-0.5 text-[10px] font-bold text-slate-800">
         ✦ AI
@@ -47,24 +52,21 @@ const items = [
   {
     id: "access",
     label: "Security & access",
-    icon: glyph(
-      "M12 3 3 6q0 11 9 15 9-4 9-15ZM15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
-      "M12 3 3 6q0 11 9 15 9-4 9-15Z",
-    ),
+    icon: <ShieldIcon size={18} />,
   },
 ];
 const spaces = [
   {
     id: "production",
     label: "Production",
-    icon: tile("#f47426", glyph("M12 3v18M4 7l16 10M4 17 20 7M9 6l3-3 3 3m-6 12 3 3 3-3")),
+    icon: tile("#f47426", <SnowflakeIcon size={18} />),
     badge: <span className="font-mono text-[11px] font-medium text-(--id-success)">/LIVE</span>,
     daily: [2, 3, 1, 5, 4, 2, 1, 0, 2, 6, 4, 3, 5, 2, 2, 1, 3, 4, 6, 8],
   },
   {
     id: "cloud",
     label: "Private cloud",
-    icon: tile("#3585f8", glyph("M6 18a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 1 1 0 6Z")),
+    icon: tile("#3585f8", <CloudIcon size={18} />),
     daily: [8, 7, 2, 6, 3, 7, 10, 8, 9, 6, 10, 6, 4, 6, 8, 11, 9, 13, 7, 9],
   },
   {
@@ -76,18 +78,16 @@ const spaces = [
   {
     id: "sandbox",
     label: "Sandbox",
-    icon: tile("#ab67e2", glyph("m12 3 9 5v9l-9 5-9-5V8ZM3 8l9 5 9-5m-9 5v9")),
+    icon: tile("#ab67e2", <CubeIcon size={18} />),
     daily: [1, 0, 0, 3, 2, 4, 0, 1, 2, 1, 0, 1, 0, 1, 3, 4, 3, 0, 4, 2],
   },
 ];
 const tools = [
-  { id: "docs", label: "Documentation", icon: glyph("M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4") },
+  { id: "docs", label: "Documentation", icon: <DocumentIcon size={18} /> },
   {
     id: "settings",
     label: "Settings",
-    icon: glyph(
-      "m8 4 4-2 4 2 1 3 4 2v6l-4 2-1 3-4 2-4-2-1-3-4-2V9l4-2ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
-    ),
+    icon: <SettingsIcon size={18} />,
   },
 ];
 const profiles = ["Theo Park", "Ira Vale"] as const;

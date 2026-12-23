@@ -2,7 +2,8 @@
 import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
-import { Icon } from "./internal/icon";
+import { LockIcon } from "./icons/lock";
+import { PeopleIcon } from "./icons/people";
 import "./theme.css";
 
 export type Member = { id: string; name: string; email: string; role: string; locked?: boolean };
@@ -47,7 +48,7 @@ export const MemberAccess = forwardRef<HTMLDivElement, MemberAccessProps>(functi
     <div ref={ref} className={cn("id-panel", className)} {...props}>
       <div className="id-row">
         <strong className="id-title">
-          <Icon name="people" />
+          <PeopleIcon size={16} />
           Project access
         </strong>
         <span className="id-note">
@@ -125,7 +126,7 @@ export const MemberAccess = forwardRef<HTMLDivElement, MemberAccessProps>(functi
               </div>
               {member.locked ? (
                 <span className="id-note ml-auto flex items-center gap-1 px-2">
-                  <Icon name="lock" />
+                  <LockIcon size={16} />
                   {member.role}
                 </span>
               ) : (

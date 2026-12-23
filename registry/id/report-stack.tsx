@@ -1,7 +1,7 @@
 "use client";
 import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId, useState } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { NextIcon } from "./icons/next";
 import "./theme.css";
 
 export type Report = {
@@ -69,7 +69,7 @@ export const ReportStack = forwardRef<HTMLDivElement, ReportStackProps>(function
               <span className="id-title">{report.label}</span>
               <span className="text-[13px] font-medium tabular-nums">{report.summary}</span>
               <span className={cn("id-disclosure text-(--id-muted)", open && "rotate-90")}>
-                <Icon name="next" />
+                <NextIcon size={16} />
               </span>
             </button>
             <div

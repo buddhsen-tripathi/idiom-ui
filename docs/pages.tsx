@@ -209,9 +209,11 @@ function Source({ url }: { url: string }) {
           <button type="button" key={target} onClick={() => setIndex(i)} aria-pressed={i === index}>
             {target.endsWith("/lib/scope.tsx")
               ? "lib/scope.tsx"
-              : target.includes("/internal/")
-                ? `internal/${target.split("/").pop()}`
-                : target.split("/").pop()}
+              : target.includes("/icons/")
+                ? `icons/${target.split("/").pop()}`
+                : target.includes("/internal/")
+                  ? `internal/${target.split("/").pop()}`
+                  : target.split("/").pop()}
           </button>
         ))}
       </div>
@@ -356,13 +358,6 @@ export function Detail({ item }: { item: ComponentDoc }) {
             <a href={href("filter-builder")}>FilterBuilder</a>,{" "}
             <a href={href("member-access")}>MemberAccess</a> and{" "}
             <a href={href("environment-editor")}>EnvironmentEditor</a>.
-          </p>
-        )}
-        {collection.slug === "id" && slug === "console-sidebar" && (
-          <p>
-            If you already use Idiom, update <code>tabs.tsx</code> and{" "}
-            <code>internal/icon.tsx</code> for the navigation icons. Compare your versions with
-            Source before replacing local edits.
           </p>
         )}
         <h2 data-section="" id="installation">

@@ -15,14 +15,24 @@
           "target": "@components/idiom/id/activity-heatmap.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/calendar.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/calendar.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
         },
         {
           "path": "registry/id/activity-heatmap.css",
           "type": "registry:file",
           "target": "@components/idiom/id/activity-heatmap.css"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -58,19 +68,79 @@
           "target": "@components/idiom/id/agent-task-card.tsx"
         },
         {
+          "path": "registry/id/icons/asterisk.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/asterisk.tsx"
+        },
+        {
+          "path": "registry/id/icons/shine.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/shine.tsx"
+        },
+        {
+          "path": "registry/id/icons/stack.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/stack.tsx"
+        },
+        {
           "path": "registry/id/dropdown.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/check.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/clock.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/clock.tsx"
+        },
+        {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/icons/diamond.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/diamond.tsx"
+        },
+        {
+          "path": "registry/id/icons/more.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/more.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/icons/pause.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/pause.tsx"
+        },
+        {
+          "path": "registry/id/icons/recent.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/recent.tsx"
+        },
+        {
+          "path": "registry/id/icons/signal.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/signal.tsx"
         },
         {
           "path": "registry/id/agent-task-card.css",
           "type": "registry:file",
           "target": "@components/idiom/id/agent-task-card.css"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/lib/scope.tsx",
@@ -111,9 +181,34 @@
           "target": "@components/idiom/id/api-key-manager.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/check.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/copy.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/copy.tsx"
+        },
+        {
+          "path": "registry/id/icons/eye.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/eye.tsx"
+        },
+        {
+          "path": "registry/id/icons/hide.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/hide.tsx"
+        },
+        {
+          "path": "registry/id/icons/key.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/key.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -281,6 +376,61 @@
           "target": "@components/idiom/id/console-sidebar.tsx"
         },
         {
+          "path": "registry/id/icons/bot.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/bot.tsx"
+        },
+        {
+          "path": "registry/id/icons/cloud.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/cloud.tsx"
+        },
+        {
+          "path": "registry/id/icons/cube.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/cube.tsx"
+        },
+        {
+          "path": "registry/id/icons/database.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/database.tsx"
+        },
+        {
+          "path": "registry/id/icons/document.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/document.tsx"
+        },
+        {
+          "path": "registry/id/icons/flask.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/flask.tsx"
+        },
+        {
+          "path": "registry/id/icons/model.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/model.tsx"
+        },
+        {
+          "path": "registry/id/icons/server.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/server.tsx"
+        },
+        {
+          "path": "registry/id/icons/settings.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/settings.tsx"
+        },
+        {
+          "path": "registry/id/icons/shield.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/shield.tsx"
+        },
+        {
+          "path": "registry/id/icons/snowflake.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/snowflake.tsx"
+        },
+        {
           "path": "registry/id/internal/nav-art.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/internal/nav-art.tsx"
@@ -291,14 +441,34 @@
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
+          "path": "registry/id/icons/bell.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/bell.tsx"
+        },
+        {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/icons/home.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/home.tsx"
+        },
+        {
+          "path": "registry/id/icons/recent.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/recent.tsx"
+        },
+        {
+          "path": "registry/id/icons/search.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/search.tsx"
+        },
+        {
           "path": "registry/id/input.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/input.tsx"
-        },
-        {
-          "path": "registry/id/internal/icon.tsx",
-          "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
         },
         {
           "path": "registry/id/internal/navigation.tsx",
@@ -316,9 +486,29 @@
           "target": "@components/idiom/id/console-sidebar.css"
         },
         {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        },
+        {
           "path": "registry/lib/scope.tsx",
           "type": "registry:file",
           "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/icons/panel.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/panel.tsx"
         },
         {
           "path": "registry/id/internal/navigation.css",
@@ -374,9 +564,24 @@
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/calendar.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/calendar.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -412,9 +617,29 @@
           "target": "@components/idiom/id/deployment-timeline.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/branch.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/branch.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -455,6 +680,16 @@
           "target": "@components/idiom/lib/scope.tsx"
         },
         {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        },
+        {
           "path": "registry/id/theme.css",
           "type": "registry:file",
           "target": "@components/idiom/id/theme.css"
@@ -493,9 +728,19 @@
           "target": "@components/idiom/lib/scope.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/check.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -536,14 +781,49 @@
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/close.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/icons/eye.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/eye.tsx"
+        },
+        {
+          "path": "registry/id/icons/hide.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/hide.tsx"
+        },
+        {
+          "path": "registry/id/icons/plus.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/plus.tsx"
+        },
+        {
+          "path": "registry/id/icons/variable.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/variable.tsx"
         },
         {
           "path": "registry/lib/scope.tsx",
           "type": "registry:file",
           "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -584,14 +864,39 @@
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/close.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/icons/filter.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/filter.tsx"
+        },
+        {
+          "path": "registry/id/icons/plus.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/plus.tsx"
         },
         {
           "path": "registry/lib/scope.tsx",
           "type": "registry:file",
           "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -632,9 +937,19 @@
           "target": "@components/idiom/id/input.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/check.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/edit.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/edit.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -736,14 +1051,89 @@
           "target": "@components/idiom/id/ledger-sidebar.tsx"
         },
         {
+          "path": "registry/id/icons/calendar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/calendar.tsx"
+        },
+        {
+          "path": "registry/id/icons/clock.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/clock.tsx"
+        },
+        {
+          "path": "registry/id/icons/coins.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/coins.tsx"
+        },
+        {
+          "path": "registry/id/icons/credit-card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/credit-card.tsx"
+        },
+        {
+          "path": "registry/id/icons/dashboard.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/dashboard.tsx"
+        },
+        {
+          "path": "registry/id/icons/dollar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/dollar.tsx"
+        },
+        {
+          "path": "registry/id/icons/flag.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/flag.tsx"
+        },
+        {
+          "path": "registry/id/icons/gauge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/gauge.tsx"
+        },
+        {
+          "path": "registry/id/icons/help.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/help.tsx"
+        },
+        {
+          "path": "registry/id/icons/hourglass.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/hourglass.tsx"
+        },
+        {
+          "path": "registry/id/icons/inbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/inbox.tsx"
+        },
+        {
+          "path": "registry/id/icons/outbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/outbox.tsx"
+        },
+        {
+          "path": "registry/id/icons/receipt.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/receipt.tsx"
+        },
+        {
+          "path": "registry/id/icons/trend.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/trend.tsx"
+        },
+        {
           "path": "registry/id/internal/nav-art.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/internal/nav-art.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/collapse.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/collapse.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
         },
         {
           "path": "registry/id/internal/navigation.tsx",
@@ -756,9 +1146,19 @@
           "target": "@components/idiom/id/ledger-sidebar.css"
         },
         {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        },
+        {
           "path": "registry/id/dropdown.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/icons/panel.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/panel.tsx"
         },
         {
           "path": "registry/id/internal/navigation.css",
@@ -769,6 +1169,11 @@
           "path": "registry/lib/scope.tsx",
           "type": "registry:file",
           "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -809,14 +1214,34 @@
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/lock.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/lock.tsx"
+        },
+        {
+          "path": "registry/id/icons/people.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/people.tsx"
         },
         {
           "path": "registry/lib/scope.tsx",
           "type": "registry:file",
           "target": "@components/idiom/lib/scope.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -852,14 +1277,39 @@
           "target": "@components/idiom/id/parallel-run.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/branch.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/branch.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/icons/replay.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/replay.tsx"
         },
         {
           "path": "registry/id/parallel-run.css",
           "type": "registry:file",
           "target": "@components/idiom/id/parallel-run.css"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -895,9 +1345,14 @@
           "target": "@components/idiom/id/particle-chart.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/pulse.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/pulse.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -956,9 +1411,24 @@
           "target": "@components/idiom/id/input.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/branch.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/branch.tsx"
+        },
+        {
+          "path": "registry/id/icons/grip.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/grip.tsx"
+        },
+        {
+          "path": "registry/id/icons/panel.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/panel.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -1027,9 +1497,14 @@
           "target": "@components/idiom/id/report-stack.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/next.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -1088,14 +1563,24 @@
           "target": "@components/idiom/id/button.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/check.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/edit.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/edit.tsx"
         },
         {
           "path": "registry/id/signature-card.css",
           "type": "registry:file",
           "target": "@components/idiom/id/signature-card.css"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -1240,9 +1725,19 @@
           "target": "@components/idiom/id/checkbox.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/next.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/icons/plus.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/plus.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -1296,14 +1791,59 @@
           "target": "@components/idiom/id/workspace-sidebar.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/archive.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/archive.tsx"
+        },
+        {
+          "path": "registry/id/icons/clock.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/clock.tsx"
+        },
+        {
+          "path": "registry/id/icons/folder.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/folder.tsx"
+        },
+        {
+          "path": "registry/id/icons/grid.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/grid.tsx"
+        },
+        {
+          "path": "registry/id/icons/heart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/heart.tsx"
+        },
+        {
+          "path": "registry/id/icons/library.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/library.tsx"
+        },
+        {
+          "path": "registry/id/icons/people.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/people.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/icons/panel.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/panel.tsx"
         },
         {
           "path": "registry/id/workspace-sidebar.css",
           "type": "registry:file",
           "target": "@components/idiom/id/workspace-sidebar.css"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
         },
         {
           "path": "registry/id/theme.css",
@@ -3457,14 +3997,29 @@
           "target": "@components/idiom/lib/scope.tsx"
         },
         {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        },
+        {
           "path": "registry/id/dropdown.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/dropdown.tsx"
         },
         {
-          "path": "registry/id/internal/icon.tsx",
+          "path": "registry/id/icons/check.tsx",
           "type": "registry:file",
-          "target": "@components/idiom/id/internal/icon.tsx"
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
         },
         {
           "path": "registry/id/input.tsx",

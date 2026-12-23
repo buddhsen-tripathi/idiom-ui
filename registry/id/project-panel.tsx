@@ -10,7 +10,9 @@ import {
   useState,
 } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { BranchIcon } from "./icons/branch";
+import { GripIcon } from "./icons/grip";
+import { PanelIcon } from "./icons/panel";
 import "./theme.css";
 
 export type PanelActions = { docked: boolean; close: () => void };
@@ -82,7 +84,7 @@ export const ProjectPanel = forwardRef<HTMLDivElement, ProjectPanelProps>(functi
     >
       <div className="id-row border-b border-(--id-line) px-3 py-2">
         <span className="id-title">
-          <Icon name="branch" />
+          <BranchIcon size={16} />
           {label}
         </span>
         <button
@@ -94,7 +96,7 @@ export const ProjectPanel = forwardRef<HTMLDivElement, ProjectPanelProps>(functi
           aria-controls={panelId}
           onClick={() => (open ? close() : setOpen(true))}
         >
-          <Icon name="panel" />
+          <PanelIcon size={16} />
           Resources
         </button>
       </div>
@@ -168,7 +170,7 @@ export const ProjectPanel = forwardRef<HTMLDivElement, ProjectPanelProps>(functi
               onLostPointerCapture={cancel}
               onPointerCancel={cancel}
             >
-              <Icon name="grip" />
+              <GripIcon size={16} />
               <span className="truncate">
                 {moving ? (snap ? "Release to dock" : "Release to float") : panelLabel}
               </span>
@@ -179,7 +181,7 @@ export const ProjectPanel = forwardRef<HTMLDivElement, ProjectPanelProps>(functi
               disabled={disabled}
               onClick={() => dock(!docked)}
             >
-              <Icon name="panel" />
+              <PanelIcon size={16} />
               {docked ? "Float" : "Dock"}
             </button>
           </div>

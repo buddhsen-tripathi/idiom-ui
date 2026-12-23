@@ -1,7 +1,8 @@
 "use client";
 import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId, useState } from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "./internal/icon";
+import { NextIcon } from "./icons/next";
+import { PanelIcon } from "./icons/panel";
 import "./theme.css";
 import "./workspace-sidebar.css";
 
@@ -161,7 +162,7 @@ export const WorkspaceSidebar = forwardRef<HTMLElement, WorkspaceSidebarProps>(
             className="mt-auto"
             onClick={() => setCollapsed(!collapsed)}
           >
-            <Icon name="panel" />
+            <PanelIcon size={16} />
           </button>
         </div>
         <div id={panelId} inert={collapsed} aria-hidden={collapsed} className="id-side-panel">
@@ -184,7 +185,7 @@ export const WorkspaceSidebar = forwardRef<HTMLElement, WorkspaceSidebarProps>(
                   }}
                 >
                   {section.group.label}
-                  <Icon name="next" />
+                  <NextIcon size={16} />
                 </button>
                 <div
                   id={`${panelId}-group`}

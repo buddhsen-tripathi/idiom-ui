@@ -2,7 +2,8 @@
 import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
-import { Icon } from "./internal/icon";
+import { CheckIcon } from "./icons/check";
+import { EditIcon } from "./icons/edit";
 import "./theme.css";
 import "./signature-card.css";
 
@@ -75,7 +76,7 @@ export const SignatureCard = forwardRef<HTMLDivElement, SignatureCardProps>(func
               </span>
               {position <= count && (
                 <span className="absolute -right-0.5 -bottom-0.5 z-10 grid size-3.5 place-items-center rounded-full bg-(--id-success-bg) text-(--id-success) [&_svg]:size-3">
-                  <Icon name="check" />
+                  <CheckIcon size={16} />
                 </span>
               )}
             </span>
@@ -139,7 +140,7 @@ export const SignatureCard = forwardRef<HTMLDivElement, SignatureCardProps>(func
         <div className="id-pocket" />
         <div className="id-flap" />
         <div className="id-seal">
-          <Icon name="check" />
+          <CheckIcon size={16} />
         </div>
       </div>
       <div className="id-row justify-between">
@@ -159,7 +160,7 @@ export const SignatureCard = forwardRef<HTMLDivElement, SignatureCardProps>(func
             aria-busy={pending}
             disabled={disabled}
           >
-            <Icon name={signed ? "check" : "edit"} />
+            {signed ? <CheckIcon size={16} /> : <EditIcon size={16} />}
             {signed ? "Signed" : pending ? "Signing…" : failed ? "Retry" : "Sign"}
           </Button>
           {signed && children}
