@@ -60,7 +60,6 @@ svg {
 .github,
 :is(aside, .drawer) nav a,
 .section-heading,
-.cluster,
 .switch-group,
 .file-tabs,
 .file-tabs button,
@@ -450,11 +449,11 @@ main > footer {
 }
 .canvas {
   position: relative;
-  background: var(--idiom-background, var(--paper));
+  background: var(--id-background);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 10px;
+  padding: 22px 12px;
   min-height: 160px;
   border-radius: 4px;
   border: 1px solid var(--line);
@@ -462,9 +461,6 @@ main > footer {
 .gallery .canvas {
   z-index: 1;
   flex: 1;
-}
-.gallery article[data-group="Charts"] .canvas {
-  min-height: 238px;
 }
 .gallery h3 {
   padding: 7px 8px 0;
@@ -505,64 +501,6 @@ main > footer {
 .listing article > p {
   padding: 2px 0 0 27px;
   font-size: 13px;
-}
-.cluster {
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.domain {
-  width: min(285px, 100%);
-  font: 500 14px / 1.5 var(--cf-font);
-}
-.domain span {
-  display: block;
-  position: relative;
-  margin-top: 6px;
-}
-.domain svg {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 12px;
-  color: var(--cf-muted);
-}
-.metric {
-  width: min(340px, 100%);
-}
-.metric > span {
-  font-size: 13px;
-  color: var(--cf-muted);
-}
-.metric > div {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.metric strong {
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
-}
-.metric .trend {
-  color: var(--cf-success);
-  font-size: 12px;
-  font-weight: 550;
-}
-.metric svg {
-  margin-top: 8px;
-  width: 100%;
-  height: 68px;
-  color: var(--cf-link);
-}
-.request-table {
-  width: min(440px, 100%);
-  border-radius: var(--cf-radius);
-  overflow: hidden;
-  border: 1px solid var(--cf-line);
-  border-bottom: none;
 }
 main > footer {
   margin: 44px 0 0;
@@ -678,19 +616,7 @@ body:has(dialog[open]) {
   margin: 40px 0;
 }
 .example .canvas {
-  min-height: 210px;
-}
-.example[data-component="timeseries-chart"] .sample {
-  width: min(100%, 720px);
-}
-.example[data-component="select"] .canvas {
-  align-items: flex-start;
-  min-height: 228px;
-  padding-block: 20px;
-}
-[data-collection="cf"] .example .canvas:has([aria-haspopup="menu"]) {
-  min-height: 240px;
-  padding-bottom: 110px;
+  min-height: 300px;
 }
 .file-tabs {
   gap: 6px;
@@ -837,7 +763,7 @@ body:has(dialog[open]) {
 }
 .sample {
   min-height: 1px;
-  width: min(100%, 290px);
+  width: min(100%, 410px);
   text-align: center;
   color: var(--id-fg);
   font-family: var(--id-font);
@@ -846,15 +772,6 @@ body:has(dialog[open]) {
 .sample > :is(div, section, nav, pre, ul, figure, details) {
   text-align: left;
 }
-.sample > :is(nav, fieldset) {
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-}
-.sample > div:has(> input[type="password"]) {
-  text-align: left;
-}
-
 @media (max-width: 1190px) {
   main {
     column-gap: 32px;
@@ -1025,9 +942,6 @@ body:has(dialog[open]) {
   .page-tools button span {
     display: none;
   }
-  .cluster {
-    gap: 6px;
-  }
   .file-tabs {
     gap: 0;
   }
@@ -1041,36 +955,6 @@ body:has(dialog[open]) {
   .gallery-controls .docs-select {
     max-width: 108px;
   }
-}
-
-/* The docs compile one set of semantic utilities. Scope the live example to its collection. */
-main[data-collection="vc"] .semantic-demo {
-  --id-fg: var(--vc-fg);
-  --id-card-fg: var(--vc-card-fg);
-  --id-muted: var(--vc-muted);
-  --id-font: var(--vc-font);
-  --id-surface: var(--vc-surface);
-  --id-line: var(--vc-line);
-  --id-success: var(--vc-success);
-  --id-success-bg: var(--vc-success-bg);
-  --id-radius: var(--vc-radius);
-  --id-space: var(--vc-space);
-  --id-shadow: var(--vc-shadow);
-  --id-focus: var(--vc-focus);
-}
-main[data-collection="cf"] .semantic-demo {
-  --id-fg: var(--cf-fg);
-  --id-card-fg: var(--cf-card-fg);
-  --id-muted: var(--cf-muted);
-  --id-font: var(--cf-font);
-  --id-surface: var(--cf-surface);
-  --id-line: var(--cf-line);
-  --id-success: var(--cf-success);
-  --id-success-bg: var(--cf-success-bg);
-  --id-radius: var(--cf-radius);
-  --id-space: var(--cf-space);
-  --id-shadow: var(--cf-shadow);
-  --id-focus: var(--cf-focus);
 }
 
 .nav-group summary {
@@ -1457,23 +1341,13 @@ main[data-collection="cf"] .semantic-demo {
 .brand svg {
   color: #e5551b;
 }
-[data-collection="id"] .sample {
-  width: min(100%, 410px);
-}
-[data-collection="id"] .canvas {
-  background: var(--id-background);
-  padding: 22px 12px;
-}
-[data-collection="id"] .example[data-component="particle-chart"] .sample {
+.example[data-component="particle-chart"] .sample {
   width: min(100%, 560px);
 }
-[data-collection="id"] .example[data-component="project-panel"] .sample {
+.example[data-component="project-panel"] .sample {
   width: min(100%, 640px);
 }
-[data-collection="id"] .example .canvas {
-  min-height: 300px;
-}
-[data-collection="id"] .example[data-component="agent-task-card"] .canvas {
+.example[data-component="agent-task-card"] .canvas {
   align-items: flex-start;
   min-height: 354px;
 }

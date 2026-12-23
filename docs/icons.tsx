@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ReplayIcon } from "../registry/id/icons/replay";
 import { SearchIcon } from "../registry/id/icons/search";
-import { useDocs } from "./collection";
+import { endpoint, href, install } from "./components";
 import { iconBySlug, iconCatalog } from "./icon-catalog";
 import { Outline, PageTitle } from "./navigation";
 import { CopyExample, Snippet, Source } from "./pages";
@@ -45,7 +45,6 @@ function ColorControl({
 }
 
 export default function Icons({ selected }: { selected?: string }) {
-  const { href, endpoint, install } = useDocs();
   const stage = useRef<HTMLButtonElement>(null);
   const requested = useRef<string | null>(null);
   const [query, setQuery] = useState("");

@@ -3,7 +3,7 @@ import { audit } from "./accessibility";
 
 test("the playground exports an Idiom theme and retains form edits", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/cf/playground");
+  await page.goto("/id/playground");
   const preview = page.locator(".studio-stage");
   const name = preview.getByLabel("Project name");
   await name.fill("Studio");
@@ -86,19 +86,16 @@ test("playground edits are scoped to each mode and portals inherit imported valu
 });
 
 test("shared controls remain accessible on narrow screens", async ({ page, request }) => {
-  const kit = await (await request.get("/r/kit.json")).json();
+  const kit = await (await request.get("/r/id/kit.json")).json();
   const paths = kit.files.map((f: { target: string }) => f.target);
   expect(new Set(paths).size).toBe(paths.length);
   expect(paths).toContain("@components/idiom/project-settings.tsx");
-  for (const slug of ["vc", "cf", "id"]) {
-    expect(paths).toContain(`@components/idiom/${slug}/index.ts`);
-  }
-  const current = await (await request.get("/r/id/kit.json")).json();
-  expect(current.files.every(({ target }: { target: string }) => !/\/(cf|vc)\//.test(target))).toBe(
+  expect(paths).toContain("@components/idiom/id/index.ts");
+  expect(kit.files.every(({ target }: { target: string }) => !/\/(cf|vc)\//.test(target))).toBe(
     true,
   );
   expect(
-    current.files.find(({ target }: { target: string }) => target.endsWith("/ui.tsx")).content,
+    kit.files.find(({ target }: { target: string }) => target.endsWith("/ui.tsx")).content,
   ).toContain('from "./id/index"');
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/id/playground");

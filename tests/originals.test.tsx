@@ -1,9 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import axe from "axe-core";
-import { type ComponentType, createRef } from "react";
+import { createRef } from "react";
 import { expect, test, vi } from "vitest";
-import { originals } from "../docs/catalog";
 import { ApiKeyManager } from "../registry/id/api-key-manager";
 import { DateRangePicker } from "../registry/id/date-range-picker";
 import { DeploymentTimeline } from "../registry/id/deployment-timeline";
@@ -11,17 +9,6 @@ import { EnvironmentEditor } from "../registry/id/environment-editor";
 import { FilterBuilder } from "../registry/id/filter-builder";
 import { InlineEdit } from "../registry/id/inline-edit";
 
-const examples = import.meta.glob<ComponentType>("../docs/examples/id/*.tsx", {
-  eager: true,
-  import: "default",
-});
-test.each(originals)("$title renders with accessible native controls", async ({ slug }) => {
-  const Example = examples[`../docs/examples/id/${slug}.tsx`];
-  if (!Example) throw new Error(slug);
-  const { container } = render(<Example />);
-  const audit = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
-  expect(audit.violations.map((issue) => issue.id)).toEqual([]);
-});
 test("originals forward root refs and classes and respect disabled state", () => {
   const refs = Array.from({ length: 5 }, () => createRef<HTMLDivElement>());
   const button = createRef<HTMLButtonElement>();

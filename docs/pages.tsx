@@ -1,8 +1,15 @@
 import { Suspense, use, useContext, useEffect, useRef, useState } from "react";
-import { CodeHighlighted } from "../registry/cf/code-highlighted";
 import { Checkbox } from "../registry/id/checkbox";
 import skill from "../skills/idiom-ui/SKILL.md?raw";
-import { type ComponentDoc, useDocs } from "./collection";
+import { CodeHighlighted } from "./code-highlighted";
+import {
+  type ComponentDoc,
+  components,
+  documentedProps,
+  endpoint,
+  href,
+  install,
+} from "./components";
 
 import cliConfig from "./components.json?raw";
 import { DocsSelect } from "./controls";
@@ -70,22 +77,16 @@ function Sample({
 }
 
 export function Overview() {
-  const { collection, components, href } = useDocs();
-  const idiom = collection.slug === "id";
   const [list, setList] = useState(false);
   const [category, setCategory] = useState("All");
-  const groups = [...new Set(components.map((item) => item.group ?? "Core"))];
+  const groups = [...new Set(components.map((item) => item.group))];
   const visible = groups.filter((group) => category === "All" || category === group);
   return (
     <>
       <Outline slug="overview" key={category} />
       <section className="page">
         <PageTitle title="Components" section="Components" />
-        <p>
-          {idiom
-            ? "Animated components for React and React Native apps."
-            : "Open a component to try it, copy its source, or install it."}
-        </p>
+        <p>Animated components for React and React Native apps.</p>
         <div className="gallery-controls">
           {groups.length > 1 && (
             <DocsSelect
@@ -138,16 +139,12 @@ export function Overview() {
             </div>
             <div className={list ? "listing" : "gallery"}>
               {components
-                .filter((item) => (item.group ?? "Core") === name)
+                .filter((item) => item.group === name)
                 .map(({ slug, title, Preview, group, summary }) => (
                   <article key={slug} data-group={group}>
                     {!list && (
                       <div className="canvas">
-                        {group ? (
-                          <Sample Preview={Preview} deferred={group !== "Core"} />
-                        ) : (
-                          <Preview />
-                        )}
+                        <Sample Preview={Preview} deferred />
                       </div>
                     )}
                     <h3>
@@ -226,7 +223,6 @@ export function Source({ url, icon = false }: { url: string; icon?: boolean }) {
 
 function InstallTheme() {
   const { active } = useContext(ThemeContext);
-  const { collection } = useDocs();
   const css = useCustomCSS();
   const [include, setInclude] = useState(true);
   if (!active) return null;
@@ -243,14 +239,14 @@ function InstallTheme() {
       {include ? (
         <>
           <p>
-            The command installs {collection.title} with its defaults. Paste this after the Tailwind
-            import in your global CSS to match the preview. Adjust the import path and load any
-            custom fonts. For manual installs, copy lib/custom.css from Source too.
+            The command installs Idiom with its defaults. Paste this after the Tailwind import in
+            your global CSS to match the preview. Adjust the import path and load any custom fonts.
+            For manual installs, copy lib/custom.css from Source too.
           </p>
           <Snippet text={css} />
         </>
       ) : (
-        <p>Use the {collection.title} defaults without extra CSS.</p>
+        <p>Use the Idiom defaults without extra CSS.</p>
       )}
     </>
   );
@@ -284,17 +280,11 @@ export function CopyExample({ usage }: { usage: string }) {
   );
 }
 
-function useUsage({ usage }: ComponentDoc) {
-  return typeof usage === "string" ? usage : use(usage());
-}
-
 export function Detail({ item }: { item: ComponentDoc }) {
-  const { collection, href, endpoint, install } = useDocs();
   const [view, setView] = useState<"preview" | "source">("preview");
-  const { slug, title, description, Preview, props } = item;
-  const usage = useUsage(item);
+  const { slug, title, description, Preview } = item;
+  const usage = use(item.usage());
   const native = item.group === "React Native";
-  const names = slug === "dialog" ? "Dialog, DialogClose" : title;
   return (
     <>
       <Outline slug={slug} />
@@ -319,29 +309,30 @@ export function Detail({ item }: { item: ComponentDoc }) {
               <Icon name="code" size={15} />
               Source
             </button>
-            {collection.slug === "id" && view === "preview" && <CopyExample usage={usage} />}
+            {view === "preview" && <CopyExample usage={usage} />}
           </div>
           {view === "source" ? (
             <Source key={slug} url={endpoint(slug)} />
           ) : (
-            <div className="canvas">{item.group ? <Sample Preview={Preview} /> : <Preview />}</div>
+            <div className="canvas">
+              <Sample Preview={Preview} />
+            </div>
           )}
         </div>
-        {collection.slug === "id" &&
-          [
-            "date-range-picker",
-            "filter-builder",
-            "environment-editor",
-            "member-access",
-            "console-sidebar",
-            "ledger-sidebar",
-          ].includes(slug) && (
-            <p>
-              Built with <a href={href("dropdown")}>Dropdown</a>. The install command includes its
-              source.
-            </p>
-          )}
-        {collection.slug === "id" && slug === "dropdown" && (
+        {[
+          "date-range-picker",
+          "filter-builder",
+          "environment-editor",
+          "member-access",
+          "console-sidebar",
+          "ledger-sidebar",
+        ].includes(slug) && (
+          <p>
+            Built with <a href={href("dropdown")}>Dropdown</a>. The install command includes its
+            source.
+          </p>
+        )}
+        {slug === "dropdown" && (
           <p>
             See it in <a href={href("date-range-picker")}>DateRangePicker</a>,{" "}
             <a href={href("filter-builder")}>FilterBuilder</a>,{" "}
@@ -361,9 +352,7 @@ export function Detail({ item }: { item: ComponentDoc }) {
         ) : (
           <p>
             Run in a <a href={href("installation")}>configured project</a> or copy the files from
-            Source.
-            {collection.slug === "id" &&
-              " Then use Copy example to get the full interactive preview."}
+            Source. Then use Copy example to get the full interactive preview.
           </p>
         )}
         <Snippet text={install(slug)} />
@@ -379,13 +368,7 @@ export function Detail({ item }: { item: ComponentDoc }) {
         <h2 data-section="" id="usage">
           Usage
         </h2>
-        <Snippet
-          text={
-            item.group
-              ? usage
-              : `import { ${names} } from "@/components/idiom/${collection.slug}/${slug}";\n\nexport function Example() {\n  return (\n    ${usage.replaceAll("\n", "\n    ")}\n  );\n}`
-          }
-        />
+        <Snippet text={usage} />
         <h2 data-section="" id="props">
           Props
         </h2>
@@ -406,10 +389,7 @@ export function Detail({ item }: { item: ComponentDoc }) {
               </tr>
             </thead>
             <tbody>
-              {[
-                ...props.filter(([name]) => name !== "className"),
-                native ? ["style", "StyleProp<ViewStyle>", "—"] : ["className", "string", "—"],
-              ].map(([name, type, value]) => (
+              {documentedProps(item).map(([name, type, value]) => (
                 <tr key={name}>
                   <th scope="row">
                     <code>{name}</code>
@@ -468,12 +448,9 @@ function AgentSkill() {
 }
 
 export function Installation() {
-  const { collection, href, install } = useDocs();
-  const example = collection.components.find(
-    (item) => item.slug === "inline-edit" || item.slug === "button",
-  );
+  const example = components.find((item) => item.slug === "inline-edit");
   if (!example) throw new Error("Missing installation example");
-  const usage = useUsage(example);
+  const usage = use(example.usage());
   return (
     <>
       <Outline slug="installation" />
@@ -483,14 +460,12 @@ export function Installation() {
           For web components, start with React 19, TypeScript and Tailwind CSS v4.{" "}
           <a href="/id/icons">Animated icons</a> only need React and TypeScript.
         </p>
-        {collection.slug === "id" && (
-          <p>
-            For Expo or React Native, pick a{" "}
-            <a href={href("overview/react-native")}>mobile component</a> and copy its two TypeScript
-            files from Source. The native examples use the built-in Animated API and need no CSS
-            setup.
-          </p>
-        )}
+        <p>
+          For Expo or React Native, pick a{" "}
+          <a href={href("overview/react-native")}>mobile component</a> and copy its two TypeScript
+          files from Source. The native examples use the built-in Animated API and need no CSS
+          setup.
+        </p>
         <AgentSkill />
         <h2 data-section="" id="install-with-the-cli">
           Install with the CLI
@@ -529,13 +504,7 @@ export function Installation() {
         <h2 data-section="" id="use-it-in-your-app">
           Use it in your app
         </h2>
-        <Snippet
-          text={
-            collection.slug === "id"
-              ? usage
-              : `import { Button } from "@/components/idiom/${collection.slug}/button";\n\nexport function Action() {\n  return <Button>Save changes</Button>;\n}`
-          }
-        />
+        <Snippet text={usage} />
         <p>
           Adjust the import for your project alias. See <a href={href("theming")}>Theming</a> to
           change colors, spacing or dark mode.
@@ -546,7 +515,6 @@ export function Installation() {
 }
 
 export function Theming() {
-  const { collection, href } = useDocs();
   const customCSS = useCustomCSS();
   return (
     <>
@@ -554,8 +522,8 @@ export function Theming() {
       <section className="page">
         <PageTitle title="Theming" />
         <p>
-          Every {collection.title} component includes a default light and dark theme. Keep your
-          existing configuration or use your app’s colors.
+          Every Idiom component includes a default light and dark theme. Keep your existing
+          configuration or use your app’s colors.
         </p>
         <h2 data-section="" id="custom-theme">
           Browse themes
@@ -595,13 +563,11 @@ export function Theming() {
           <code>bg-primary</code> in your app, import <code>semantic.css</code> once in your
           Tailwind v4 stylesheet. Adjust the relative path to match your project.
         </p>
-        <Snippet
-          text={`@import "tailwindcss";\n@import "../components/idiom/${collection.slug}/semantic.css";`}
-        />
+        <Snippet text={`@import "tailwindcss";\n@import "../components/idiom/id/semantic.css";`} />
         <p>
           If your app already defines these names, keep your own <code>@theme</code> rules after the
-          imports. Use <code>bg-{collection.slug}-primary</code> or{" "}
-          <code>text-{collection.slug}-muted</code> to target these components directly.
+          imports. Use <code>bg-id-primary</code> or <code>text-id-muted</code> to target these
+          components directly.
         </p>
         <h2 data-section="" id="color-tokens">
           Color tokens
@@ -624,14 +590,9 @@ export function Theming() {
             ["info-bg", "bg-accent"],
           ].map(([name, utility]) => (
             <div key={name}>
-              <span
-                aria-hidden="true"
-                style={{ background: `var(--${collection.slug}-${name})` }}
-              />
+              <span aria-hidden="true" style={{ background: `var(--id-${name})` }} />
               <code>{utility}</code>
-              <code>
-                --{collection.slug}-{name}
-              </code>
+              <code>--id-{name}</code>
             </div>
           ))}
         </div>
@@ -641,7 +602,7 @@ export function Theming() {
         <div className="semantic-demo">
           <ThemeExample />
         </div>
-        <Snippet text={themeExampleSource.trim().replaceAll("-id", `-${collection.slug}`)} />
+        <Snippet text={themeExampleSource.trim()} />
         <h2 data-section="" id="dark-mode">
           Dark mode
         </h2>
@@ -657,9 +618,7 @@ export function Theming() {
           Set variables on a wrapper to change just one area. For individual components, pass
           Tailwind utilities through className.
         </p>
-        <Snippet
-          text={`.settings {\n  --${collection.slug}-radius: 10px;\n  --${collection.slug}-space: 1.5rem;\n}`}
-        />
+        <Snippet text={`.settings {\n  --id-radius: 10px;\n  --id-space: 1.5rem;\n}`} />
       </section>
     </>
   );

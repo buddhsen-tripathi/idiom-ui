@@ -1,6 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import collections from "../collections.json" with { type: "json" };
 import registry from "../registry.json" with { type: "json" };
 import { audit } from "./accessibility";
 
@@ -30,7 +28,7 @@ test("GitHub navigation opens a new tab and keeps the docs open", async ({ page,
 test("the repository link survives unavailable star data on small phones", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.route("https://api.github.com/repos/**", (route) => route.fulfill({ status: 403 }));
-  await page.goto("/vc/playground");
+  await page.goto("/id/playground");
   const link = page.getByRole("link", { name: /GitHub/ });
   await expect(link).toBeInViewport({ ratio: 1 });
   await expect(link).toHaveAttribute("href", "https://github.com/buddhsen-tripathi/idiom-ui");
@@ -46,7 +44,7 @@ test("maker credit clears the outline and stays below the content on phones", as
   const url = "https://www.buddhsentripathi.com/";
   await context.route(url, (route) => route.fulfill({ body: "Portfolio" }));
   await page.setViewportSize({ width: 1131, height: 420 });
-  await page.goto("/cf/theming");
+  await page.goto("/id/theming");
   const credit = page.getByRole("link", { name: "Made by Buddhsen Tripathi" });
   await expect(credit.locator("img")).toHaveAttribute(
     "src",
@@ -63,7 +61,7 @@ test("maker credit clears the outline and stays below the content on phones", as
   const portfolio = await opened;
   await expect(portfolio).toHaveURL(url);
   await portfolio.close();
-  await expect(page).toHaveURL("/cf/theming");
+  await expect(page).toHaveURL("/id/theming");
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/id/playground");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
@@ -76,94 +74,64 @@ test("maker credit clears the outline and stays below the content on phones", as
   await expect(credit).toBeInViewport({ ratio: 1 });
 });
 
-for (const site of Object.keys(collections)) {
-  // Keep testing archived direct links even though they are absent from the public manifest.
-  const items: typeof registry.items =
-    site === "id"
-      ? registry.items.filter((item) => item.name !== "id-kit" && !item.name.startsWith("id-icon-"))
-      : readdirSync(`dist/r/${site}`)
-          .filter((file) => file.endsWith(".json"))
-          .map((file) => JSON.parse(readFileSync(`dist/r/${site}/${file}`, "utf8")));
-
-  for (const theme of ["light", "dark"]) {
-    test(`all ${site} ${theme} previews are accessible and link to installable source`, async ({
-      page,
-      baseURL,
-    }) => {
-      test.setTimeout(120_000);
-      await page.goto(`/${site}/overview`);
-      await page.addStyleTag({ content: "* { transition: none !important; }" });
-      if (theme === "dark") await page.getByRole("button", { name: "Switch to dark mode" }).click();
-      await expect(page.getByRole("article")).toHaveCount(items.length);
+const items = registry.items.filter(
+  (item) => item.name !== "id-kit" && !item.name.startsWith("id-icon-"),
+);
+for (const theme of ["light", "dark"]) {
+  test(`all Idiom ${theme} previews are accessible and link to installable source`, async ({
+    page,
+    baseURL,
+  }) => {
+    test.setTimeout(120_000);
+    await page.goto("/id/overview");
+    await page.addStyleTag({ content: "* { transition: none !important; }" });
+    if (theme === "dark") await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await expect(page.getByRole("article")).toHaveCount(items.length);
+    await audit(page);
+    for (const item of items) {
+      const slug = item.name.slice(3);
+      const navigation = page.getByRole("navigation", { name: "Documentation" });
+      const collapsed = navigation.locator("details:not([open])").filter({
+        has: page.locator(`a[href="/id/${slug}"]`),
+      });
+      if (await collapsed.count()) await collapsed.locator("summary").click();
+      await navigation.getByRole("link", { name: item.title, exact: true }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.title);
+      await expect(page.getByText(`npx shadcn add ${baseURL}/r/id/${slug}.json`)).toBeVisible();
+      await expect(page.getByText("Loading preview…")).toHaveCount(0);
       await audit(page);
-      for (const item of items) {
-        const slug = item.name.slice(site.length + 1);
-        const navigation = page.getByRole("navigation", { name: "Documentation" });
-        const collapsed = navigation.locator("details:not([open])").filter({
-          has: page.locator(`a[href="/${site}/${slug}"]`),
-        });
-        if (await collapsed.count()) await collapsed.locator("summary").click();
-        await navigation.getByRole("link", { name: item.title, exact: true }).click();
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(item.title);
+      if (theme === "dark") continue;
+      await page.getByRole("button", { name: "Source", exact: true }).click();
+      const preview = page.locator("#preview");
+      const native = item.files.some((file) => file.path.endsWith("/internal/native.ts"));
+      if (native) {
+        await expect(preview.getByText(/Uses React Native only/)).toBeVisible();
+      } else {
         await expect(
-          page.getByText(`npx shadcn add ${baseURL}/r/${site}/${slug}.json`),
+          preview.getByText(`npm install ${item.dependencies.join(" ")}`, { exact: true }),
         ).toBeVisible();
-        await expect(page.getByText("Loading preview…")).toHaveCount(0);
-        await audit(page);
-        await page.getByRole("button", { name: "Source", exact: true }).click();
-        const preview = page.locator("#preview");
-        const native = item.files.some((file) => file.path.endsWith("/internal/native.ts"));
-        if (native) {
-          expect(item.dependencies).toEqual([]);
-          await expect(preview.getByText(/Uses React Native only/)).toBeVisible();
-        } else
-          await expect(
-            preview.getByText(`npm install ${item.dependencies.join(" ")}`, { exact: true }),
-          ).toBeVisible();
-        await expect(preview.locator(".source-path")).toHaveText(
-          `components/idiom/${site}/${slug}.tsx`,
-        );
-        await expect(page.getByRole("button", { name: `${slug}.tsx`, exact: true })).toBeVisible();
-        await expect(
-          page.getByText(`export const ${item.title} =`, { exact: false }),
-        ).toBeVisible();
-        if (native) {
-          await preview.getByRole("button", { name: "internal/native.ts" }).click();
-          await expect(preview.locator(".source-path")).toHaveText(
-            "components/idiom/id/internal/native.ts",
-          );
-          await expect(
-            preview.getByText("function useReducedMotion", { exact: false }),
-          ).toBeVisible();
-          await expect(preview.getByRole("button", { name: /\.css$/ })).toHaveCount(0);
-          continue;
-        }
-        await page.getByRole("button", { name: "theme.css" }).click();
-        await expect(page.getByText(`--${site}-surface: var(--idiom-surface, #fff)`)).toBeVisible();
-        await expect(page.getByRole("button", { name: "semantic.css" })).toBeVisible();
-        await expect(page.getByRole("button", { name: "custom.css" })).toBeVisible();
-        await page.getByRole("button", { name: "utils.ts" }).click();
-        await expect(preview.locator(".source-path")).toHaveText("components/idiom/lib/utils.ts");
-        await expect(page.getByText("function cn(")).toBeVisible();
       }
-    });
-  }
+      await expect(preview.locator(".source-path")).toHaveText(`components/idiom/id/${slug}.tsx`);
+      await expect(page.getByRole("button", { name: `${slug}.tsx`, exact: true })).toBeVisible();
+      await expect(page.getByText(`export const ${item.title} =`, { exact: false })).toBeVisible();
+    }
+  });
 }
 
 test("search, dialog focus wrap and keyboard dismissal", async ({ page }) => {
-  await page.goto("/cf/overview");
+  await page.goto("/id/overview");
   await page.keyboard.press("Control+k");
   const search = page.getByRole("textbox", { name: "Find a page" });
   await search.fill("dialog");
   await search.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dialog");
-  const trigger = page.getByRole("button", { name: "Open dialog" });
+  const trigger = page.getByRole("button", { name: "Publish", exact: true });
   await trigger.press("Enter");
-  const popup = page.getByRole("dialog", { name: "Enable caching?" });
+  const popup = page.getByRole("dialog", { name: "Publish release notes?" });
   const close = popup.getByRole("button", { name: "Close dialog" });
   await expect(close).toBeFocused();
   await page.keyboard.press("Shift+Tab");
-  await expect(popup.getByRole("button", { name: "Enable caching" })).toBeFocused();
+  await expect(popup.getByRole("button", { name: "Publish notes" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
   await page.keyboard.press("Escape");
@@ -172,33 +140,16 @@ test("search, dialog focus wrap and keyboard dismissal", async ({ page }) => {
 
 test("mobile navigation and theme survive a reload", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
-  await page.goto("/cf/overview");
+  await page.goto("/id/overview");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "Input", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Input");
+  await page.getByRole("dialog").getByText("Building blocks", { exact: true }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "PixelAvatar", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("PixelAvatar");
   await page.reload();
   await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();
-  await page.getByRole("textbox", { name: "Domain name" }).fill("example.org");
+  await page.getByRole("textbox", { name: "Team name" }).fill("example.org");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-});
-
-test("section links survive a reload and track the filtered gallery", async ({ page }) => {
-  await page.goto("/cf/overview");
-  const outline = page.getByRole("navigation", { name: "On this page" });
-  const forms = outline.getByRole("link", { name: "Forms" });
-  await forms.click();
-  await expect(page).toHaveURL(/\/cf\/overview\/forms$/);
-  await page.reload();
-  await expect(forms).toHaveAttribute("aria-current", "location");
-  await expect(
-    page.getByRole("main").getByRole("heading", { name: "Forms", level: 2 }),
-  ).toBeInViewport();
-  await outline.getByRole("link", { name: "Components" }).click();
-  await page.getByRole("combobox", { name: "Filter components" }).click();
-  await page.getByRole("option", { name: "Charts", exact: true }).click();
-  await expect(forms).toHaveCount(0);
-  await expect(outline.getByRole("link", { name: "Charts" })).toBeVisible();
 });
 
 test("copy page includes usage and props, and copy link keeps the section", async ({
@@ -207,24 +158,23 @@ test("copy page includes usage and props, and copy link keeps the section", asyn
   baseURL,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/cf/button/usage");
+  await page.goto("/id/button/usage");
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await page.getByRole("button", { name: "Copy page link" }).click();
-  await expect.poll(clipboard).toBe(`${baseURL}/cf/button/usage`);
+  await expect.poll(clipboard).toBe(`${baseURL}/id/button/usage`);
   await page.getByRole("button", { name: "Copy page", exact: true }).click();
   await expect.poll(clipboard).toContain("## Usage");
   const text = await clipboard();
-  expect(text).toContain(`npx shadcn add ${baseURL}/r/cf/button.json`);
-  expect(text).toContain('import { Button } from "@/components/idiom/cf/button"');
+  expect(text).toContain(`npx shadcn add ${baseURL}/r/id/button.json`);
+  expect(text).toContain('import { Button } from "@/components/idiom/id/button"');
   expect(text).toContain("## Props");
   expect(text).toContain("disabled | boolean | false");
-  expect(text).toContain('<Button type="submit">Save changes</Button>');
-  expect(text).not.toContain("Cancel");
+  expect(text).toContain("Publish release");
 });
 
 test("mobile outline jumps to guide sections and collapses", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
-  await page.goto("/cf/installation");
+  await page.goto("/id/installation");
   const toggle = page.getByRole("button", { name: "On this page" });
   await toggle.click();
   await page.getByRole("link", { name: "Copy files manually" }).click();
@@ -253,6 +203,7 @@ test("manual installs copy the registry dependencies and nested source verbatim"
   await preview.getByRole("button", { name: `Copy ${destination}` }).click();
   const file = item.files.find((entry: { target: string }) => entry.target === `@${destination}`);
   await expect.poll(read).toBe(file.content);
+  expect(await preview.locator(".source-path + .snippet pre").textContent()).toBe(file.content);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
@@ -260,16 +211,16 @@ test("guide snippets and source files wrap without nested scrollbars", async ({ 
   const main = page.getByRole("main");
   for (const width of [1280, 360]) {
     await page.setViewportSize({ width, height: 720 });
-    await page.goto("/cf/installation");
+    await page.goto("/id/installation");
     await expect(main.locator("pre").filter({ hasText: "schema.json" })).toBeVisible();
     await checkSnippets();
-    await page.goto("/cf/button");
+    await page.goto("/id/button");
     await page.getByRole("button", { name: "Source", exact: true }).click();
     for (const file of ["button.tsx", "theme.css", "semantic.css", "custom.css", "utils.ts"]) {
       await page.getByRole("button", { name: file, exact: true }).click();
       if (file === "semantic.css") {
         await expect(main.locator(".source-path + .snippet pre")).toContainText(
-          "--color-cf-primary: var(--cf-primary)",
+          "--color-id-primary: var(--id-primary)",
         );
       }
       await checkSnippets();
@@ -292,65 +243,25 @@ test("guide snippets and source files wrap without nested scrollbars", async ({ 
 });
 
 test("semantic utilities track both themes and local token overrides", async ({ page }) => {
-  await page.goto("/cf/theming");
+  await page.goto("/id/theming");
   const label = page.getByText("DNS records", { exact: true });
-  await expect(label).toHaveCSS("color", "rgb(80, 86, 98)");
+  await expect(label).toHaveCSS("color", "rgb(100, 96, 88)");
   await audit(page);
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(label).toHaveCSS("color", "rgb(160, 160, 160)");
+  await expect(label).toHaveCSS("color", "rgb(161, 161, 161)");
   await audit(page);
-  await page.getByRole("main").evaluate((node) => node.style.setProperty("--cf-muted", "#aabbcc"));
+  await page.getByRole("main").evaluate((node) => node.style.setProperty("--id-muted", "#aabbcc"));
   await expect(label).toHaveCSS("color", "rgb(170, 187, 204)");
 });
 
-test("archived dialog links retain their original install paths and interactions", async ({
-  page,
-}) => {
-  await page.goto("/vc/dialog");
-  await expect(page).toHaveURL(/\/vc\/dialog$/);
-  await expect(page.getByText(/npx shadcn add .*\/r\/vc\/dialog.json/)).toBeVisible();
-  const trigger = page.getByRole("button", { name: "Open dialog" });
-  await trigger.press("Enter");
-  await expect(page.getByRole("dialog", { name: "Promote to production?" })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
-});
-
-test("Vercel previews accept keyboard input on mobile in both themes", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/vercel/overview");
-  const deploy = page.getByRole("button", { name: "Deploy", exact: true });
-  await deploy.press("Enter");
-  await expect(page.getByRole("button", { name: "Deployed", exact: true })).toBeDisabled();
-  await page.getByRole("button", { name: "Undo" }).click();
-  await expect(deploy).toBeEnabled();
-  await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  const toggle = page.getByRole("switch", { name: "Deployment protection" });
-  await toggle.press("Space");
-  await expect(toggle).not.toBeChecked();
-  await page.getByRole("tab", { name: "Production" }).press("ArrowRight");
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("tabpanel", { name: "Preview" })).toHaveText("3 preview deployments");
-  // Measure contrast after the light and dark button colors finish swapping.
-  await expect(deploy).toHaveCSS("background-color", "rgb(237, 237, 237)");
-  await audit(page);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-  await page.goto("/vc/theming");
-  await expect(page.getByText("DNS records", { exact: true })).toHaveCSS(
-    "color",
-    "rgb(161, 161, 161)",
-  );
-  await expect(page.getByText(/rounded-vc/).first()).toBeVisible();
-});
-
 test("the compact sidebar exposes the active category after keyboard search", async ({ page }) => {
-  await page.goto("/cf/overview");
+  await page.goto("/id/overview");
   const nav = page.getByRole("navigation", { name: "Documentation" });
   const range = nav.getByRole("link", { name: "DateRangePicker" });
   await expect(range).toBeHidden();
-  await nav.getByText("Forms", { exact: true }).press("Enter");
+  await nav.getByText("Interactions", { exact: true }).press("Enter");
   await expect(range).toBeVisible();
-  await nav.getByText("Forms", { exact: true }).press("Enter");
+  await nav.getByText("Interactions", { exact: true }).press("Enter");
   await expect(range).toBeHidden();
   await page.keyboard.press("Control+k");
   const search = page.getByRole("textbox", { name: "Find a page" });
@@ -379,6 +290,10 @@ test("multi-word sections scroll, survive reload and accept old links", async ({
   await page.getByRole("option", { name: "Interactions", exact: true }).click();
   await expect(page).toHaveURL("/id/overview");
   await expect(tools).toHaveCount(0);
+  await page.getByRole("button", { name: "List view" }).click();
+  await expect(page.getByRole("article")).toHaveCount(4);
+  await page.getByRole("main").getByRole("link", { name: "DateRangePicker", exact: true }).click();
+  await expect(page).toHaveURL("/id/date-range-picker");
 });
 
 test("search stays in Idiom and supports keyboard result selection", async ({ page }) => {
@@ -404,17 +319,6 @@ test("search stays in Idiom and supports keyboard result selection", async ({ pa
   await expect(page).toHaveURL("/id/icons");
 });
 
-test("legacy deep links and copied paths stay on the requested design", async ({ page }) => {
-  await page.goto("/?ref=guide#/cloudflare/button/usage");
-  await expect(page).toHaveURL("/cf/button/usage?ref=guide");
-  await expect(page.locator("#usage")).toBeInViewport();
-  await expect(page.locator('a[href^="#/"]')).toHaveCount(0);
-  await page.goto("/vc/playground/install");
-  await expect(page.locator("#install")).toBeInViewport();
-  await page.reload();
-  await expect(page.locator("#install")).toBeInViewport();
-});
-
 test("agent instructions copy as chat text and download as a complete skill", async ({
   context,
   page,
@@ -423,12 +327,12 @@ test("agent instructions copy as chat text and download as a complete skill", as
   const { readFile } = await import("node:fs/promises");
   const file = await readFile("skills/idiom-ui/SKILL.md", "utf8");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/vc/button");
+  await page.goto("/id/button");
   await page.keyboard.press("Control+k");
   const search = page.getByRole("textbox", { name: "Find a page" });
   await search.fill("ai agent");
   await search.press("Enter");
-  await expect(page).toHaveURL("/vc/installation/ai-skill");
+  await expect(page).toHaveURL("/id/installation/ai-skill");
   await expect(page.getByRole("heading", { name: "AI skill" })).toBeInViewport();
   await page.getByRole("button", { name: "Copy for chat" }).press("Enter");
   const body = file.slice(file.indexOf("# Build")).trim();

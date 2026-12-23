@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
-import { useDocs } from "./collection";
+import { href } from "./components";
 import { Icon } from "./icon";
 
 export function useCopy() {
@@ -71,7 +71,6 @@ export function PageTitle({ title, section = "Overview" }: { title: string; sect
 export const SectionContext = createContext<string | undefined>(undefined);
 
 export function Outline({ slug }: { slug: string }) {
-  const { href } = useDocs();
   const [sections, setSections] = useState<HTMLElement[]>([]);
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState("");

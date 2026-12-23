@@ -28,6 +28,14 @@ test("native previews are discoverable and install without browser dependencies"
       `@/components/idiom/id/${slug}`,
     );
   }
+  const preview = page.locator("#preview");
+  await preview.getByRole("button", { name: "Source", exact: true }).click();
+  await expect(preview.getByRole("button", { name: /\.css$/ })).toHaveCount(0);
+  await preview.getByRole("button", { name: "internal/native.ts" }).click();
+  await expect(preview.locator(".source-path")).toHaveText(
+    "components/idiom/id/internal/native.ts",
+  );
+  await expect(preview.locator("pre")).toContainText("function useReducedMotion");
 });
 
 test("a postcard advances, wraps and can change mid-turn", async ({ page }) => {

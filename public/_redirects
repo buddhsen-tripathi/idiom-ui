@@ -1,7 +1,9 @@
 /id/* / 200
-/cf/* / 200
-/vc/* / 200
-/idiom/* /id/:splat 301
-/cloudflare/* /cf/:splat 301
-/vercel/* /vc/:splat 301
 /components /id/overview 301
+/id /id/overview 301
+/id/ /id/overview 301
+/idiom/* /id/:splat 301
+/cf/* /id/overview 301
+/vc/* /id/overview 301
+/cloudflare/* /id/overview 301
+/vercel/* /id/overview 301

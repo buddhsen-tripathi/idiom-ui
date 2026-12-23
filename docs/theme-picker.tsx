@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useDocs } from "./collection";
+import { href } from "./components";
 import { lowPrimaryContrast } from "./contrast";
 import { DocsSelect } from "./controls";
 import { type ThemeChoice, ThemeContext, themes, useCustomCSS } from "./custom-theme";
@@ -180,7 +180,6 @@ export function ThemeBrowser({ close }: { close?: () => void }) {
 
 export function ThemePicker({ mode, setMode }: { mode: string; setMode: (mode: string) => void }) {
   const { active, preview } = useContext(ThemeContext);
-  const { collection, href } = useDocs();
   const { copy, feedback } = useCopy();
   const css = useCustomCSS();
   const panel = useRef<HTMLDivElement>(null);
@@ -194,7 +193,7 @@ export function ThemePicker({ mode, setMode }: { mode: string; setMode: (mode: s
         aria-label={`Browse themes, ${active?.name ?? "Default"} selected`}
         aria-expanded={open}
       >
-        <span style={{ backgroundColor: `var(--${collection.slug}-primary)` }} />
+        <span style={{ backgroundColor: "var(--id-primary)" }} />
         <span className="max-[730px]:sr-only">{active?.name ?? "Themes"}</span>
         <Icon name="down" size={12} />
       </button>

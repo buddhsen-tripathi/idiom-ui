@@ -2,7 +2,7 @@
 import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 import { ScopeContext } from "./scope";
 
-export type Site = "cf" | "id" | "vc";
+export type Site = "id";
 
 const tokens = {
   background: ["background", "field"],

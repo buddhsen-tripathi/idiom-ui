@@ -1,14 +1,3 @@
 {
-  "id": {
-    "title": "Idiom",
-    "aliases": ["idiom"]
-  },
-  "cf": {
-    "title": "Cloudflare",
-    "aliases": ["cloudflare"]
-  },
-  "vc": {
-    "title": "Vercel",
-    "aliases": ["vercel"]
-  }
+  "id": { "title": "Idiom", "aliases": ["idiom"] }
 }

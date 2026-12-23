@@ -102,25 +102,6 @@ test("role changes can be discarded or saved without touching the owner", async 
   );
 });
 
-test("deployment status multiselect remains open and restores trigger focus", async ({ page }) => {
-  await page.goto("/vc/status-filter");
-  const panel = page.locator("#preview .canvas");
-  const trigger = panel.getByRole("button", { name: /Status/ });
-  await trigger.press("ArrowDown");
-  const ready = page.getByRole("menuitemcheckbox", { name: "Ready" });
-  await expect(ready).toBeFocused();
-  await ready.press("Space");
-  await expect(ready).toHaveAttribute("aria-checked", "false");
-  await expect(panel.getByText("api / main")).toHaveCount(0);
-  await page.getByRole("menuitem", { name: "Select all" }).click();
-  await expect(panel.getByRole("status")).toHaveText("5 deployments");
-  await page.getByRole("menuitem", { name: "Clear all" }).click();
-  await expect(panel.getByText("Choose a status to show deployments.")).toBeVisible();
-  await audit(page);
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
-});
-
 test("new workflow previews fit mobile in both themes with reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -129,7 +110,6 @@ test("new workflow previews fit mobile in both themes with reduced motion", asyn
     "id/parallel-run",
     "id/activity-heatmap",
     "id/member-access",
-    "vc/status-filter",
   ]) {
     await page.goto(`/${route}`);
     const canvas = page.locator("#preview .canvas");

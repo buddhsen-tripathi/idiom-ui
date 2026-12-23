@@ -1,11 +1,7 @@
 import { createContext, type ReactNode, useContext, useLayoutEffect, useState } from "react";
-import { Button as CfButton } from "../registry/cf/button";
-import { Card as CfCard } from "../registry/cf/card";
 import { InlineEdit } from "../registry/id/inline-edit";
 import bridge from "../registry/lib/custom.css?raw";
-import { Button as VcButton } from "../registry/vc/button";
-import { Card as VcCard } from "../registry/vc/card";
-import { useDocs } from "./collection";
+import { href } from "./components";
 import { featured } from "./featured";
 import { Icon } from "./icon";
 import { type CustomTheme, parseTheme, themeCSS } from "./theme-import";
@@ -122,14 +118,9 @@ const sample = `:root {
 
 export function ThemeEditor() {
   const { active, custom, apply } = useContext(ThemeContext);
-  const { collection, href } = useDocs();
   const [draft, setDraft] = useState(() => (custom ? themeCSS(custom) : ""));
   const [error, setError] = useState("");
   const [project, setProject] = useState("Studio workspace");
-  const [saved, setSaved] = useState(false);
-  const Button = collection.slug === "cf" ? CfButton : VcButton;
-  const Card = collection.slug === "cf" ? CfCard : VcCard;
-
   function update(text: string) {
     setDraft(text);
     setError("");
@@ -144,23 +135,8 @@ export function ThemeEditor() {
   }
   return (
     <div className="theme-editor">
-      <div
-        className="theme-demo"
-        style={{ backgroundColor: `var(--${collection.slug}-background)` }}
-      >
-        {collection.slug === "id" ? (
-          <InlineEdit label="Workspace name" value={project} onSave={setProject} />
-        ) : (
-          <Card className="flex w-full max-w-sm flex-wrap items-center justify-between gap-3">
-            <div>
-              <strong className="font-semibold">Project settings</strong>
-              <div className="text-xs">
-                {collection.title} · {active?.name ?? "Default theme"}
-              </div>
-            </div>
-            <Button onClick={() => setSaved(!saved)}>{saved ? "Undo" : "Save changes"}</Button>
-          </Card>
-        )}
+      <div className="theme-demo" style={{ backgroundColor: "var(--id-background)" }}>
+        <InlineEdit label="Workspace name" value={project} onSave={setProject} />
       </div>
       <details className="theme-entry">
         <summary>

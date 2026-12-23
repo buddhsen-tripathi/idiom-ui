@@ -6,11 +6,9 @@ import { ActivityHeatmap } from "../registry/id/activity-heatmap";
 import { MemberAccess } from "../registry/id/member-access";
 import { ParallelRun } from "../registry/id/parallel-run";
 import { TaskChecklist } from "../registry/id/task-checklist";
-import { StatusFilter } from "../registry/vc/status-filter";
 
 test("workflow components forward refs and keep actions disabled", () => {
   const refs = Array.from({ length: 4 }, () => createRef<HTMLDivElement>());
-  const button = createRef<HTMLButtonElement>();
   const fn = vi.fn();
   render(
     <>
@@ -45,10 +43,9 @@ test("workflow components forward refs and keep actions disabled", () => {
         roles={["Admin", "Viewer"]}
         onSave={fn}
       />
-      <StatusFilter ref={button} className="sample" disabled value={[]} onValueChange={fn} />
     </>,
   );
-  for (const ref of [...refs, button]) expect(ref.current?.classList.contains("sample")).toBe(true);
+  for (const ref of refs) expect(ref.current?.classList.contains("sample")).toBe(true);
   for (const control of document.querySelectorAll("input,button"))
     expect(control.hasAttribute("disabled")).toBe(true);
 });

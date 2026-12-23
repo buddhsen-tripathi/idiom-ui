@@ -2,7 +2,7 @@ import "@fontsource-variable/dm-sans/index.css";
 import "./styles.css";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { CollectionContext, collections, useDocs } from "./collection";
+import { components, href } from "./components";
 import { PreviewTheme } from "./custom-theme";
 import { Icon } from "./icon";
 import { iconBySlug, iconCatalog } from "./icon-catalog";
@@ -27,21 +27,14 @@ const guides = [
 ] as const;
 function currentRoute() {
   const path = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
-  const [, collectionSlug = "", pageSlug, segment, iconSection] = path.split("/");
-  const collection =
-    collections.find((item) =>
-      pageSlug === "icons" || pageSlug === "playground"
-        ? item.slug === "id"
-        : item.slug === collectionSlug || item.aliases.includes(collectionSlug),
-    ) ?? collections[0];
+  const [, , pageSlug, segment, iconSection] = path.split("/");
   const page =
-    [...library, ...guides, ...collection.components].find((item) => item.slug === pageSlug) ??
-    library[0];
+    [...library, ...guides, ...components].find((item) => item.slug === pageSlug) ?? library[0];
   const selected =
     page.slug === "icons" && segment && iconBySlug.has(segment) ? segment : undefined;
   const section = (page.slug === "icons" ? iconSection : segment)?.replaceAll("%20", "-");
-  const pathname = `/${collection.slug}/${page.slug}${selected ? `/${selected}` : ""}${section ? `/${section}` : ""}`;
-  return { collection, page, selected, section, pathname };
+  const pathname = `/id/${page.slug}${selected ? `/${selected}` : ""}${section ? `/${section}` : ""}`;
+  return { page, selected, section, pathname };
 }
 
 function GitHubLink() {
@@ -94,8 +87,7 @@ function GitHubLink() {
 }
 
 function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) {
-  const { components, href } = useDocs();
-  const groups = [...new Set(components.map((item) => item.group ?? "Core"))];
+  const groups = [...new Set(components.map((item) => item.group))];
   function links(items: readonly { slug: string; title: string }[]) {
     return items.map(({ slug, title }) => (
       <a
@@ -117,23 +109,12 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
       <h2>Guides</h2>
       {links(guides)}
       {groups.map((group) => {
-        const items = components.filter((item) => (item.group ?? "Core") === group);
-        if (groups.length === 1)
-          return (
-            <div key={group}>
-              <h2>{group}</h2>
-              {links(items)}
-            </div>
-          );
+        const items = components.filter((item) => item.group === group);
         return (
           <details
             className="nav-group"
             key={group}
-            open={
-              group === "Highlights" ||
-              group === "Core" ||
-              items.some((item) => item.slug === active)
-            }
+            open={group === "Highlights" || items.some((item) => item.slug === active)}
           >
             <summary>
               {group}
@@ -157,15 +138,14 @@ const searchKeywords: Record<string, string> = {
 };
 
 function Search() {
-  const { collection, href } = useDocs();
   const navigation = [
-    ...[...library, ...guides].map((guide) => ({ ...guide, site: collection })),
-    { slug: "installation/ai-skill", title: "AI skill", site: collection },
-    ...collection.components.map((item) => ({ ...item, site: collection })),
+    ...library,
+    ...guides,
+    { slug: "installation/ai-skill", title: "AI skill" },
+    ...components,
     ...iconCatalog.map(({ label, slug }) => ({
       title: `${label} icon`,
       slug: `icons/${slug}`,
-      site: collections[0],
     })),
   ];
   const dialog = useRef<HTMLDialogElement>(null);
@@ -177,7 +157,7 @@ function Search() {
   }, []);
   const matches = searchDocs(query);
   const results = navigation.filter((item) =>
-    matches(item.title, item.site, searchKeywords[item.slug] ?? item.slug),
+    matches(item.title, searchKeywords[item.slug] ?? item.slug),
   );
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -247,13 +227,9 @@ function Search() {
         {results.length === 0 && <p>No pages found.</p>}
         {open &&
           results.map((item) => (
-            <a
-              href={href(item.slug, item.site.slug)}
-              key={item.site.slug + item.slug}
-              onClick={() => dialog.current?.close()}
-            >
+            <a href={href(item.slug)} key={item.slug} onClick={() => dialog.current?.close()}>
               <Icon name={item.slug} />
-              {item.title} <small className="ml-auto text-(--quiet)">{item.site.title}</small>
+              {item.title}
             </a>
           ))}
       </dialog>
@@ -263,7 +239,7 @@ function Search() {
 
 function App() {
   const [route, setRoute] = useState(currentRoute);
-  const { collection, page } = route;
+  const { page } = route;
   const [mode, setMode] = useState(() => localStorage.getItem("idiom-theme") ?? "light");
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches,
@@ -302,7 +278,8 @@ function App() {
         link.target ||
         link.hasAttribute("download") ||
         link.origin !== location.origin ||
-        !collections.some(({ slug }) => link.pathname.startsWith(`/${slug}/`))
+        !link.pathname.startsWith("/id/") ||
+        link.pathname.endsWith(".md")
       )
         return;
       event.preventDefault();
@@ -328,138 +305,112 @@ function App() {
     if (!selectingIcon && !route.section) window.scrollTo(0, 0);
   }, [route, page]);
   useEffect(() => {
-    const current = document.querySelector("aside [aria-current=page]");
+    const current = document.querySelector(`aside a[href="/id/${page.slug}"]`);
     if (
       current &&
       (current.getBoundingClientRect().bottom > window.innerHeight ||
         current.getBoundingClientRect().top < 150)
     )
       current.scrollIntoView({ block: "nearest" });
-    document.title =
-      collection.slug === "id"
-        ? `${page.title} · idiom`
-        : `${page.title} · ${collection.title} · idiom`;
-  }, [page, collection]);
-  useEffect(() => {
-    if (collection.slug === "id") return;
-    const robots = document.createElement("meta");
-    robots.name = "robots";
-    robots.content = "noindex";
-    document.head.append(robots);
-    return () => robots.remove();
-  }, [collection]);
+  }, [page.slug]);
   function toggleTheme() {
     setMode(dark ? "light" : "dark");
   }
   return (
     <PreviewTheme dark={dark} scoped={page.slug === "playground"}>
-      <CollectionContext.Provider value={collection} key={collection.slug}>
-        <header>
-          <div className="topbar">
-            <button
-              className="icon-button menu"
-              type="button"
-              aria-label="Open navigation"
-              aria-haspopup="dialog"
-              aria-controls="navigation-drawer"
-              onClick={() => drawer.current?.showModal()}
-            >
-              <Icon name="menu" />
-            </button>
-            <a href={dashboardHref} className="brand">
-              <svg
-                aria-hidden="true"
-                width="29"
-                height="30"
-                viewBox="0 0 29 30"
-                fill="currentColor"
-              >
-                <path d="M1 10 8 6v16l-7 4zm10-5 7-4v24l-7 4zm10 4 7-4v15l-7 4z" />
-              </svg>
-              idiom
-            </a>
-            <div className="actions">
-              <svg className="corner" width="62" height="54" viewBox="0 0 62 54" aria-hidden="true">
-                <path d="M0 8.5C25 8.5 36 53.5 62 53.5V0H0Z" fill="var(--shell)" />
-                <path d="M0 8.5C25 8.5 36 53.5 62 53.5" stroke="var(--line)" fill="none" />
-              </svg>
-              <Search />
-              <ThemePicker mode={mode} setMode={setMode} />
-              <GitHubLink />
-              <button
-                type="button"
-                className="icon-button theme"
-                aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
-                onClick={toggleTheme}
-              >
-                <Icon name={dark ? "sun" : "moon"} size={16} />
-              </button>
-            </div>
-          </div>
-        </header>
-        <dialog id="navigation-drawer" className="drawer" ref={drawer} aria-label="Navigation">
+      <header>
+        <div className="topbar">
           <button
+            className="icon-button menu"
             type="button"
-            className="icon-button"
-            aria-label="Close navigation"
-            onClick={() => drawer.current?.close()}
+            aria-label="Open navigation"
+            aria-haspopup="dialog"
+            aria-controls="navigation-drawer"
+            onClick={() => drawer.current?.showModal()}
           >
-            <Icon name="close" />
+            <Icon name="menu" />
           </button>
-          <Sidebar active={page.slug} dismiss={() => drawer.current?.close()} />
-        </dialog>
-        <div className="layout">
-          <aside>
-            <Sidebar active={page.slug} />
-          </aside>
-          <main data-collection={collection.slug} ref={main} tabIndex={-1}>
-            <SectionContext.Provider value={route.section}>
-              <Suspense fallback={<p role="status">Loading…</p>}>
-                {"Page" in page ? (
-                  <page.Page key={page.slug === "overview" ? collection.slug : page.slug} />
-                ) : "Preview" in page ? (
-                  <Detail item={page} key={page.slug} />
-                ) : (
-                  <Icons selected={route.selected} />
-                )}
-              </Suspense>
-            </SectionContext.Provider>
-            {page.slug === "overview" && (
-              <footer>
-                {collection.slug === "id"
-                  ? "Idiom · MIT License"
-                  : `Idiom is independent. No affiliation with or endorsement by ${collection.title}.`}
-              </footer>
-            )}
-            <a
-              className="maker"
-              href="https://www.buddhsentripathi.com/"
-              target="_blank"
-              rel="noopener noreferrer"
+          <a href={dashboardHref} className="brand">
+            <svg aria-hidden="true" width="29" height="30" viewBox="0 0 29 30" fill="currentColor">
+              <path d="M1 10 8 6v16l-7 4zm10-5 7-4v24l-7 4zm10 4 7-4v15l-7 4z" />
+            </svg>
+            idiom
+          </a>
+          <div className="actions">
+            <svg className="corner" width="62" height="54" viewBox="0 0 62 54" aria-hidden="true">
+              <path d="M0 8.5C25 8.5 36 53.5 62 53.5V0H0Z" fill="var(--shell)" />
+              <path d="M0 8.5C25 8.5 36 53.5 62 53.5" stroke="var(--line)" fill="none" />
+            </svg>
+            <Search />
+            <ThemePicker mode={mode} setMode={setMode} />
+            <GitHubLink />
+            <button
+              type="button"
+              className="icon-button theme"
+              aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
+              onClick={toggleTheme}
             >
-              <img
-                key={dark ? "night" : "day"}
-                src={
-                  dark
-                    ? "https://cdn.buddhsentripathi.com/assets/profpic.jpg"
-                    : "https://cdn.buddhsentripathi.com/assets/profpic2.jpg"
-                }
-                alt=""
-                width="42"
-                height="44"
-                referrerPolicy="no-referrer"
-                onError={(event) => {
-                  event.currentTarget.hidden = true;
-                }}
-              />
-              <span>
-                Made by
-                <strong>Buddhsen Tripathi</strong>
-              </span>
-            </a>
-          </main>
+              <Icon name={dark ? "sun" : "moon"} size={16} />
+            </button>
+          </div>
         </div>
-      </CollectionContext.Provider>
+      </header>
+      <dialog id="navigation-drawer" className="drawer" ref={drawer} aria-label="Navigation">
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="Close navigation"
+          onClick={() => drawer.current?.close()}
+        >
+          <Icon name="close" />
+        </button>
+        <Sidebar active={page.slug} dismiss={() => drawer.current?.close()} />
+      </dialog>
+      <div className="layout">
+        <aside>
+          <Sidebar active={page.slug} />
+        </aside>
+        <main ref={main} tabIndex={-1}>
+          <SectionContext.Provider value={route.section}>
+            <Suspense fallback={<p role="status">Loading…</p>}>
+              {"Page" in page ? (
+                <page.Page key={page.slug} />
+              ) : "Preview" in page ? (
+                <Detail item={page} key={page.slug} />
+              ) : (
+                <Icons selected={route.selected} />
+              )}
+            </Suspense>
+          </SectionContext.Provider>
+          {page.slug === "overview" && <footer>Idiom · MIT License </footer>}
+          <a
+            className="maker"
+            href="https://www.buddhsentripathi.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              key={dark ? "night" : "day"}
+              src={
+                dark
+                  ? "https://cdn.buddhsentripathi.com/assets/profpic.jpg"
+                  : "https://cdn.buddhsentripathi.com/assets/profpic2.jpg"
+              }
+              alt=""
+              width="42"
+              height="44"
+              referrerPolicy="no-referrer"
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+            <span>
+              Made by
+              <strong>Buddhsen Tripathi</strong>
+            </span>
+          </a>
+        </main>
+      </div>
     </PreviewTheme>
   );
 }

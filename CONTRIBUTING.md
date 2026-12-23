@@ -6,14 +6,14 @@ Use the [local setup](README.md#run-locally) to preview changes. Keep each contr
 
 - Study public interfaces for general patterns of hierarchy, density and interaction. Implement them independently. Never port source, even from an open-source reference design system.
 - Use generic example data, original icons and illustrations, system fonts or open-licensed fonts. Leave company logos, proprietary fonts, screenshots and other brand assets out of the repository.
-- Design for Idiom. Keep legacy install URLs and their independence notices intact.
+- Design for Idiom. Keep the independence notice and documentation redirects intact.
 - Keep the source easy to own. Use React and native HTML for basic controls, Base UI for complex interactive controls, and the shared class helper. Document the reason for any additional dependency. The shadcn CLI is only an installer.
 
 ## Choosing components
 
 Start with a real task. Prefer an example that demonstrates a meaningful interaction, failure recovery or data visualization. Keep example navigation local so trying a control never changes the docs route. Keep actual navigation working for consumers.
 
-Idiom originals live in `registry/id/` with metadata in `originals`. Reuse Idiom’s Dropdown or Select for menus, including those inside popovers. Test the install in isolation and check that closing a nested menu returns focus to its trigger.
+Idiom components live in `registry/id/` with metadata in `docs/catalog.ts`. Reuse Idiom’s Dropdown for menus, including those inside popovers. Test the install in isolation and check that closing a nested menu returns focus to its trigger.
 
 Give every Idiom component an interaction that explains a change in the underlying data or task. Demonstrate the trigger, the result and what happens if someone interrupts the animation. Test the demo on its own and alongside other components in the gallery. Keep every action usable with reduced motion.
 
@@ -22,7 +22,7 @@ Give every Idiom component an interaction that explains a change in the underlyi
 1. Write a typed named export and props type in `registry/id/<slug>.tsx`. Follow the Button pattern for forwarded refs, native props and merged class names. Specify default values, use semantic HTML and cover focus, keyboard and disabled behavior.
 2. Import `./theme.css` and `../lib/utils`. Define tokens in the Idiom theme for both modes and expose them through the optional `semantic.css` Tailwind entry point. Use complete Tailwind v4 class strings so the scanner can find them in a consuming app.
 3. Run `pnpm registry:update` after adding or renaming a file or changing dependencies. The build follows relative TypeScript and CSS imports from each component and its Usage example to assemble the CLI install and Source tab. Keep reusable files under `registry/` and demo data in `docs/examples/`. Featured exports that share a file with a basic control are listed in `registry/id/showcase.json`. Commit the regenerated `registry.json` and any component list changes in [SKILL.md](skills/idiom-ui/SKILL.md). The build publishes a copy at `/SKILL.md` and checks that the list matches the registry. Run `pnpm registry` after source edits to refresh install files and the Source view.
-4. Add a typed example to `docs/examples/<id>/<slug>.tsx` and a short gallery summary, description, group and prop table to `docs/catalog.ts`. The site renders the example and shows its source with the installed import path. Use native elements or the item’s own dependencies so the example works after a single install.
+4. Add a typed example to `docs/examples/id/<slug>.tsx` and a short gallery summary, description, group and prop table to `docs/catalog.ts`. The site renders the example and shows its source with the installed import path. Use native elements or the item’s own dependencies so the example works after a single install.
 5. Test the ref, class overrides, variants, interaction and axe results in Vitest. Exercise the built page and files in Playwright. Check keyboard-only use and narrow screens in each theme.
 
 ## React Native components

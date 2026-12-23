@@ -167,6 +167,6 @@ The production Worker, `idiom-ui`, serves [idiom.buddhsen.com](https://idiom.bud
 
 ## Contributing and licensing
 
-Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Idiom is an independent project. Legacy `cf`, `vc` and `/r/kit.json` URLs remain available for existing projects. Neither Cloudflare nor Vercel sponsors or endorses Idiom.
+Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Idiom is an independent project. Older Cloudflare and Vercel documentation links redirect to Idiom. The retired collections and `/r/kit.json` are no longer published. Use `/r/id/kit.json` for the Idiom kit. Neither Cloudflare nor Vercel sponsors or endorses Idiom.
 
 Original code is available under the [MIT License](LICENSE). Bundled theme data retains the [tweakcn Apache 2.0 notice](public/tweakcn-license.txt). DM Sans is distributed under the [SIL Open Font License](public/dm-sans-license.txt). The build includes [third-party dependency notices](https://idiom.buddhsen.com/third-party-licenses.md).

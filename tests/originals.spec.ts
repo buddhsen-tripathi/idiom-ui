@@ -2,16 +2,16 @@ import { expect, test } from "@playwright/test";
 import { audit } from "./accessibility";
 
 test("root and logo open the docs dashboard without an extra history entry", async ({ page }) => {
-  await page.goto("/cf/button/usage");
+  await page.goto("/id/button/usage");
   await page.goto("/?ref=docs#/");
   await expect(page).toHaveURL("/id/overview?ref=docs");
   await expect(page.getByRole("navigation", { name: "Documentation" })).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL("/cf/button/usage");
+  await expect(page).toHaveURL("/id/button/usage");
   await page.getByRole("link", { name: "idiom", exact: true }).press("Enter");
   await expect(page).toHaveURL("/id/overview");
   await page.goBack();
-  await expect(page).toHaveURL("/cf/button/usage");
+  await expect(page).toHaveURL("/id/button/usage");
 });
 
 test("docs dashboard supports component discovery and keyboard editing on a phone", async ({
@@ -210,13 +210,13 @@ test("original theme selection is separate from installation and searchable by o
 test("old component directory links open the dashboard without adding history", async ({
   page,
 }) => {
-  await page.goto("/vc/button");
+  await page.goto("/id/button");
   await page.goto("/#/components");
   await expect(page).toHaveURL("/id/overview");
   await expect(page.locator('a[href="/components"], a[href="#/components"]')).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Documentation" })).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL("/vc/button");
+  await expect(page).toHaveURL("/id/button");
 });
 
 test("the color mode follows the system", async ({ page }) => {

@@ -1,23 +1,25 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { audit } from "./accessibility";
 
-test("the default collection ignores host variables until explicitly themed", async ({ page }) => {
-  await page.goto("/cf/button");
+async function editPreview(page: Page) {
+  const preview = page.locator(".theme-demo");
+  await preview.getByRole("button", { name: /Edit Workspace name/ }).click();
+  return preview.getByRole("button", { name: "Save" });
+}
+
+test("Idiom ignores host variables until explicitly themed", async ({ page }) => {
+  await page.goto("/id/button");
   await page.addStyleTag({ content: ":root {--primary: red; --radius: 22px; --card: yellow; }" });
-  const button = page.getByRole("button", { name: "Save changes" });
-  await expect(button).toHaveCSS("background-color", "rgb(7, 92, 207)");
-  await expect(button).toHaveCSS("border-radius", "9px");
-  await page.goto("/vc/button");
-  const deploy = page.getByRole("button", { name: "Deploy", exact: true });
-  await expect(deploy).toHaveCSS("background-color", "rgb(23, 23, 23)");
-  await expect(deploy).toHaveCSS("border-radius", "6px");
+  const button = page.getByRole("button", { name: "Publish release" });
+  await expect(button).toHaveCSS("background-color", "rgb(37, 36, 33)");
+  await expect(button).toHaveCSS("border-radius", "8px");
 });
 
 test("custom CSS follows navigation, mode and portals and can be removed", async ({ page }) => {
-  await page.goto("/cf/button");
+  await page.goto("/id/button");
   await page.getByRole("button", { name: /Browse themes/ }).press("Enter");
   await page.getByRole("link", { name: "Theme settings" }).press("Enter");
-  await expect(page).toHaveURL(/\/cf\/theming\/custom-theme$/);
+  await expect(page).toHaveURL(/\/id\/theming\/custom-theme$/);
   await page.getByText("Import CSS or JSON").click();
   const editor = page.getByLabel("Theme CSS or JSON");
   await editor.fill(`@layer base {
@@ -33,42 +35,31 @@ test("custom CSS follows navigation, mode and portals and can be removed", async
   }
   @theme inline { --color-primary: var(--primary); }`);
   await page.getByRole("button", { name: "Apply theme" }).press("Enter");
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
-    "background-color",
-    "rgb(18, 52, 86)",
-  );
+  await expect(await editPreview(page)).toHaveCSS("background-color", "rgb(18, 52, 86)");
   await expect(page.locator(".theme-demo > div")).toHaveCSS("color", "rgb(39, 39, 39)");
-  await page.goto("/cf/button");
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
+  await page.goto("/id/button");
+  await expect(page.getByRole("button", { name: "Publish release" })).toHaveCSS(
     "border-radius",
     "11px",
   );
-  await page.goto("/vc/button");
-  const button = page.getByRole("button", { name: "Deploy", exact: true });
+  const button = page.getByRole("button", { name: "Publish release" });
   await expect(button).toHaveCSS("background-color", "rgb(18, 52, 86)");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.reload();
   await expect(button).toHaveCSS("background-color", "rgb(196, 181, 253)");
   await expect(button).toHaveCSS("color", "rgb(24, 24, 27)");
-  for (const site of ["cf", "vc"]) {
-    await page.goto(`/${site}/dialog`);
-    await page.getByRole("button", { name: "Open dialog" }).click();
-    await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(53, 38, 83)");
-    await page.keyboard.press("Escape");
-  }
-  await page.goto("/vc/theming");
+  await page.goto("/id/dialog");
+  await page.getByRole("button", { name: "Publish", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(53, 38, 83)");
+  await page.keyboard.press("Escape");
+  await page.goto("/id/theming");
   await page.getByText("Import CSS or JSON").click();
   await page.getByRole("button", { name: "Reset to default" }).click();
   await page.reload();
   await expect(editor).toHaveValue("");
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
-    "border-radius",
-    "6px",
-  );
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
-    "background-color",
-    "rgb(237, 237, 237)",
-  );
+  const reset = await editPreview(page);
+  await expect(reset).toHaveCSS("border-radius", "8px");
+  await expect(reset).toHaveCSS("background-color", "rgb(237, 237, 237)");
 });
 
 test("theme JSON exports only supported variables, never pasted rules or URLs", async ({
@@ -76,11 +67,11 @@ test("theme JSON exports only supported variables, never pasted rules or URLs", 
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/cf/theming");
+  await page.goto("/id/theming");
   await page.getByText("Import CSS or JSON").click();
   const editor = page.getByLabel("Theme CSS or JSON");
   const apply = page.getByRole("button", { name: "Apply theme" });
-  const demo = page.getByRole("button", { name: "Save changes" });
+  const demo = await editPreview(page);
   await editor.fill(
     JSON.stringify({
       type: "registry:style",
@@ -118,7 +109,7 @@ test("theme JSON exports only supported variables, never pasted rules or URLs", 
   await editor.fill(":root { --radius: 0px; --ink: red; } body { display: none }");
   await apply.click();
   await expect(demo).toHaveCSS("border-radius", "0px");
-  await expect(demo).toHaveCSS("background-color", "rgb(7, 92, 207)");
+  await expect(demo).toHaveCSS("background-color", "rgb(37, 36, 33)");
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveCSS("color", "rgb(255, 0, 0)");
 });
 
@@ -126,20 +117,15 @@ test("example theme and its install snippet fit a phone and pass axe in both mod
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 820 });
-  await page.goto("/vc/theming");
+  await page.goto("/id/theming");
   await page.getByText("Import CSS or JSON").click();
   await page.getByRole("button", { name: "Load example" }).click();
   await page.getByRole("button", { name: "Apply theme" }).click();
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
-    "background-color",
-    "rgb(109, 40, 217)",
-  );
+  const save = await editPreview(page);
+  await expect(save).toHaveCSS("background-color", "rgb(109, 40, 217)");
   await audit(page);
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
-    "background-color",
-    "rgb(196, 181, 253)",
-  );
+  await expect(save).toHaveCSS("background-color", "rgb(196, 181, 253)");
   await audit(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
@@ -150,8 +136,8 @@ test("browse, preview, dismiss and apply a bundled theme without leaving the com
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.route("https://tweakcn.com/**", (route) => route.abort());
-  await page.goto("/cf/input");
-  const domain = page.getByRole("textbox", { name: "Domain name" });
+  await page.goto("/id/input");
+  const domain = page.getByRole("textbox", { name: "Team name" });
   await domain.fill("preserve.example");
   const open = page.getByRole("button", { name: /Browse themes/ });
   const panel = page.getByRole("dialog", { name: "Component themes" });
@@ -169,16 +155,16 @@ test("browse, preview, dismiss and apply a bundled theme without leaving the com
   await violet.click();
   await expect(panel).toBeHidden();
   await expect(open).toHaveAccessibleName(/Violet Bloom/);
-  await expect(page).toHaveURL(/\/cf\/input$/);
+  await expect(page).toHaveURL(/\/id\/input$/);
   await expect(domain).toHaveValue("preserve.example");
   await expect(domain).toHaveCSS("background-color", /oklch/);
   await page.reload();
   await expect(open).toHaveAccessibleName(/Violet Bloom/);
-  await page.goto("/vc/button");
-  const deploy = page.getByRole("button", { name: "Deploy", exact: true });
-  await expect(deploy).toHaveCSS("background-color", /oklch\(0.5393/);
+  await page.goto("/id/button");
+  const publish = page.getByRole("button", { name: "Publish release" });
+  await expect(publish).toHaveCSS("background-color", /oklch\(0.5393/);
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(deploy).toHaveCSS("background-color", /oklch\(0.6132/);
+  await expect(publish).toHaveCSS("background-color", /oklch\(0.6132/);
   await open.click();
   await expect(violet).toHaveAttribute("aria-pressed", "true");
   await panel.getByRole("button", { name: "Copy CSS" }).click();
@@ -187,11 +173,11 @@ test("browse, preview, dismiss and apply a bundled theme without leaving the com
   expect(css).toContain("--primary: oklch(0.5393");
   expect(css).toContain("--primary: oklch(0.6132");
   await panel.getByRole("button", { name: "Default" }).click();
-  await expect(deploy).toHaveCSS("background-color", "rgb(237, 237, 237)");
+  await expect(publish).toHaveCSS("background-color", "rgb(237, 237, 237)");
 });
 
 test("keyboard users can search, preview with arrows and select with Enter", async ({ page }) => {
-  await page.goto("/cf/button");
+  await page.goto("/id/button");
   const open = page.getByRole("button", { name: /Browse themes/ });
   await open.press("Enter");
   const search = page.getByRole("searchbox", { name: "Search themes" });
@@ -207,7 +193,7 @@ test("keyboard users can search, preview with arrows and select with Enter", asy
   await expect(page.getByRole("button", { name: "Violet Bloom" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("button", { name: "Nature", exact: true })).toBeFocused();
-  const action = page.getByRole("button", { name: "Save changes" });
+  const action = page.getByRole("button", { name: "Publish release" });
   await expect(action).toHaveCSS("background-color", /oklch\(0.5234/);
   await page.keyboard.press("Enter");
   await expect(open).toHaveAccessibleName(/Nature selected/);
@@ -221,17 +207,14 @@ test("keyboard users can search, preview with arrows and select with Enter", asy
 
 test("theming page offers the same one-click presets before import", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/vc/theming");
+  await page.goto("/id/theming");
   await expect(page.getByLabel("Theme CSS or JSON")).toBeHidden();
   await page.getByRole("button", { name: "Show all 45 themes" }).click();
   await expect(page.locator(".theme-tile")).toHaveCount(45);
   const search = page.getByRole("searchbox", { name: "Search themes" });
   await search.fill("nature");
   await page.getByRole("button", { name: "Nature", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
-    "background-color",
-    /oklch\(0.5234/,
-  );
+  await expect(await editPreview(page)).toHaveCSS("background-color", /oklch\(0.5234/);
   await expect(page.locator("#use-your-theme + p + .snippet")).toContainText(
     "--primary: oklch(0.5234",
   );
@@ -246,11 +229,11 @@ test("theming page offers the same one-click presets before import", async ({ pa
 test("an imported palette remains selectable after trying a preset and reloading", async ({
   page,
 }) => {
-  await page.goto("/cf/theming");
+  await page.goto("/id/theming");
   await page.getByText("Import CSS or JSON").click();
   await page.getByLabel("Theme CSS or JSON").fill(":root {--primary: #452661;}");
   await page.getByRole("button", { name: "Apply theme" }).click();
-  await page.goto("/cf/button");
+  await page.goto("/id/button");
   const open = page.getByRole("button", { name: /Browse themes/ });
   await open.click();
   await page.getByRole("button", { name: "Nature", exact: true }).click();
@@ -258,7 +241,7 @@ test("an imported palette remains selectable after trying a preset and reloading
   await expect(open).toHaveAccessibleName(/Nature selected/);
   await open.click();
   await page.getByRole("button", { name: "Custom", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
+  await expect(page.getByRole("button", { name: "Publish release" })).toHaveCSS(
     "background-color",
     "rgb(69, 38, 97)",
   );
@@ -266,7 +249,7 @@ test("an imported palette remains selectable after trying a preset and reloading
 
 test("contrast hints follow the mode without changing preset colors", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto("/cf/button");
+  await page.goto("/id/button");
   const open = page.getByRole("button", { name: /Browse themes/ });
   await open.click();
   const panel = page.getByRole("dialog", { name: "Component themes" });
@@ -278,7 +261,7 @@ test("contrast hints follow the mode without changing preset colors", async ({ p
   await expect(violet).toContainText(/4\.1\d:1/);
   await expect(panel).toBeInViewport({ ratio: 1 });
   await violet.click();
-  await expect(page.getByRole("button", { name: "Save changes" })).toHaveCSS(
+  await expect(page.getByRole("button", { name: "Publish release" })).toHaveCSS(
     "background-color",
     /oklch\(0.6132/,
   );
