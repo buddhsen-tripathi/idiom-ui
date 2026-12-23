@@ -11,7 +11,7 @@ Describe the expected and actual behavior.
 
 ## Reproduction
 
-Include the collection, component, theme and a minimal example or steps. For keyboard issues, include the key sequence and focus location.
+Include the component or icon, theme and a minimal example or steps. For keyboard issues, include the key sequence and focus location.
 
 ## Environment
 

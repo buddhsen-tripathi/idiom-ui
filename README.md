@@ -1,48 +1,20 @@
-# idiom
+# Idiom UI
 
-Animated React and React Native components for dashboards, developer tools and mobile apps. [Turn a calendar into a skyline](https://idiom.buddhsen.com/id/activity-heatmap), [trace parallel checks](https://idiom.buddhsen.com/id/parallel-run) or [seal a signed agreement](https://idiom.buddhsen.com/id/signature-card). Bring your own colors and take the TypeScript source into your app.
+Animated components for React and React Native apps, plus animated SVG icons for React.
 
-[Browse components](https://idiom.buddhsen.com/id/overview) · [Open the playground](https://idiom.buddhsen.com/id/playground) · [Installation guide](https://idiom.buddhsen.com/id/installation)
+[Browse components](https://idiom.buddhsen.com/id/overview) · [Browse icons](https://idiom.buddhsen.com/id/icons) · [Playground](https://idiom.buddhsen.com/id/playground) · [Installation](https://idiom.buddhsen.com/id/installation)
 
-## Use with an AI agent
+Copy the TypeScript source or install individual items with the shadcn CLI. The files live in your project. You can edit them directly, with no Idiom runtime or shadcn/ui dependency.
 
-[Copy instructions for chat](https://idiom.buddhsen.com/id/installation/ai-skill) or [download SKILL.md](https://idiom.buddhsen.com/SKILL.md). Paste the instructions into a conversation or your project’s custom instructions, then describe the UI you want.
-
-> Add Idiom’s activity heatmap to our dashboard. Start in Terrain view, use our palette and show the source breakdown for a selected day.
-
-For agents that support [Skills CLI](https://github.com/vercel-labs/skills), install the [Idiom skill](skills/idiom-ui/SKILL.md) from the repository.
-
-```sh
-npx skills add buddhsen-tripathi/idiom-ui --skill idiom-ui
-```
-
-## React Native
-
-[PostcardDeck](https://idiom.buddhsen.com/id/postcard-deck), [WeekAgenda](https://idiom.buddhsen.com/id/week-agenda) and [RunBadge](https://idiom.buddhsen.com/id/run-badge) use React Native’s built-in controls and Animated API. Try them in the [mobile gallery](https://idiom.buddhsen.com/id/overview/react-native). The docs use React Native Web for previews.
-
-In an Expo or React Native TypeScript app, open **Source** and copy the component and `internal/native.ts` into the indicated folders. Use **Copy example** to try the interaction, adjusting the `@/` imports to match your app. With the shadcn CLI already configured, you can also install the same two files directly.
-
-```sh
-npx shadcn add https://idiom.buddhsen.com/r/id/postcard-deck.json
-```
-
-Native components follow system appearance and reduced motion. Use the `colors` prop for palette overrides and `style` for the root view. They require no Tailwind setup or additional packages.
+| Library                   | Requirements                 | Try it                                                                                                                                                                                         |
+| ------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 30 React components       | React 19 and Tailwind CSS v4 | [Activity heatmap](https://idiom.buddhsen.com/id/activity-heatmap), [Particle chart](https://idiom.buddhsen.com/id/particle-chart), [Parallel run](https://idiom.buddhsen.com/id/parallel-run) |
+| 3 React Native components | React Native or Expo         | [Postcard deck](https://idiom.buddhsen.com/id/postcard-deck), [Week agenda](https://idiom.buddhsen.com/id/week-agenda), [Run badge](https://idiom.buddhsen.com/id/run-badge)                   |
+| 150 SVG icons             | React 19 in a browser        | [Menu](https://idiom.buddhsen.com/id/icons/menu), [Bell](https://idiom.buddhsen.com/id/icons/bell), [Download](https://idiom.buddhsen.com/id/icons/download)                                   |
 
 ## Start with one component
 
-Use React 19, TypeScript and Tailwind CSS v4. The shadcn CLI copies source files into your project. There is no idiom runtime or dependency on shadcn/ui components.
-
-Use **Copy example** to take the preview’s data and interactions into your app. Five installs include a featured animation alongside the shared control.
-
-| Install path                                          | Featured export  | Shared control |
-| ----------------------------------------------------- | ---------------- | -------------- |
-| [id/switch](https://idiom.buddhsen.com/id/switch)     | `DayNightSwitch` | `Switch`       |
-| [id/input](https://idiom.buddhsen.com/id/input)       | `PixelAvatar`    | `Input`        |
-| [id/badge](https://idiom.buddhsen.com/id/badge)       | `EventStream`    | `Badge`        |
-| [id/radio](https://idiom.buddhsen.com/id/radio)       | `LayoutSelector` | `Radio`        |
-| [id/checkbox](https://idiom.buddhsen.com/id/checkbox) | `DocumentFolder` | `Checkbox`     |
-
-Keep your existing `components.json`, or adapt the [example configuration](docs/components.json) to your app’s aliases. Run this in your app to add the activity heatmap.
+In a React TypeScript project with Tailwind CSS v4, use your existing `components.json` or adapt the [example configuration](docs/components.json) to your aliases. Install the activity heatmap and its dependencies with one command.
 
 ```sh
 npx shadcn add https://idiom.buddhsen.com/r/id/activity-heatmap.json
@@ -61,25 +33,72 @@ export function Activity() {
 }
 ```
 
-To install manually, open **Source** on the component page and run the dependency command. Select each file and copy it to the path shown above the code. Replace `components/` with your components directory, preserve the `lib` and `internal` folders and ensure Tailwind scans those files. Each component imports its collection’s stylesheet.
+For a **manual install**, open the component’s **Source** tab, run the dependency command and copy each file to the path shown. Keep the folder structure under your components directory so relative imports resolve. Make sure Tailwind scans that directory.
 
-## Switch designs with one import
+Choose **Copy example** to get the demo’s data and interactions. Some files export both a basic control and the animated example shown in the gallery.
 
-Open the [playground](https://idiom.buddhsen.com/id/playground) and edit the project settings form. Switch collections to compare layout, controls and interactions without losing your draft. Pick a theme or import CSS or JSON. **Use only colors** keeps the original typography, corners and shadows. You can also adjust individual colors, texture, corners, font and shadow.
+| Install path                                          | Featured export  | Shared control |
+| ----------------------------------------------------- | ---------------- | -------------- |
+| [id/switch](https://idiom.buddhsen.com/id/switch)     | `DayNightSwitch` | `Switch`       |
+| [id/input](https://idiom.buddhsen.com/id/input)       | `PixelAvatar`    | `Input`        |
+| [id/badge](https://idiom.buddhsen.com/id/badge)       | `EventStream`    | `Badge`        |
+| [id/radio](https://idiom.buddhsen.com/id/radio)       | `LayoutSelector` | `Radio`        |
+| [id/checkbox](https://idiom.buddhsen.com/id/checkbox) | `DocumentFolder` | `Checkbox`     |
 
-Install the optional kit once to get all three designs for 12 shared controls.
+## Animated icons
+
+[Open the gallery](https://idiom.buddhsen.com/id/icons/bell) to adjust the size, stroke, color and fill. **Copy example** includes your settings. Install the icon with the CLI or copy the drawing and `internal/motion-icon.tsx` from **Source**. All icons share that helper and use the browser’s Web Animations API. They need no stylesheet or animation package.
 
 ```sh
-npx shadcn add https://idiom.buddhsen.com/r/kit.json
+npx shadcn add https://idiom.buddhsen.com/r/id/icons/bell.json
 ```
 
-Download `ui.tsx` from the playground and replace `components/idiom/ui.tsx` with it. To change the design later, edit only the two-letter ID in that file’s import.
+```tsx
+import { BellIcon } from "@/components/idiom/id/icons/bell";
 
-```ts
-import * as design from "./vc/index";
+export function Notifications({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button type="button" aria-label="Notifications" onClick={onOpen}>
+      <BellIcon size={20} variant="duotone" secondaryColor="#ec6726" secondaryOpacity={0.35} />
+    </button>
+  );
+}
 ```
 
-Keep the same imports in your screens. Pass your app’s dark mode setting to `Theme`. It scopes the palette to its children and their menus and dialogs. No global CSS edits are required.
+Icons inherit the text color and default to `variant="outline"` with a `1.5` stroke width. In `duotone` mode the fill uses the same color at 20% opacity unless you set `secondaryColor` and `secondaryOpacity` (0–1).
+
+The icon listens to its enclosing button or link. Label the control as in the example above. For a standalone icon that conveys information, set `aria-label` on the SVG. All modes respect the user’s reduced motion preference.
+
+| `motion`           | When the animation plays            |
+| ------------------ | ----------------------------------- |
+| `"auto"` (default) | Hover, keyboard focus or activation |
+| `"hover"`          | Hover or keyboard focus             |
+| `"click"`          | Click, tap or keyboard activation   |
+| `"off"`            | Never                               |
+
+## React Native
+
+The [mobile gallery](https://idiom.buddhsen.com/id/overview/react-native) previews the native components through React Native Web. In your app they use React Native’s built-in controls and Animated API.
+
+In an Expo or React Native TypeScript app, open **Source** and copy the component and `internal/native.ts` into the indicated folders. Use **Copy example** to try the interaction, adjusting the `@/` imports to match your app. With the shadcn CLI already configured, you can also install the same two files directly.
+
+```sh
+npx shadcn add https://idiom.buddhsen.com/r/id/postcard-deck.json
+```
+
+Native components follow system appearance and reduced motion. Use the `colors` prop for palette overrides and `style` for the root view. They require no Tailwind setup or additional packages.
+
+## Customize the controls
+
+Try the [playground](https://idiom.buddhsen.com/id/playground) to preview and export a theme. Choose a palette, import CSS or JSON, and adjust colors, texture, corners, font and shadow. **Use only colors** preserves the default typography, corners and shadows.
+
+Install the 12 controls used in the playground and its example form.
+
+```sh
+npx shadcn add https://idiom.buddhsen.com/r/id/kit.json
+```
+
+Download `ui.tsx` from the playground and replace `components/idiom/ui.tsx` with it. Pass your app’s dark mode setting to `Theme` to scope the palette to its children and their menus and dialogs.
 
 ```tsx
 import { Theme } from "@/components/idiom/ui";
@@ -96,23 +115,25 @@ export function Settings({ dark = false }) {
 
 The [settings form](registry/project-settings.tsx) keeps edits in memory. Pass an `onSave` callback from a client component to persist changes. Examples use fictional data. Masking an example key only changes its display. Keep real credentials on your server.
 
-## Collections
+The [theme browser](https://idiom.buddhsen.com/id/theming) includes original palettes and community presets. Check contrast in both modes and load any custom fonts in your app.
 
-| Collection                                                    | ID   | Examples                                                           |
-| ------------------------------------------------------------- | ---- | ------------------------------------------------------------------ |
-| [Idiom](https://idiom.buddhsen.com/id/overview)               | `id` | Particle charts, 3D activity maps, signing cards and parallel runs |
-| [Cloudflare-inspired](https://idiom.buddhsen.com/cf/overview) | `cf` | Date pickers, command palette, traffic charts and resource lists   |
-| [Vercel-inspired](https://idiom.buddhsen.com/vc/overview)     | `vc` | Deployment status filter, dialogs, tables and tabs                 |
+For individual installs, follow the [theme guide](https://idiom.buddhsen.com/id/theming/use-your-theme) to connect your existing theme variables through `lib/custom.css`. Optional [semantic utilities](https://idiom.buddhsen.com/id/theming/semantic-utilities) map Tailwind classes such as `bg-primary` and `text-muted-foreground` to Idiom tokens.
 
-The shared kit includes Badge, Button, Card, Checkbox, Dialog, Dropdown, Input, InputArea, Radio, Switch, Table and Tabs. Install collection-specific components separately. For example, the [filter builder](https://idiom.buddhsen.com/id/filter-builder) includes its dropdown dependency.
+## Use with an AI agent
 
-The [theme browser](https://idiom.buddhsen.com/id/theming) includes three original palettes and 42 community presets. A palette changes appearance across collections. A collection determines which implementation you use. Check contrast in both modes and load any custom fonts in your app.
+[Copy instructions for chat](https://idiom.buddhsen.com/id/installation/ai-skill) or [download SKILL.md](https://idiom.buddhsen.com/SKILL.md). Paste the instructions into a conversation or your project’s custom instructions, then describe the UI you want.
 
-For individual installs, follow the [theme guide](https://idiom.buddhsen.com/cf/theming/use-your-theme) to connect your existing theme variables through `lib/custom.css`. The optional [semantic utilities](https://idiom.buddhsen.com/cf/theming/semantic-utilities) map Tailwind classes such as `bg-primary` and `text-muted-foreground` to collection tokens.
+> Add Idiom’s activity heatmap to our dashboard. Start in Terrain view, use our palette and show the source breakdown for a selected day.
+
+For agents that support [Skills CLI](https://github.com/vercel-labs/skills), install the [Idiom skill](skills/idiom-ui/SKILL.md) from the repository.
+
+```sh
+npx skills add buddhsen-tripathi/idiom-ui --skill idiom-ui
+```
 
 ## Run locally
 
-Use Node.js 22.24 or 24.22 and pnpm 10.30.1. Run these commands from the repository root.
+Use Node.js 22.18 or later and pnpm 10.30.1. Run these commands from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -121,14 +142,14 @@ pnpm dev
 
 Open the URL printed by Vite, normally [localhost:5173](http://localhost:5173). The docs generate install links from the current origin, so local previews use your local registry.
 
-| Command                                    | Purpose                                                                       |
-| ------------------------------------------ | ----------------------------------------------------------------------------- |
-| `pnpm registry:update`                     | Refresh the tracked manifest after adding components or changing dependencies |
-| `pnpm registry`                            | Validate the manifest and generate install files under `public/r/`            |
-| `pnpm lint`, `pnpm typecheck`, `pnpm test` | Check formatting, TypeScript, behavior and accessibility                      |
-| `pnpm build`                               | Build the docs and registry into `dist/`                                      |
-| `pnpm preview`                             | Serve the production build locally                                            |
-| `pnpm test:e2e`                            | Test the production build in Chromium                                         |
+| Command                                    | Purpose                                                                     |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| `pnpm registry:update`                     | Refresh the tracked manifest after adding components, icons or dependencies |
+| `pnpm registry`                            | Validate the manifest and generate install files under `public/r/`          |
+| `pnpm lint`, `pnpm typecheck`, `pnpm test` | Check formatting, TypeScript, behavior and accessibility                    |
+| `pnpm build`                               | Build the docs and registry into `dist/`                                    |
+| `pnpm preview`                             | Serve the production build locally                                          |
+| `pnpm test:e2e`                            | Test the production build in Chromium                                       |
 
 Before your first browser run, install Chromium with `pnpm exec playwright install --only-shell chromium`. Run `pnpm build` before `pnpm test:e2e`.
 
@@ -146,6 +167,6 @@ The production Worker, `idiom-ui`, serves [idiom.buddhsen.com](https://idiom.bud
 
 ## Contributing and licensing
 
-Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). idiom is an independent project. Cloudflare and Vercel are design references. Neither company sponsors or endorses this project.
+Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Idiom is an independent project. Legacy `cf`, `vc` and `/r/kit.json` URLs remain available for existing projects. Neither Cloudflare nor Vercel sponsors or endorses Idiom.
 
 Original code is available under the [MIT License](LICENSE). Bundled theme data retains the [tweakcn Apache 2.0 notice](public/tweakcn-license.txt). DM Sans is distributed under the [SIL Open Font License](public/dm-sans-license.txt). The build includes [third-party dependency notices](https://idiom.buddhsen.com/third-party-licenses.md).
