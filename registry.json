@@ -1868,6 +1868,2706 @@
       ]
     },
     {
+      "name": "id-icon-agenda",
+      "type": "registry:component",
+      "title": "AgendaIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/agenda.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/agenda.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-archive",
+      "type": "registry:component",
+      "title": "ArchiveIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/archive.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/archive.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-arrow",
+      "type": "registry:component",
+      "title": "ArrowIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/arrow.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/arrow.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-asterisk",
+      "type": "registry:component",
+      "title": "AsteriskIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/asterisk.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/asterisk.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-autocomplete",
+      "type": "registry:component",
+      "title": "AutocompleteIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/autocomplete.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/autocomplete.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-badge",
+      "type": "registry:component",
+      "title": "BadgeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/badge.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-banner",
+      "type": "registry:component",
+      "title": "BannerIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/banner.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/banner.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-bell",
+      "type": "registry:component",
+      "title": "BellIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/bell.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/bell.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-book",
+      "type": "registry:component",
+      "title": "BookIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/book.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/book.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-bookmark",
+      "type": "registry:component",
+      "title": "BookmarkIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/bookmark.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/bookmark.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-bot",
+      "type": "registry:component",
+      "title": "BotIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/bot.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/bot.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-branch",
+      "type": "registry:component",
+      "title": "BranchIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/branch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/branch.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-breadcrumbs",
+      "type": "registry:component",
+      "title": "BreadcrumbsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/breadcrumbs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/breadcrumbs.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-button-group",
+      "type": "registry:component",
+      "title": "ButtonGroupIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/button-group.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/button-group.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-button",
+      "type": "registry:component",
+      "title": "ButtonIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/button.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-calendar",
+      "type": "registry:component",
+      "title": "CalendarIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/calendar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/calendar.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-card",
+      "type": "registry:component",
+      "title": "CardIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/card.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-chart",
+      "type": "registry:component",
+      "title": "ChartIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/chart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/chart.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-check",
+      "type": "registry:component",
+      "title": "CheckIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-checkbox",
+      "type": "registry:component",
+      "title": "CheckboxIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/checkbox.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-checklist",
+      "type": "registry:component",
+      "title": "ChecklistIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/checklist.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/checklist.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-chevrons",
+      "type": "registry:component",
+      "title": "ChevronsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/chevrons.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/chevrons.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-clipboard-text",
+      "type": "registry:component",
+      "title": "ClipboardTextIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/clipboard-text.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/clipboard-text.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-clipboard",
+      "type": "registry:component",
+      "title": "ClipboardIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/clipboard.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/clipboard.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-clock",
+      "type": "registry:component",
+      "title": "ClockIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/clock.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/clock.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-close",
+      "type": "registry:component",
+      "title": "CloseIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/close.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/close.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-cloud",
+      "type": "registry:component",
+      "title": "CloudIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/cloud.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/cloud.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-code-window",
+      "type": "registry:component",
+      "title": "CodeWindowIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/code-window.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/code-window.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-code",
+      "type": "registry:component",
+      "title": "CodeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/code.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/code.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-coins",
+      "type": "registry:component",
+      "title": "CoinsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/coins.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/coins.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-collapse",
+      "type": "registry:component",
+      "title": "CollapseIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/collapse.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/collapse.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-collapsible",
+      "type": "registry:component",
+      "title": "CollapsibleIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/collapsible.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/collapsible.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-combobox",
+      "type": "registry:component",
+      "title": "ComboboxIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/combobox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/combobox.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-command",
+      "type": "registry:component",
+      "title": "CommandIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/command.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/command.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-compass",
+      "type": "registry:component",
+      "title": "CompassIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/compass.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/compass.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-console",
+      "type": "registry:component",
+      "title": "ConsoleIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/console.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/console.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-contents",
+      "type": "registry:component",
+      "title": "ContentsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/contents.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/contents.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-copy",
+      "type": "registry:component",
+      "title": "CopyIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/copy.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/copy.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-credit-card",
+      "type": "registry:component",
+      "title": "CreditCardIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/credit-card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/credit-card.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-cube",
+      "type": "registry:component",
+      "title": "CubeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/cube.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/cube.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-dashboard",
+      "type": "registry:component",
+      "title": "DashboardIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/dashboard.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/dashboard.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-database",
+      "type": "registry:component",
+      "title": "DatabaseIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/database.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/database.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-date-range",
+      "type": "registry:component",
+      "title": "DateRangeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/date-range.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/date-range.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-date",
+      "type": "registry:component",
+      "title": "DateIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/date.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/date.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-dialog",
+      "type": "registry:component",
+      "title": "DialogIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/dialog.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-diamond",
+      "type": "registry:component",
+      "title": "DiamondIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/diamond.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/diamond.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-document",
+      "type": "registry:component",
+      "title": "DocumentIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/document.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/document.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-dollar",
+      "type": "registry:component",
+      "title": "DollarIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/dollar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/dollar.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-down",
+      "type": "registry:component",
+      "title": "DownIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/down.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/down.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-download",
+      "type": "registry:component",
+      "title": "DownloadIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/download.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/download.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-dropdown",
+      "type": "registry:component",
+      "title": "DropdownIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/dropdown.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/dropdown.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-duplicate",
+      "type": "registry:component",
+      "title": "DuplicateIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/duplicate.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/duplicate.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-edit",
+      "type": "registry:component",
+      "title": "EditIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/edit.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/edit.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-empty",
+      "type": "registry:component",
+      "title": "EmptyIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/empty.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/empty.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-external",
+      "type": "registry:component",
+      "title": "ExternalIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/external.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/external.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-eye",
+      "type": "registry:component",
+      "title": "EyeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/eye.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/eye.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-field",
+      "type": "registry:component",
+      "title": "FieldIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/field.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/field.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-filter",
+      "type": "registry:component",
+      "title": "FilterIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/filter.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/filter.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-flag",
+      "type": "registry:component",
+      "title": "FlagIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/flag.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/flag.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-flask",
+      "type": "registry:component",
+      "title": "FlaskIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/flask.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/flask.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-flow",
+      "type": "registry:component",
+      "title": "FlowIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/flow.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/flow.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-folder",
+      "type": "registry:component",
+      "title": "FolderIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/folder.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/folder.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-gauge",
+      "type": "registry:component",
+      "title": "GaugeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/gauge.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/gauge.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-globe",
+      "type": "registry:component",
+      "title": "GlobeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/globe.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/globe.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-grid",
+      "type": "registry:component",
+      "title": "GridIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/grid.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/grid.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-grip",
+      "type": "registry:component",
+      "title": "GripIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/grip.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/grip.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-heart",
+      "type": "registry:component",
+      "title": "HeartIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/heart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/heart.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-heatmap",
+      "type": "registry:component",
+      "title": "HeatmapIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/heatmap.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/heatmap.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-help",
+      "type": "registry:component",
+      "title": "HelpIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/help.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/help.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-hide",
+      "type": "registry:component",
+      "title": "HideIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/hide.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/hide.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-home",
+      "type": "registry:component",
+      "title": "HomeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/home.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/home.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-hourglass",
+      "type": "registry:component",
+      "title": "HourglassIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/hourglass.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/hourglass.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-inbox",
+      "type": "registry:component",
+      "title": "InboxIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/inbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/inbox.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-input-area",
+      "type": "registry:component",
+      "title": "InputAreaIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/input-area.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/input-area.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-input-group",
+      "type": "registry:component",
+      "title": "InputGroupIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/input-group.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/input-group.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-input",
+      "type": "registry:component",
+      "title": "InputIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/input.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-key",
+      "type": "registry:component",
+      "title": "KeyIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/key.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/key.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-layer-card",
+      "type": "registry:component",
+      "title": "LayerCardIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/layer-card.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/layer-card.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-layer-dialog",
+      "type": "registry:component",
+      "title": "LayerDialogIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/layer-dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/layer-dialog.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-layers",
+      "type": "registry:component",
+      "title": "LayersIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/layers.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/layers.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-ledger",
+      "type": "registry:component",
+      "title": "LedgerIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/ledger.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/ledger.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-levels",
+      "type": "registry:component",
+      "title": "LevelsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/levels.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/levels.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-library",
+      "type": "registry:component",
+      "title": "LibraryIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/library.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/library.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-line-chart",
+      "type": "registry:component",
+      "title": "LineChartIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/line-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/line-chart.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-link",
+      "type": "registry:component",
+      "title": "LinkIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/link.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/link.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-list",
+      "type": "registry:component",
+      "title": "ListIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/list.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/list.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-loader",
+      "type": "registry:component",
+      "title": "LoaderIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/loader.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/loader.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-lock",
+      "type": "registry:component",
+      "title": "LockIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/lock.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/lock.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-medal",
+      "type": "registry:component",
+      "title": "MedalIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/medal.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/medal.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-menu",
+      "type": "registry:component",
+      "title": "MenuIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/menu.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/menu.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-meter",
+      "type": "registry:component",
+      "title": "MeterIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/meter.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/meter.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-model",
+      "type": "registry:component",
+      "title": "ModelIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/model.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/model.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-moon",
+      "type": "registry:component",
+      "title": "MoonIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/moon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/moon.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-more",
+      "type": "registry:component",
+      "title": "MoreIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/more.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/more.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-next",
+      "type": "registry:component",
+      "title": "NextIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/next.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/next.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-orbit",
+      "type": "registry:component",
+      "title": "OrbitIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/orbit.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/orbit.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-outbox",
+      "type": "registry:component",
+      "title": "OutboxIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/outbox.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/outbox.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-outline",
+      "type": "registry:component",
+      "title": "OutlineIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/outline.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/outline.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-pagination",
+      "type": "registry:component",
+      "title": "PaginationIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/pagination.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/pagination.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-palette",
+      "type": "registry:component",
+      "title": "PaletteIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/palette.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/palette.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-panel-right",
+      "type": "registry:component",
+      "title": "PanelRightIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/panel-right.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/panel-right.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-panel",
+      "type": "registry:component",
+      "title": "PanelIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/panel.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/panel.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-parallel",
+      "type": "registry:component",
+      "title": "ParallelIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/parallel.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/parallel.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-particles",
+      "type": "registry:component",
+      "title": "ParticlesIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/particles.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/particles.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-password",
+      "type": "registry:component",
+      "title": "PasswordIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/password.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/password.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-pause",
+      "type": "registry:component",
+      "title": "PauseIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/pause.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/pause.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-people",
+      "type": "registry:component",
+      "title": "PeopleIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/people.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/people.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-plus",
+      "type": "registry:component",
+      "title": "PlusIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/plus.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/plus.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-popover",
+      "type": "registry:component",
+      "title": "PopoverIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/popover.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/popover.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-postcards",
+      "type": "registry:component",
+      "title": "PostcardsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/postcards.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/postcards.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-pulse",
+      "type": "registry:component",
+      "title": "PulseIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/pulse.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/pulse.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-radio",
+      "type": "registry:component",
+      "title": "RadioIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/radio.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/radio.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-receipt",
+      "type": "registry:component",
+      "title": "ReceiptIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/receipt.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/receipt.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-recent",
+      "type": "registry:component",
+      "title": "RecentIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/recent.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/recent.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-replay",
+      "type": "registry:component",
+      "title": "ReplayIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/replay.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/replay.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-reply",
+      "type": "registry:component",
+      "title": "ReplyIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/reply.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/reply.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-reports",
+      "type": "registry:component",
+      "title": "ReportsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/reports.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/reports.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-resources",
+      "type": "registry:component",
+      "title": "ResourcesIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/resources.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/resources.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-scan",
+      "type": "registry:component",
+      "title": "ScanIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/scan.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/scan.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-search",
+      "type": "registry:component",
+      "title": "SearchIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/search.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/search.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-select",
+      "type": "registry:component",
+      "title": "SelectIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/select.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/select.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-send",
+      "type": "registry:component",
+      "title": "SendIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/send.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/send.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-server",
+      "type": "registry:component",
+      "title": "ServerIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/server.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/server.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-settings",
+      "type": "registry:component",
+      "title": "SettingsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/settings.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/settings.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-shield",
+      "type": "registry:component",
+      "title": "ShieldIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/shield.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/shield.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-shine",
+      "type": "registry:component",
+      "title": "ShineIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/shine.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/shine.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-sidebar",
+      "type": "registry:component",
+      "title": "SidebarIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/sidebar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/sidebar.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-signal",
+      "type": "registry:component",
+      "title": "SignalIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/signal.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/signal.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-signature",
+      "type": "registry:component",
+      "title": "SignatureIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/signature.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/signature.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-skeleton",
+      "type": "registry:component",
+      "title": "SkeletonIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/skeleton.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/skeleton.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-slider",
+      "type": "registry:component",
+      "title": "SliderIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/slider.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/slider.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-sliders",
+      "type": "registry:component",
+      "title": "SlidersIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/sliders.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/sliders.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-snowflake",
+      "type": "registry:component",
+      "title": "SnowflakeIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/snowflake.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/snowflake.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-spark",
+      "type": "registry:component",
+      "title": "SparkIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/spark.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/spark.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-stack",
+      "type": "registry:component",
+      "title": "StackIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/stack.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/stack.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-star",
+      "type": "registry:component",
+      "title": "StarIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/star.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/star.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-sun",
+      "type": "registry:component",
+      "title": "SunIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/sun.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/sun.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-switch",
+      "type": "registry:component",
+      "title": "SwitchIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/switch.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-table",
+      "type": "registry:component",
+      "title": "TableIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/table.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/table.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-tabs",
+      "type": "registry:component",
+      "title": "TabsIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/tabs.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-tag-input",
+      "type": "registry:component",
+      "title": "TagInputIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/tag-input.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/tag-input.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-tasks",
+      "type": "registry:component",
+      "title": "TasksIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/tasks.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/tasks.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-terminal",
+      "type": "registry:component",
+      "title": "TerminalIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/terminal.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/terminal.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-toast",
+      "type": "registry:component",
+      "title": "ToastIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/toast.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/toast.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-toolbar",
+      "type": "registry:component",
+      "title": "ToolbarIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/toolbar.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/toolbar.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-tooltip",
+      "type": "registry:component",
+      "title": "TooltipIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/tooltip.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-trash",
+      "type": "registry:component",
+      "title": "TrashIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/trash.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/trash.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-trend",
+      "type": "registry:component",
+      "title": "TrendIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/trend.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/trend.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-variable",
+      "type": "registry:component",
+      "title": "VariableIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/variable.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/variable.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "id-icon-workspace",
+      "type": "registry:component",
+      "title": "WorkspaceIcon",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/id/icons/workspace.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/workspace.tsx"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "id-kit",
       "type": "registry:component",
       "title": "Idiom controls",

@@ -5,16 +5,21 @@ import { createRoot } from "react-dom/client";
 import { CollectionContext, collections, useDocs } from "./collection";
 import { PreviewTheme } from "./custom-theme";
 import { Icon } from "./icon";
+import { iconBySlug, iconCatalog } from "./icon-catalog";
 import { SectionContext } from "./navigation";
 import { Detail, Installation, Overview, Theming } from "./pages";
 import { searchDocs } from "./search";
 import { ThemePicker } from "./theme-picker";
 
+const Icons = lazy(() => import("./icons"));
 const Playground = lazy(() => import("./playground"));
 const dashboardHref = "/id/overview";
 const repository = "buddhsen-tripathi/idiom-ui";
 const repo = `https://github.com/${repository}`;
-const library = [{ slug: "overview", title: "Components", Page: Overview }] as const;
+const library = [
+  { slug: "overview", title: "Components", Page: Overview },
+  { slug: "icons", title: "Icons" },
+] as const;
 const guides = [
   { slug: "playground", title: "Playground", Page: Playground },
   { slug: "installation", title: "Installation", Page: Installation },
@@ -22,19 +27,21 @@ const guides = [
 ] as const;
 function currentRoute() {
   const path = location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname;
-  const [, collectionSlug = "", pageSlug, segment] = path.split("/");
+  const [, collectionSlug = "", pageSlug, segment, iconSection] = path.split("/");
   const collection =
     collections.find((item) =>
-      pageSlug === "playground"
+      pageSlug === "icons" || pageSlug === "playground"
         ? item.slug === "id"
         : item.slug === collectionSlug || item.aliases.includes(collectionSlug),
     ) ?? collections[0];
   const page =
     [...library, ...guides, ...collection.components].find((item) => item.slug === pageSlug) ??
     library[0];
-  const section = segment?.replaceAll("%20", "-");
-  const pathname = `/${collection.slug}/${page.slug}${section ? `/${section}` : ""}`;
-  return { collection, page, section, pathname };
+  const selected =
+    page.slug === "icons" && segment && iconBySlug.has(segment) ? segment : undefined;
+  const section = (page.slug === "icons" ? iconSection : segment)?.replaceAll("%20", "-");
+  const pathname = `/${collection.slug}/${page.slug}${selected ? `/${selected}` : ""}${section ? `/${section}` : ""}`;
+  return { collection, page, selected, section, pathname };
 }
 
 function GitHubLink() {
@@ -141,6 +148,10 @@ function Sidebar({ active, dismiss }: { active: string; dismiss?: () => void }) 
 }
 
 const searchKeywords: Record<string, string> = {
+  icons: "animated svg",
+  ...Object.fromEntries(
+    iconCatalog.map(({ slug, keywords }) => [`icons/${slug}`, `icon svg ${keywords}`]),
+  ),
   theming: "themes",
   "installation/ai-skill": "agent chat SKILL.md",
 };
@@ -151,6 +162,11 @@ function Search() {
     ...[...library, ...guides].map((guide) => ({ ...guide, site: collection })),
     { slug: "installation/ai-skill", title: "AI skill", site: collection },
     ...collection.components.map((item) => ({ ...item, site: collection })),
+    ...iconCatalog.map(({ label, slug }) => ({
+      title: `${label} icon`,
+      slug: `icons/${slug}`,
+      site: collections[0],
+    })),
   ];
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
@@ -305,10 +321,12 @@ function App() {
     if (location.pathname !== route.pathname || location.hash.startsWith("#/")) {
       history.replaceState(history.state, "", route.pathname + location.search);
     }
-    if (previous.current !== route) main.current?.focus({ preventScroll: true });
+    const selectingIcon =
+      page.slug === "icons" && previous.current.page === page && !!route.selected && !route.section;
+    if (previous.current !== route && !selectingIcon) main.current?.focus({ preventScroll: true });
     previous.current = route;
-    if (!route.section) window.scrollTo(0, 0);
-  }, [route]);
+    if (!selectingIcon && !route.section) window.scrollTo(0, 0);
+  }, [route, page]);
   useEffect(() => {
     const current = document.querySelector("aside [aria-current=page]");
     if (
@@ -399,8 +417,10 @@ function App() {
               <Suspense fallback={<p role="status">Loading…</p>}>
                 {"Page" in page ? (
                   <page.Page key={page.slug === "overview" ? collection.slug : page.slug} />
-                ) : (
+                ) : "Preview" in page ? (
                   <Detail item={page} key={page.slug} />
+                ) : (
+                  <Icons selected={route.selected} />
                 )}
               </Suspense>
             </SectionContext.Provider>

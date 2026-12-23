@@ -44,7 +44,7 @@ async function localImports(path) {
 }
 
 // Each install must work with its Usage example, even in an otherwise empty project.
-async function componentFiles(id, file, native) {
+async function componentFiles(id, file, platform) {
   const entry = `registry/${id}/${file}`;
   const example = `docs/examples/${id}/${file}`;
   const paths = new Set([entry]);
@@ -56,12 +56,12 @@ async function componentFiles(id, file, native) {
     if (path.endsWith(".css")) continue;
     for (const imported of (await localImports(path)).files) paths.add(imported);
   }
-  if (native) {
+  if (platform !== "web") {
     for (const path of paths) {
       assert(!path.endsWith(".css"), `${entry} imports a stylesheet`);
       for (const name of (await localImports(path)).packages) {
         assert(
-          name === "react" || name === "react-native",
+          name === "react" || (platform === "native" && name === "react-native"),
           `${entry} needs a registry dependency for ${name}`,
         );
       }
@@ -105,16 +105,22 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
   }
   const entries = (await readdir(dir)).filter((file) => file.endsWith(".tsx")).sort();
   assert(title && entries.length, `Empty collection: ${id}`);
+  if (id === "id") {
+    const icons = (await readdir(`${dir}/icons`)).filter((file) => file.endsWith(".tsx")).sort();
+    entries.push(...icons.map((file) => `icons/${file}`));
+  }
   for (const file of entries) {
-    const slug = file.slice(0, -4);
+    const icon = file.startsWith("icons/");
+    const slug = posix.basename(file, ".tsx");
     assert.match(slug, /^[a-z]+(?:-[a-z]+)*$/);
-    const component = slug
+    const component = (icon ? `${slug}-icon` : slug)
       .split("-")
       .map((part) => part[0].toUpperCase() + part.slice(1))
       .join("");
     const native = (await localImports(`${dir}/${file}`)).packages.has("react-native");
+    const platform = icon ? "icon" : native ? "native" : "web";
     const files = [];
-    for (const path of await componentFiles(id, file, native)) {
+    for (const path of await componentFiles(id, file, platform)) {
       const content = await readFile(path, "utf8");
       assert(content.trim(), `Empty file: ${path}`);
       files.push({
@@ -126,20 +132,20 @@ for (const [id, { title, aliases }] of Object.entries(collections)) {
     }
     const source = files[0].content;
     assert(source.includes(`export const ${component} =`), `Missing export: ${component}`);
-    const dependencies = native ? [] : ["clsx", "tailwind-merge"];
+    const dependencies = platform === "web" ? ["clsx", "tailwind-merge"] : [];
     if (files.some(({ content }) => content.includes('"@base-ui/react/')))
       dependencies.push("@base-ui/react");
-    const title = id === "id" ? (showcase[slug] ?? component) : component;
+    const title = id === "id" && !icon ? (showcase[slug] ?? component) : component;
     assert(source.includes(`export const ${title} =`), `Missing featured export: ${title}`);
     const item = {
-      name: `${id}-${slug}`,
+      name: icon ? `${id}-icon-${slug}` : `${id}-${slug}`,
       type: "registry:component",
       title,
       dependencies,
     };
     manifest.items.push({ ...item, files: files.map(({ content: _, ...rest }) => rest) });
     for (const name of [id, ...aliases]) {
-      const folder = `public/r/${name}`;
+      const folder = icon ? `public/r/${name}/icons` : `public/r/${name}`;
       const data = { $schema: "https://ui.shadcn.com/schema/registry-item.json", ...item, files };
       outputs.set(`${folder}/${slug}.json`, { folder, data });
     }
@@ -197,10 +203,17 @@ manifest.items = manifest.items.filter((item) => item.name.startsWith("id-"));
 await buildKit(["id"], false);
 const skillPath = "skills/idiom-ui/SKILL.md";
 const skill = await readFile(skillPath, "utf8");
-const catalog = manifest.items
-  .filter((item) => item.name !== "id-kit")
-  .map((item) => item.name.slice(3))
-  .join(", ");
+const catalog = [
+  manifest.items
+    .filter((item) => item.name !== "id-kit" && !item.name.startsWith("id-icon-"))
+    .map((item) => item.name.slice(3))
+    .join(", "),
+  "## Animated icons",
+  manifest.items
+    .filter((item) => item.name.startsWith("id-icon-"))
+    .map((item) => item.name.slice("id-icon-".length))
+    .join(", "),
+].join("\n\n");
 const updatedSkill = skill.replace(
   /## Component slugs\n[\s\S]*?(?=## Add a component)/,
   `## Component slugs\n\n${catalog}\n\n`,

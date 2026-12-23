@@ -56,9 +56,9 @@ test("docs dashboard supports component discovery and keyboard editing on a phon
   await search.press("Enter");
   await expect(page).toHaveURL("/id/date-range-picker");
   await page.keyboard.press("Control+k");
-  await search.fill("themes");
+  await search.fill("icons");
   await search.press("Enter");
-  await expect(page).toHaveURL("/id/theming");
+  await expect(page).toHaveURL("/id/icons");
 });
 
 test("environment rows mask, validate and discard changes without affecting saved rows", async ({

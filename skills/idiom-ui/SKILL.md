@@ -1,20 +1,26 @@
 ---
 
 name: idiom-ui
-description: Build, install and theme Idiom animated UI components for React, or use its React Native components.
+description: Build, install and theme Idiom animated UI components and SVG icons for React, or use its React Native components.
 ---
 
 # Build with Idiom UI
 
 Use Idiom for the requested UI. Keep the app’s existing data flow, styling conventions, and unrelated components intact. If you only have chat access, give the user the commands, file paths, and code to apply.
 
-Use Idiom’s original components. Keep motion subtle and honor reduced motion. Browse https://idiom.buddhsen.com/id/overview to choose an interaction.
+Use Idiom’s original components and icons. Keep motion subtle and honor reduced motion. Browse https://idiom.buddhsen.com/id/overview and https://idiom.buddhsen.com/id/icons to choose an interaction.
 
 ## Component slugs
 
 activity-heatmap, agent-task-card, api-key-manager, badge, button, card, checkbox, console-sidebar, date-range-picker, deployment-timeline, dialog, dropdown, environment-editor, filter-builder, inline-edit, input-area, input, ledger-sidebar, member-access, parallel-run, particle-chart, postcard-deck, project-panel, radio, report-stack, run-badge, signature-card, switch, table, tabs, task-checklist, week-agenda, workspace-sidebar
 
+## Animated icons
+
+agenda, archive, arrow, asterisk, autocomplete, badge, banner, bell, book, bookmark, bot, branch, breadcrumbs, button-group, button, calendar, card, chart, check, checkbox, checklist, chevrons, clipboard-text, clipboard, clock, close, cloud, code-window, code, coins, collapse, collapsible, combobox, command, compass, console, contents, copy, credit-card, cube, dashboard, database, date-range, date, dialog, diamond, document, dollar, down, download, dropdown, duplicate, edit, empty, external, eye, field, filter, flag, flask, flow, folder, gauge, globe, grid, grip, heart, heatmap, help, hide, home, hourglass, inbox, input-area, input-group, input, key, layer-card, layer-dialog, layers, ledger, levels, library, line-chart, link, list, loader, lock, medal, menu, meter, model, moon, more, next, orbit, outbox, outline, pagination, palette, panel-right, panel, parallel, particles, password, pause, people, plus, popover, postcards, pulse, radio, receipt, recent, replay, reply, reports, resources, scan, search, select, send, server, settings, shield, shine, sidebar, signal, signature, skeleton, slider, sliders, snowflake, spark, stack, star, sun, switch, table, tabs, tag-input, tasks, terminal, toast, toolbar, tooltip, trash, trend, variable, workspace
+
 ## Add a component
+
+For an animated SVG icon, install `https://idiom.buddhsen.com/r/id/icons/{slug}.json` or copy the two listed files. Import `SendIcon` from `@/components/idiom/id/icons/send` for example. Place it in a labeled button or link for pointer, focus and click motion. Use `size`, `strokeWidth` and `color` for appearance. Use `variant="duotone"` for a tinted secondary layer that follows the icon color at 20% opacity. Override it with `secondaryColor` and `secondaryOpacity` (0–1). Set `motion="off"` for a still icon. Icons require only React and TypeScript.
 
 For React Native or Expo, use `id/postcard-deck`, `id/week-agenda` or `id/run-badge`. Copy the component and `internal/native.ts` from the corresponding registry JSON, or use an existing configured CLI. Keep the relative imports. Use native `style` and `colors` props, respect reduced motion and test gestures on a device or simulator. Skip the web setup, CSS and kit instructions below for native apps.
 

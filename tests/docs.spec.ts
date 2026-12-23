@@ -80,7 +80,7 @@ for (const site of Object.keys(collections)) {
   // Keep testing archived direct links even though they are absent from the public manifest.
   const items: typeof registry.items =
     site === "id"
-      ? registry.items.filter((item) => item.name !== "id-kit")
+      ? registry.items.filter((item) => item.name !== "id-kit" && !item.name.startsWith("id-icon-"))
       : readdirSync(`dist/r/${site}`)
           .filter((file) => file.endsWith(".json"))
           .map((file) => JSON.parse(readFileSync(`dist/r/${site}/${file}`, "utf8")));
@@ -393,6 +393,7 @@ test("search stays in Idiom and supports keyboard result selection", async ({ pa
   }
   await search.fill("themes");
   await expect(results).toHaveAttribute("href", "/id/theming");
+  await search.fill("animated svg");
   await search.press("ArrowDown");
   await expect(results.first()).toBeFocused();
   await page.keyboard.press("ArrowUp");
@@ -400,7 +401,7 @@ test("search stays in Idiom and supports keyboard result selection", async ({ pa
   await search.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(modal).toBeHidden();
-  await expect(page).toHaveURL("/id/theming");
+  await expect(page).toHaveURL("/id/icons");
 });
 
 test("legacy deep links and copied paths stay on the requested design", async ({ page }) => {

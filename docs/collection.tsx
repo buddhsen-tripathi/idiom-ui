@@ -454,7 +454,7 @@ export const CollectionContext = createContext(idiom);
 export function useDocs() {
   const collection = useContext(CollectionContext);
   const href = (page: string, slug = collection.slug) => {
-    const root = page === "playground" ? "id" : slug;
+    const root = page === "playground" || page === "icons" ? "id" : slug;
     return `/${root}/${page}`;
   };
   const endpoint = (slug: string) => `/r/${collection.slug}/${slug}.json`;

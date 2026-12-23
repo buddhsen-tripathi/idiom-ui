@@ -171,7 +171,7 @@ type SourceItem = {
   dependencies: string[];
   files: { target: string; content: string }[];
 };
-function Source({ url }: { url: string }) {
+export function Source({ url, icon = false }: { url: string; icon?: boolean }) {
   const [item, setItem] = useState<SourceItem>();
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -200,14 +200,17 @@ function Source({ url }: { url: string }) {
           copyLabel="Copy dependencies"
         />
       ) : (
-        <p>Uses React Native only. Copy both TypeScript files into the paths shown below.</p>
+        <p>
+          Uses {icon ? "React" : "React Native"} only. Copy both TypeScript files into the paths
+          shown below.
+        </p>
       )}
       <div className="file-tabs">
         {item.files.map(({ target }, i) => (
           <button type="button" key={target} onClick={() => setIndex(i)} aria-pressed={i === index}>
             {target.endsWith("/lib/scope.tsx")
               ? "lib/scope.tsx"
-              : target.includes("/icons/")
+              : target.includes("/icons/") && !icon
                 ? `icons/${target.split("/").pop()}`
                 : target.includes("/internal/")
                   ? `internal/${target.split("/").pop()}`
@@ -253,7 +256,7 @@ function InstallTheme() {
   );
 }
 
-function CopyExample({ usage }: { usage: string }) {
+export function CopyExample({ usage }: { usage: string }) {
   const { copy, feedback } = useCopy();
   async function copyExample() {
     if (await copy(usage)) return;
@@ -476,7 +479,10 @@ export function Installation() {
       <Outline slug="installation" />
       <section className="page">
         <PageTitle title="Installation" />
-        <p>For web components, start with React 19, TypeScript and Tailwind CSS v4.</p>
+        <p>
+          For web components, start with React 19, TypeScript and Tailwind CSS v4.{" "}
+          <a href="/id/icons">Animated icons</a> only need React and TypeScript.
+        </p>
         {collection.slug === "id" && (
           <p>
             For Expo or React Native, pick a{" "}

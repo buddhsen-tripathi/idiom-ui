@@ -11,7 +11,10 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: "theme-presets", test: /theme-presets\.json$/ }],
+          groups: [
+            { name: "icons", test: /registry\/id\/(icons\/|internal\/motion-icon\.tsx$)/ },
+            { name: "theme-presets", test: /theme-presets\.json$/ },
+          ],
         },
       },
     },

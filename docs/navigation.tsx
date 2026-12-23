@@ -24,7 +24,7 @@ export function useCopy() {
 
 function pageText() {
   const blocks = document.querySelectorAll<HTMLElement>(
-    ".page h1, .page > p, .page > h2, .page > .snippet code, .props table, .swatches > div, .component-group h2, .component-group article > h3 a",
+    ".page h1, .page > p, .page > h2, .page > .snippet code, .icon-page .example .snippet code, .props table, .swatches > div, .component-group h2, .component-group article > h3 a",
   );
   return Array.from(blocks, (block) => {
     if (block.matches(".swatches > div"))

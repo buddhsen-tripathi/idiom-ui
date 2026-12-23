@@ -1,0 +1,289 @@
+.icon-page {
+  --accent-ink: var(--id-link);
+}
+.icon-inspector {
+  padding: 16px 0 12px;
+  background: var(--paper);
+}
+.icon-studio {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-top: 0;
+  overflow: clip;
+}
+.icon-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--accent-ink);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent-ink) 8%, transparent),
+    transparent 75%
+  );
+  min-height: 136px;
+  scroll-margin-top: 116px;
+  outline-offset: -4px;
+}
+.icon-stage span {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.icon-settings {
+  padding: 20px 24px;
+  border-left: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  font-size: 13px;
+  background: var(--paper);
+}
+.icon-name,
+.icon-name button,
+.icon-ink label,
+.icon-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-name {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.icon-name a {
+  color: var(--docs-secondary);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.icon-name h2 {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 570;
+  letter-spacing: -0.025em;
+}
+.icon-name button {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.icon-variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--faint);
+  border: 1px solid var(--line);
+}
+.icon-variants button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 4px;
+  color: var(--docs-secondary);
+  font-weight: 500;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.icon-variants button::before {
+  content: "";
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+}
+.icon-variants button:last-child::before {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+.icon-variants button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 1px 3px #0002,
+    0 0 0 1px var(--line);
+}
+.icon-variants button:hover {
+  color: var(--ink);
+}
+.icon-settings > label,
+.icon-ink {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 50px 1fr 42px;
+  gap: 12px;
+  color: var(--docs-secondary);
+}
+.icon-settings > label span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.icon-settings input[type="range"] {
+  min-width: 0;
+  width: 100%;
+  appearance: none;
+  height: 20px;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--line), var(--line));
+  background-position: left center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.icon-settings input::-webkit-slider-thumb {
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 1px 3px #0002;
+}
+.icon-settings input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+.icon-ink label {
+  position: relative;
+  width: fit-content;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.icon-ink label span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--accent-ink);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.icon-ink input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.icon-ink label:focus-within {
+  outline: 2px solid var(--ink);
+}
+.icon-filter {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--quiet);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.icon-filter:focus-within {
+  border-color: var(--ink);
+}
+.icon-filter input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  color: var(--ink);
+}
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(102px, 100%), 1fr));
+  gap: 8px;
+}
+.icon-grid a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 90px;
+  padding: 6px 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--canvas);
+  color: var(--docs-secondary);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.icon-grid svg:not([color]) {
+  color: var(--ink);
+}
+.icon-grid a:hover,
+.icon-grid a:focus-visible {
+  background: var(--faint);
+  border-color: var(--quiet);
+}
+.icon-grid a[aria-current] {
+  background-color: color-mix(in srgb, var(--accent-ink) 6%, var(--paper));
+  border-color: var(--accent-ink);
+}
+.icon-grid a[aria-current] svg:not([color]) {
+  color: var(--accent-ink);
+}
+.icon-page .example {
+  margin: 16px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon-grid a {
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+  }
+}
+@media (min-width: 651px) and (min-height: 670px) {
+  .icon-inspector {
+    position: sticky;
+    top: calc(var(--bar) + 45px);
+    z-index: 2;
+  }
+  .icon-grid a {
+    scroll-margin-top: 495px;
+  }
+}
+@media (min-width: 1131px) and (min-height: 670px) {
+  .icon-inspector {
+    top: var(--bar);
+  }
+}
+@media (max-width: 650px) {
+  .icon-inspector {
+    padding: 16px 0 12px;
+    background: var(--paper);
+  }
+  .icon-studio {
+    grid-template-columns: 1fr;
+  }
+  .icon-settings {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 16px;
+  }
+  .icon-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(94px, 100%), 1fr));
+  }
+}
+@media (max-width: 400px) {
+  .icon-name .copy-example > span {
+    display: none;
+  }
+  .icon-name h2 {
+    font-size: 18px;
+  }
+}
