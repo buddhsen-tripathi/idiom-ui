@@ -103,6 +103,25 @@ export const catalog: ComponentInfo[] = [
     ],
   },
   {
+    slug: "membership-pass",
+    title: "MembershipPass",
+    group: "Highlights",
+    summary: "Swing a pass on its strap and punch a visit.",
+    description:
+      "Drag the pass and let go to swing it. Each check-in punches a hole through the card. Click the pass or choose Details to read the back. The parent owns the count, so increase used after your server confirms the visit. Lower it to hang a fresh pass. Reject the promise to offer a retry. Children replace the check-in button when no visits remain.",
+    props: [
+      ["label", "string", "Required"],
+      ["holder", "string", "Required"],
+      ["detail", "string", "—"],
+      ["facts", "{ label: string, value: string }[]", "[]"],
+      ["used", "number", "Required"],
+      ["total", "number (1–10)", "10"],
+      ["onCheckIn", "() => void | Promise<void>", "Required"],
+      ["children", "ReactNode", "Shown when no visits remain"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "signature-card",
     title: "SignatureCard",
     group: "Highlights",

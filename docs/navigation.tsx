@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { href } from "./components";
 import { Icon } from "./icon";
 
@@ -75,6 +75,8 @@ export function Outline({ slug }: { slug: string }) {
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState("");
   const section = useContext(SectionContext);
+  const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     const targets = [...document.querySelectorAll<HTMLElement>(".page [data-section]")];
     const reversed = [...targets].reverse();
@@ -101,31 +103,61 @@ export function Outline({ slug }: { slug: string }) {
       window.removeEventListener("resize", update);
     };
   }, [section]);
+  useEffect(() => {
+    if (!expanded) return;
+    function dismiss(event: Event) {
+      if (event.target instanceof Node && !nav.current?.contains(event.target)) setExpanded(false);
+    }
+    function close(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setExpanded(false);
+      toggle.current?.focus();
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", close);
+    };
+  }, [expanded]);
+  const name = (target: HTMLElement) => target.dataset.section || target.textContent;
+  // The title already names the first section.
+  const current = sections.slice(1).find((target) => target.id === active);
   return (
-    <nav className="page-outline" aria-label="On this page">
-      <div>
+    <nav className="page-outline" aria-label="On this page" ref={nav}>
+      <div className="outline-label">
         <Icon name="outline" size={16} />
         On this page
       </div>
-      <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      <button
+        ref={toggle}
+        type="button"
+        aria-label={`On this page${current ? `: ${name(current)}` : ""}`}
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
         <Icon name="outline" size={16} />
-        On this page
+        <span>{current ? name(current) : "On this page"}</span>
         <Icon name="next" size={15} />
       </button>
-      {sections.map((section) => (
-        <a
-          key={section.id}
-          href={`${href(slug)}/${section.id}`}
-          aria-current={active === section.id ? "location" : undefined}
-          onClick={(event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            setExpanded(false);
-            if (location.pathname === event.currentTarget.pathname) section.scrollIntoView();
-          }}
-        >
-          {section.dataset.section || section.textContent}
-        </a>
-      ))}
+      <div className="outline-links">
+        {sections.map((target) => (
+          <a
+            key={target.id}
+            href={`${href(slug)}/${target.id}`}
+            aria-current={active === target.id ? "location" : undefined}
+            onClick={(event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+              setExpanded(false);
+              if (location.pathname === event.currentTarget.pathname) target.scrollIntoView();
+            }}
+          >
+            {name(target)}
+          </a>
+        ))}
+      </div>
     </nav>
   );
 }

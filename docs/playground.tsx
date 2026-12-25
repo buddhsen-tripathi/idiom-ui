@@ -129,10 +129,12 @@ export default function Playground() {
   }
   return (
     <>
-      <Outline slug="playground" />
-      <section className="page studio">
+      <div className="page">
         <PageTitle title="Playground" />
         <p>Try a palette, adjust the details and export your theme.</p>
+      </div>
+      <Outline slug="playground" />
+      <section className="page studio">
         <div className="studio-frame" data-section="Design" id="design">
           <div className="studio-bar">
             <strong>Live preview</strong>

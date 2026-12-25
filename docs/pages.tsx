@@ -83,10 +83,12 @@ export function Overview() {
   const visible = groups.filter((group) => category === "All" || category === group);
   return (
     <>
-      <Outline slug="overview" key={category} />
-      <section className="page">
+      <div className="page">
         <PageTitle title="Components" section="Components" />
         <p>Animated components for React and React Native apps.</p>
+      </div>
+      <Outline slug="overview" key={category} />
+      <section className="page">
         <div className="gallery-controls">
           {groups.length > 1 && (
             <DocsSelect
@@ -287,11 +289,13 @@ export function Detail({ item }: { item: ComponentDoc }) {
   const native = item.group === "React Native";
   return (
     <>
-      <Outline slug={slug} />
-      <section className="page">
+      <div className="page">
         <PageTitle title={title} />
         {native && <p className="native-platform">React Native</p>}
         <p>{description}</p>
+      </div>
+      <Outline slug={slug} />
+      <section className="page">
         <div className="example" data-component={slug} data-section="Preview" id="preview">
           <div className="file-tabs">
             <button
@@ -464,8 +468,7 @@ export function Installation() {
   const usage = use(example.usage());
   return (
     <>
-      <Outline slug="installation" />
-      <section className="page">
+      <div className="page">
         <PageTitle title="Installation" />
         <p>
           For web components, start with React 19, TypeScript and Tailwind CSS v4.{" "}
@@ -477,6 +480,9 @@ export function Installation() {
           files from Source. The native examples use the built-in Animated API and need no CSS
           setup.
         </p>
+      </div>
+      <Outline slug="installation" />
+      <section className="page">
         <AgentSkill />
         <h2 data-section="" id="install-with-the-cli">
           Install with the CLI
@@ -529,13 +535,15 @@ export function Theming() {
   const customCSS = useCustomCSS();
   return (
     <>
-      <Outline slug="theming" />
-      <section className="page">
+      <div className="page">
         <PageTitle title="Theming" />
         <p>
           Every Idiom component includes a default light and dark theme. Keep your existing
           configuration or use your app’s colors.
         </p>
+      </div>
+      <Outline slug="theming" />
+      <section className="page">
         <h2 data-section="" id="custom-theme">
           Browse themes
         </h2>
