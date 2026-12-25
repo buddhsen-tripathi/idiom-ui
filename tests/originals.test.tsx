@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
 import { ApiKeyManager } from "../registry/id/api-key-manager";
 import { DateRangePicker } from "../registry/id/date-range-picker";
 import { DeploymentTimeline } from "../registry/id/deployment-timeline";
 import { EnvironmentEditor } from "../registry/id/environment-editor";
-import { FilterBuilder } from "../registry/id/filter-builder";
+import { type Filter, FilterBuilder } from "../registry/id/filter-builder";
 import { InlineEdit } from "../registry/id/inline-edit";
 
 test("originals forward root refs and classes and respect disabled state", () => {
@@ -168,5 +168,32 @@ test("pasted .env text is parsed and updates variables that already exist", asyn
     { name: "PORT", value: "3000" },
     { name: "EMPTY", value: "" },
   ]);
+  expect(document.activeElement).toBe(screen.getByText("Add variable"));
+});
+
+function Filters() {
+  const [value, setValue] = useState<Filter[]>([
+    { field: "Status", operator: "is", value: "Ready" },
+    { field: "Status", operator: "is not", value: "Ready" },
+  ]);
+  return <FilterBuilder fields={{ Status: ["Ready"] }} value={value} onValueChange={setValue} />;
+}
+
+test("removing rows keeps focus on the nearest remaining control", async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<Filters />);
+  await user.click(screen.getByLabelText("Remove filter 2"));
+  expect(document.activeElement).toBe(screen.getByLabelText("Remove filter 1"));
+  await user.keyboard("{Enter}");
+  expect(document.activeElement).toBe(screen.getByText("Add filter"));
+  unmount();
+  const variables = [
+    { name: "A", value: "1" },
+    { name: "B", value: "2" },
+  ];
+  render(<EnvironmentEditor environment="Preview" variables={variables} onSave={vi.fn()} />);
+  await user.click(screen.getByLabelText("Remove B"));
+  expect(document.activeElement).toBe(screen.getByLabelText("Remove A"));
+  await user.keyboard("{Enter}");
   expect(document.activeElement).toBe(screen.getByText("Add variable"));
 });

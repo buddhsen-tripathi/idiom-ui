@@ -1,10 +1,11 @@
 "use client";
-import { type ComponentPropsWithoutRef, type CSSProperties, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type CSSProperties, forwardRef, useRef } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
 import { CloseIcon } from "./icons/close";
 import { FilterIcon } from "./icons/filter";
 import { PlusIcon } from "./icons/plus";
+import { useFocusFallback } from "./internal/focus";
 import "./theme.css";
 
 export type Filter = { field: string; operator: "is" | "is not"; value: string };
@@ -21,6 +22,9 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
 ) {
   const names = Object.keys(fields).filter((name) => fields[name]?.length);
   const first = names[0];
+  const addButton = useRef<HTMLButtonElement>(null);
+  const removeButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const moveFocus = useFocusFallback();
   function change(index: number, next: Filter) {
     onValueChange(value.map((rule, i) => (i === index ? next : rule)));
   }
@@ -32,6 +36,7 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
           Match all
         </span>
         <button
+          ref={addButton}
           className="id-action"
           disabled={disabled || !first}
           type="button"
@@ -88,11 +93,22 @@ export const FilterBuilder = forwardRef<HTMLDivElement, FilterBuilderProps>(func
             }))}
           />
           <button
+            ref={(node) => {
+              removeButtons.current[index] = node;
+            }}
             type="button"
             disabled={disabled}
             className="id-action border-0 px-1 @max-[300px]:col-start-3 @max-[300px]:row-start-1"
             aria-label={`Remove filter ${index + 1}`}
-            onClick={() => onValueChange(value.filter((_, i) => i !== index))}
+            onClick={() => {
+              moveFocus(
+                () =>
+                  removeButtons.current[index] ??
+                  removeButtons.current[index - 1] ??
+                  addButton.current,
+              );
+              onValueChange(value.filter((_, i) => i !== index));
+            }}
           >
             <CloseIcon size={16} />
           </button>
