@@ -1266,6 +1266,54 @@
       ]
     },
     {
+      "name": "id-membership-pass",
+      "type": "registry:component",
+      "title": "MembershipPass",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/membership-pass.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/membership-pass.tsx"
+        },
+        {
+          "path": "registry/id/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/button.tsx"
+        },
+        {
+          "path": "registry/id/internal/pendulum.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/pendulum.ts"
+        },
+        {
+          "path": "registry/id/membership-pass.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/membership-pass.css"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
       "name": "id-parallel-run",
       "type": "registry:component",
       "title": "ParallelRun",

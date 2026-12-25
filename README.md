@@ -8,7 +8,7 @@ Copy the TypeScript source or install individual items with the shadcn CLI. The 
 
 | Library                   | Requirements                 | Try it                                                                                                                                                                                         |
 | ------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 30 React components       | React 19 and Tailwind CSS v4 | [Activity heatmap](https://idiom.buddhsen.com/id/activity-heatmap), [Particle chart](https://idiom.buddhsen.com/id/particle-chart), [Parallel run](https://idiom.buddhsen.com/id/parallel-run) |
+| 31 React components       | React 19 and Tailwind CSS v4 | [Activity heatmap](https://idiom.buddhsen.com/id/activity-heatmap), [Particle chart](https://idiom.buddhsen.com/id/particle-chart), [Parallel run](https://idiom.buddhsen.com/id/parallel-run) |
 | 3 React Native components | React Native or Expo         | [Postcard deck](https://idiom.buddhsen.com/id/postcard-deck), [Week agenda](https://idiom.buddhsen.com/id/week-agenda), [Run badge](https://idiom.buddhsen.com/id/run-badge)                   |
 | 150 SVG icons             | React 19 in a browser        | [Menu](https://idiom.buddhsen.com/id/icons/menu), [Bell](https://idiom.buddhsen.com/id/icons/bell), [Download](https://idiom.buddhsen.com/id/icons/download)                                   |
 

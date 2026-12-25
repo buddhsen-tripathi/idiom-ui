@@ -1,0 +1,111 @@
+.id-pass {
+  --stock: color-mix(in oklab, var(--id-surface), white 9%);
+  --strap: var(--id-primary);
+  --strap-edge: color-mix(in oklab, var(--strap), black 30%);
+  --strap-thread: color-mix(in oklab, var(--strap), var(--id-on-primary) 26%);
+  --metal: color-mix(in oklab, var(--id-control), white 24%);
+  --metal-edge: color-mix(in oklab, var(--id-control), black 38%);
+  --metal-shine: color-mix(in oklab, var(--metal), white 70%);
+}
+.id-pass-stage {
+  position: relative;
+  height: 384px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--id-background);
+}
+.id-pass-strap,
+.id-pass-pivot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+.id-pass-strap {
+  overflow: visible;
+}
+/* The pivot sits on the center of the pass, where its offsets are measured from. */
+.id-pass-pivot {
+  width: 204px;
+  height: 276px;
+  margin: -138px 0 0 -102px;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.14)) drop-shadow(0 10px 12px rgb(0 0 0 / 0.13));
+}
+.id-pass-stage[data-disabled] .id-pass-pivot {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .id-pass-stage:not([data-disabled]) .id-pass-pivot {
+    cursor: grab;
+  }
+  .id-pass-stage[data-held] .id-pass-pivot {
+    cursor: grabbing;
+  }
+}
+.id-pass-swivel {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.id-pass-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--id-radius) + 6px);
+  background: var(--stock);
+  color: var(--id-card-fg);
+  backface-visibility: hidden;
+}
+.id-pass-back {
+  padding: 36px 16px 0;
+  transform: rotateY(180deg);
+}
+.id-pass-print {
+  display: block;
+  width: 188px;
+  height: 120px;
+  margin: 28px 8px 0;
+  border-radius: var(--id-radius);
+  background: var(--id-series);
+  stroke: var(--id-on-solid);
+  stroke-width: 1.1;
+  stroke-opacity: 0.6;
+}
+.id-pass-ghost {
+  transform: translateX(var(--shift, 0));
+}
+.id-pass-slot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 1px dashed color-mix(in oklab, var(--id-muted), var(--stock) 45%);
+  border-radius: 50%;
+}
+.id-pass-slot[data-next] {
+  border: 1.5px solid var(--id-series);
+}
+.id-pass-clip {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  width: 28px;
+  margin-left: -14px;
+}
+.id-pass-chad {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  pointer-events: none;
+}
+.id-pass-chad span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--stock);
+  box-shadow: inset 0 0 0 1px var(--id-line);
+  opacity: 0;
+}
