@@ -74,8 +74,14 @@ test("environment rows mask, validate and discard changes without affecting save
   await paste.fill("# sample\nREGION=a=b");
   await panel.getByText("Add rows").click();
   await panel.getByText("Save changes").click();
-  await expect(panel.getByRole("alert")).toContainText("unique");
+  await expect(panel.getByLabel("Variable value 3")).toHaveCount(0);
+  await expect(panel.getByLabel("Variable value 2")).toHaveValue("a=b");
+  await panel.getByText("Add variable").click();
   const value = panel.getByLabel("Variable value 3");
+  await value.fill("a=b");
+  await panel.getByLabel("Variable name 3").fill("REGION");
+  await panel.getByText("Save changes").click();
+  await expect(panel.getByRole("alert")).toContainText("unique");
   await expect(value).toHaveAttribute("type", "password");
   await panel.getByText("Reveal").click();
   await expect(value).toHaveValue("a=b");

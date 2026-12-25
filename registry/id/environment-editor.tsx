@@ -1,5 +1,5 @@
 "use client";
-import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, useRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { Dropdown } from "./dropdown";
 import { CloseIcon } from "./icons/close";
@@ -7,6 +7,7 @@ import { EyeIcon } from "./icons/eye";
 import { HideIcon } from "./icons/hide";
 import { PlusIcon } from "./icons/plus";
 import { VariableIcon } from "./icons/variable";
+import { useFocusFallback } from "./internal/focus";
 import "./theme.css";
 
 export type Variable = { name: string; value: string };
@@ -18,6 +19,27 @@ export type EnvironmentEditorProps = ComponentPropsWithoutRef<"div"> & {
   onSave: (variables: Variable[]) => void | Promise<void>;
   disabled?: boolean;
 };
+
+/** Read .env lines: `export`, matching quotes and trailing comments are syntax, not values. */
+function parseVariables(text: string): Variable[] | string {
+  const found = new Map<string, string>();
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim() || line.trimStart().startsWith("#")) continue;
+    const index = line.indexOf("=");
+    const name = line
+      .slice(0, Math.max(index, 0))
+      .trim()
+      .replace(/^export\s+/, "");
+    if (!name) return "Use one NAME=value pair per line.";
+    const raw = line.slice(index + 1).trim();
+    const quoted = raw.match(/^(["'`])(.*?)\1\s*(?:#.*)?$/);
+    if (!quoted && /^["'`]/.test(raw)) return `Close the quote around ${name}.`;
+    found.set(name, quoted?.[2] ?? raw.replace(/\s+#.*$|^#\s.*$/, ""));
+  }
+  if (!found.size) return "Enter at least one variable.";
+  return Array.from(found, ([name, value]) => ({ name, value }));
+}
+
 export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorProps>(
   function EnvironmentEditor(
     {
@@ -37,6 +59,12 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
     const [show, setShow] = useState(false);
+    const addButton = useRef<HTMLButtonElement>(null);
+    const pasteButton = useRef<HTMLButtonElement>(null);
+    const pasteField = useRef<HTMLTextAreaElement>(null);
+    const saveButton = useRef<HTMLButtonElement>(null);
+    const removeButtons = useRef<(HTMLButtonElement | null)[]>([]);
+    const moveFocus = useFocusFallback();
     const rowCount =
       paste?.split(/\r?\n/).filter((line) => line.trim() && !line.trimStart().startsWith("#"))
         .length ?? 0;
@@ -51,25 +79,23 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
       setPaste(null);
       setDraft(null);
       setShow(false);
+      moveFocus(() => addButton.current);
     }
     function importRows() {
       if (!paste) return;
-      const added: Variable[] = [];
-      for (const line of paste.split(/\r?\n/)) {
-        if (!line.trim() || line.trimStart().startsWith("#")) continue;
-        const index = line.indexOf("=");
-        if (index < 1) {
-          setError("Use one NAME=value pair per line.");
-          return;
-        }
-        added.push({ name: line.slice(0, index).trim(), value: line.slice(index + 1) });
-      }
-      if (!added.length) {
-        setError("Enter at least one variable.");
+      const parsed = parseVariables(paste);
+      if (typeof parsed === "string") {
+        setError(parsed);
         return;
       }
-      update([...rows, ...added]);
+      const pasted = new Map(parsed.map(({ name, value }) => [name, value]));
+      const existing = new Set(rows.map((row) => row.name));
+      update([
+        ...rows.map((row) => ({ ...row, value: pasted.get(row.name) ?? row.value })),
+        ...parsed.filter(({ name }) => !existing.has(name)),
+      ]);
       setPaste(null);
+      moveFocus(() => pasteButton.current);
     }
     async function save() {
       if (locked) return;
@@ -92,6 +118,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
         reset();
       } catch {
         setError("Changes couldn’t be saved. Try again.");
+        moveFocus(() => saveButton.current);
       } finally {
         setBusy(false);
       }
@@ -165,7 +192,18 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
               className="id-action border-0 px-1"
               aria-label={`Remove ${row.name || `variable ${index + 1}`}`}
               disabled={locked}
-              onClick={() => update(rows.filter((_, i) => i !== index))}
+              ref={(node) => {
+                removeButtons.current[index] = node;
+              }}
+              onClick={() => {
+                moveFocus(
+                  () =>
+                    removeButtons.current[index] ??
+                    removeButtons.current[index - 1] ??
+                    addButton.current,
+                );
+                update(rows.filter((_, i) => i !== index));
+              }}
             >
               <CloseIcon size={16} />
             </button>
@@ -174,6 +212,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
         {paste === null ? (
           <div className="id-row">
             <button
+              ref={addButton}
               type="button"
               className="id-action"
               disabled={locked}
@@ -183,12 +222,14 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
               Add variable
             </button>
             <button
+              ref={pasteButton}
               className="id-action border-0"
               type="button"
               disabled={locked}
               onClick={() => {
                 setPaste("");
                 setError("");
+                moveFocus(() => pasteField.current);
               }}
             >
               Bulk paste
@@ -213,6 +254,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
               </div>
             </div>
             <textarea
+              ref={pasteField}
               className="id-field id-code id-enter"
               aria-label="Paste variables"
               placeholder="NAME=value"
@@ -235,6 +277,7 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
                 onClick={() => {
                   setPaste(null);
                   setError("");
+                  moveFocus(() => pasteButton.current);
                 }}
               >
                 Cancel
@@ -248,7 +291,13 @@ export const EnvironmentEditor = forwardRef<HTMLDivElement, EnvironmentEditorPro
             <button className="id-action" type="button" disabled={busy} onClick={reset}>
               Discard
             </button>
-            <button className="id-solid" type="button" disabled={locked} onClick={save}>
+            <button
+              ref={saveButton}
+              className="id-solid"
+              type="button"
+              disabled={locked}
+              onClick={save}
+            >
               {busy ? "Saving…" : "Save changes"}
             </button>
           </div>

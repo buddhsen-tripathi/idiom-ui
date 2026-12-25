@@ -127,3 +127,46 @@ test("a double click or repeated key on rotate never replaces the key", async ()
   await user.click(screen.getByText("Confirm rotate"));
   expect(rotate).toHaveBeenCalledOnce();
 });
+
+test("pasted .env text is parsed and updates variables that already exist", async () => {
+  const user = userEvent.setup();
+  const save = vi.fn();
+  render(
+    <EnvironmentEditor
+      environment="Preview"
+      variables={[
+        { name: "REGION", value: "eu" },
+        { name: "KEEP", value: " same " },
+      ]}
+      onSave={save}
+    />,
+  );
+  await user.click(screen.getByText("Bulk paste"));
+  const field = screen.getByLabelText("Paste variables");
+  expect(document.activeElement).toBe(field);
+  fireEvent.change(field, { target: { value: 'TOKEN="unfinished' } });
+  await user.click(screen.getByText("Add rows"));
+  expect(screen.getByRole("alert").textContent).toBe("Close the quote around TOKEN.");
+  const lines = [
+    "# comment",
+    'export DATABASE_URL="postgres://x?a=b#c" # primary',
+    "REGION=us",
+    "REGION='us-east'",
+    "COLOR=#fff",
+    "PORT = 3000 # local",
+    "EMPTY=",
+  ];
+  fireEvent.change(field, { target: { value: lines.join("\r\n") } });
+  await user.click(screen.getByText("Add rows"));
+  expect(document.activeElement).toBe(screen.getByText("Bulk paste"));
+  await user.click(screen.getByText("Save changes"));
+  expect(save).toHaveBeenCalledWith([
+    { name: "REGION", value: "us-east" },
+    { name: "KEEP", value: " same " },
+    { name: "DATABASE_URL", value: "postgres://x?a=b#c" },
+    { name: "COLOR", value: "#fff" },
+    { name: "PORT", value: "3000" },
+    { name: "EMPTY", value: "" },
+  ]);
+  expect(document.activeElement).toBe(screen.getByText("Add variable"));
+});
