@@ -87,15 +87,23 @@ test("role changes can be discarded or saved without touching the owner", async 
   const panel = page.locator("#preview .canvas");
   const role = panel.getByRole("button", { name: /Role for Alex/ });
   await expect(panel.getByRole("button", { name: /Role for Sana/ })).toHaveCount(0);
+  const card = panel.locator(".id-panel");
+  const height = async () => (await card.boundingBox())?.height;
+  const resting = await height();
   await role.press("ArrowDown");
   await page.getByRole("menuitem", { name: "Viewer" }).click();
+  await expect(panel.getByText("Loses access to editing")).toBeVisible();
   await panel.getByRole("button", { name: "Discard" }).click();
   await expect(role).toHaveText("Editor");
+  await expect(role).toBeFocused();
+  await expect(panel.getByText("Loses access to editing")).toBeHidden();
+  await expect.poll(height).toBe(resting);
   await role.click();
   await page.getByRole("menuitem", { name: "Admin" }).click();
   await panel.getByRole("button", { name: "Save" }).press("Enter");
   await expect(panel.getByRole("status")).toHaveText("Saved");
   await expect(role).toHaveText("Admin");
+  await expect(role).toBeFocused();
   const item = await (await request.get("/r/id/member-access.json")).json();
   expect(item.files.map((f: { path: string }) => f.path)).toEqual(
     expect.arrayContaining(["registry/id/dropdown.tsx", "registry/lib/scope.tsx"]),

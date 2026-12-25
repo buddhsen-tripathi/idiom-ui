@@ -1239,6 +1239,11 @@
           "target": "@components/idiom/id/icons/people.tsx"
         },
         {
+          "path": "registry/id/internal/focus.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/focus.ts"
+        },
+        {
           "path": "registry/lib/scope.tsx",
           "type": "registry:file",
           "target": "@components/idiom/lib/scope.tsx"
