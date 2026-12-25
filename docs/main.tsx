@@ -303,6 +303,8 @@ function App() {
       page.slug === "icons" && previous.current.page === page && !!route.selected && !route.section;
     if (previous.current !== route && !selectingIcon) main.current?.focus({ preventScroll: true });
     previous.current = route;
+    // A reload would otherwise restore the old offset after Outline scrolls to the section.
+    history.scrollRestoration = route.section ? "manual" : "auto";
     if (!selectingIcon && !route.section) window.scrollTo(0, 0);
   }, [route, page]);
   useEffect(() => {
