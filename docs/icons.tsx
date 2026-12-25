@@ -94,10 +94,12 @@ export default function Icons({ selected }: { selected?: string }) {
   const usage = iconExample(current, example);
   return (
     <>
-      <Outline slug={path} />
-      <section className="page icon-page">
+      <div className="page">
         <PageTitle title="Icons" section="Icons" />
         <p>Animated SVG icons for React apps.</p>
+      </div>
+      <Outline slug={path} />
+      <section className="page icon-page">
         <div className="icon-browser">
           <div className="icon-inspector">
             <div className="icon-studio">

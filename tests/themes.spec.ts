@@ -218,7 +218,7 @@ test("theming page offers the same one-click presets before import", async ({ pa
   await expect(page.locator("#use-your-theme + p + .snippet")).toContainText(
     "--primary: oklch(0.5234",
   );
-  await page.getByRole("button", { name: /Browse themes/ }).click();
+  await page.getByRole("button", { name: /^Browse themes/ }).click();
   const panel = page.getByRole("dialog", { name: "Component themes" });
   await expect(panel).toBeInViewport({ ratio: 1 });
   await panel.getByRole("button", { name: "Default" }).click();
@@ -261,6 +261,8 @@ test("contrast hints follow the mode without changing preset colors", async ({ p
   await expect(violet).toContainText(/4\.1\d:1/);
   await expect(panel).toBeInViewport({ ratio: 1 });
   await violet.click();
+  // The closing panel can leave the pointer over the button.
+  await page.mouse.move(0, 0);
   await expect(page.getByRole("button", { name: "Publish release" })).toHaveCSS(
     "background-color",
     /oklch\(0.6132/,

@@ -67,7 +67,7 @@ svg {
 .search-modal a,
 .page-tools,
 .page-tools button,
-.page-outline > div,
+.outline-label,
 .listing h3 a {
   display: flex;
   align-items: center;
@@ -292,7 +292,7 @@ main > footer {
 }
 .page-outline {
   grid-column: 2;
-  grid-row: 1;
+  grid-row: 1 / span 2;
   position: sticky;
   top: 88px;
   margin: 22px 16px 0 0;
@@ -306,7 +306,7 @@ main > footer {
 .page-outline button {
   display: none;
 }
-.page-outline > div {
+.outline-label {
   font-weight: 460;
   gap: 6px;
   margin-bottom: 6px;
@@ -791,43 +791,66 @@ body:has(dialog[open]) {
     margin: 24px 0;
   }
   .page-outline {
-    grid-column: 1;
-    position: sticky;
+    grid-area: auto / 1;
     top: var(--bar);
     z-index: 4;
+    width: 100%;
+    max-width: 812px;
+    justify-self: center;
+    margin: 20px 0 0;
+    padding: 0;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
-    margin: 0 0 30px;
-    padding: 0;
-    max-height: 65dvh;
+    overflow: visible;
   }
   .page-outline button {
     display: flex;
     align-items: center;
-    width: 100%;
-    gap: 9px;
+    gap: 8px;
+    max-width: 100%;
     padding: 12px 1px;
-    color: var(--docs-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .page-outline button span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .page-outline button svg {
+    flex-shrink: 0;
+    color: var(--quiet);
   }
   .page-outline button svg:last-child {
-    margin-left: auto;
     transform: rotate(90deg);
   }
   .page-outline button[aria-expanded="true"] svg:last-child {
     transform: rotate(-90deg);
   }
-  .page-outline > div,
-  .page-outline button[aria-expanded="false"] ~ a {
+  .outline-label,
+  .page-outline button[aria-expanded="false"] ~ .outline-links {
     display: none;
   }
-  .page-outline a:last-child {
-    margin-bottom: 12px;
+  .outline-links {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(100%, 260px);
+    max-height: calc(100dvh - var(--bar) - 72px);
+    padding: 10px 8px;
+    overflow: auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px #0000001a;
   }
   [data-section] {
     scroll-margin-top: calc(var(--bar) + 66px);
   }
   main {
-    padding: var(--bar) 32px 0;
+    padding: calc(var(--bar) + 28px) 32px 0;
   }
 }
 
@@ -874,11 +897,6 @@ body:has(dialog[open]) {
   .brand svg {
     width: 17px;
   }
-  .page-outline {
-    width: 100%;
-    max-width: 640px;
-    justify-self: center;
-  }
   .gallery-controls,
   .gallery-controls + .component-group {
     margin-top: 50px;
@@ -910,9 +928,6 @@ body:has(dialog[open]) {
   }
   .section-heading {
     margin-bottom: 18px;
-  }
-  .page-outline button {
-    font-size: 12px;
   }
   .props th,
   .props td {
