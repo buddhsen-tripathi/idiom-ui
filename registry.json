@@ -206,6 +206,11 @@
           "target": "@components/idiom/id/icons/key.tsx"
         },
         {
+          "path": "registry/id/internal/focus.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/focus.ts"
+        },
+        {
           "path": "registry/id/internal/motion-icon.tsx",
           "type": "registry:file",
           "target": "@components/idiom/id/internal/motion-icon.tsx"

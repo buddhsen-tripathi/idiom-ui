@@ -1,11 +1,12 @@
 "use client";
-import { type ComponentPropsWithoutRef, forwardRef, useState } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, useRef, useState } from "react";
 import { cn } from "../lib/utils";
 import { CheckIcon } from "./icons/check";
 import { CopyIcon } from "./icons/copy";
 import { EyeIcon } from "./icons/eye";
 import { HideIcon } from "./icons/hide";
 import { KeyIcon } from "./icons/key";
+import { useFocusFallback } from "./internal/focus";
 import "./theme.css";
 
 export type ApiKeyManagerProps = ComponentPropsWithoutRef<"div"> & {
@@ -25,6 +26,11 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
   const [intent, setIntent] = useState<Intent | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  const rotateButton = useRef<HTMLButtonElement>(null);
+  const revokeButton = useRef<HTMLButtonElement>(null);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  const confirmButton = useRef<HTMLButtonElement>(null);
+  const moveFocus = useFocusFallback();
   // A reveal or confirmation applies only to the key the user acted on.
   if (intent && (disabled || intent.apiKey !== apiKey)) setIntent(null);
   const locked = disabled || busy;
@@ -42,8 +48,16 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
     } catch {
       setStatus("Couldn’t update the key. Try again.");
     } finally {
+      moveFocus(() => confirmButton.current ?? rotateButton.current);
       setBusy(false);
     }
+  }
+
+  function ask(action: Action) {
+    if (!apiKey) return;
+    setStatus("");
+    setIntent({ apiKey, action });
+    moveFocus(() => cancelButton.current);
   }
 
   return (
@@ -140,19 +154,31 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
         </span>
         {confirm ? (
           <>
+            {/* Keys keep React from turning the pressed button into its own confirmation. */}
             <button
+              key="cancel"
+              ref={cancelButton}
               className="id-action"
               type="button"
               disabled={busy}
-              onClick={() => setIntent(null)}
+              onClick={() => {
+                setIntent(null);
+                moveFocus(() => (confirm === "Revoke" ? revokeButton : rotateButton).current);
+              }}
             >
               Cancel
             </button>
             <button
+              key="confirm"
+              ref={confirmButton}
               className="id-solid"
               type="button"
               disabled={locked}
-              onClick={() => change(confirm)}
+              onClick={(event) => {
+                // The second half of a double-click is not a confirmation.
+                if (event.detail > 1) cancelButton.current?.focus();
+                else void change(confirm);
+              }}
             >
               Confirm {confirm.toLowerCase()}
             </button>
@@ -161,26 +187,23 @@ export const ApiKeyManager = forwardRef<HTMLDivElement, ApiKeyManagerProps>(func
           <>
             {apiKey && (
               <button
+                key="revoke"
+                ref={revokeButton}
                 className="id-action border-0 text-(--id-danger)"
                 type="button"
                 disabled={locked}
-                onClick={() => {
-                  setStatus("");
-                  setIntent({ apiKey, action: "Revoke" });
-                }}
+                onClick={() => ask("Revoke")}
               >
                 Revoke
               </button>
             )}
             <button
+              key="rotate"
+              ref={rotateButton}
               className="id-action"
               type="button"
               disabled={locked}
-              onClick={() => {
-                setStatus("");
-                if (apiKey) setIntent({ apiKey, action: "Rotate" });
-                else void change("Rotate");
-              }}
+              onClick={() => (apiKey ? ask("Rotate") : void change("Rotate"))}
             >
               {apiKey ? "Rotate key" : "Create key"}
             </button>

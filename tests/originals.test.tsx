@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { expect, test, vi } from "vitest";
@@ -108,4 +108,22 @@ test("a replacement key starts masked and has no pending confirmation", async ()
   rerender(<ApiKeyManager {...actions} apiKey="third" />);
   expect(screen.queryByText("Confirm revoke")).toBeNull();
   expect(actions.onRevoke).not.toHaveBeenCalled();
+});
+
+test("a double click or repeated key on rotate never replaces the key", async () => {
+  const user = userEvent.setup();
+  const rotate = vi.fn();
+  render(<ApiKeyManager label="Key" apiKey="sample-key" onRotate={rotate} onRevoke={vi.fn()} />);
+  await user.click(screen.getByText("Rotate key"));
+  const confirm = screen.getByText("Confirm rotate");
+  fireEvent.click(confirm, { detail: 2 });
+  expect(rotate).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(screen.getByText("Cancel"));
+  await user.keyboard("{Enter}");
+  expect(document.activeElement).toBe(screen.getByText("Rotate key"));
+  await user.keyboard("{Enter}{Enter}{Enter}{Enter}");
+  expect(rotate).not.toHaveBeenCalled();
+  await user.click(screen.getByText("Rotate key"));
+  await user.click(screen.getByText("Confirm rotate"));
+  expect(rotate).toHaveBeenCalledOnce();
 });

@@ -113,6 +113,22 @@ test("key actions require confirmation, copy only on request and allow recovery"
   await expect(panel.getByLabel("Reveal key")).toBeVisible();
 });
 
+test("double-clicking rotate asks for confirmation instead of replacing the key", async ({
+  page,
+}) => {
+  await page.goto("/id/api-key-manager");
+  const panel = page.locator("#preview .canvas");
+  await panel.getByText("Rotate key").dblclick();
+  await expect(panel.getByText("Confirm rotate")).toBeVisible();
+  await expect(panel.getByText("Cancel")).toBeFocused();
+  await panel.getByText("Cancel").press("Enter");
+  await panel.getByLabel("Reveal key").click();
+  await expect(panel.locator("code")).toHaveText("demo_47f31a6b");
+  await panel.getByText("Rotate key").click();
+  await panel.getByText("Confirm rotate").click();
+  await expect(panel.getByText("Rotate key")).toBeFocused();
+});
+
 test("deployment stages expose logs and resume after a retry", async ({ page }) => {
   await page.goto("/id/deployment-timeline");
   const panel = page.locator("#preview .canvas");
