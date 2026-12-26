@@ -6,6 +6,7 @@ const aliases = new Map([
   ["workspace-sidebar", "workspace"],
   ["signature-card", "signature"],
   ["membership-pass", "badge"],
+  ["bill-split", "receipt"],
   ["project-panel", "panel-right"],
   ["report-stack", "reports"],
   ["postcard-deck", "postcards"],

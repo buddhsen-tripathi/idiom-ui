@@ -271,6 +271,59 @@
       ]
     },
     {
+      "name": "id-bill-split",
+      "type": "registry:component",
+      "title": "BillSplit",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/id/bill-split.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/bill-split.tsx"
+        },
+        {
+          "path": "registry/id/button.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/button.tsx"
+        },
+        {
+          "path": "registry/id/icons/check.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/icons/check.tsx"
+        },
+        {
+          "path": "registry/id/bill-split.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/bill-split.css"
+        },
+        {
+          "path": "registry/id/internal/motion-icon.tsx",
+          "type": "registry:file",
+          "target": "@components/idiom/id/internal/motion-icon.tsx"
+        },
+        {
+          "path": "registry/id/theme.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/theme.css"
+        },
+        {
+          "path": "registry/id/semantic.css",
+          "type": "registry:file",
+          "target": "@components/idiom/id/semantic.css"
+        },
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/utils.ts"
+        },
+        {
+          "path": "registry/lib/custom.css",
+          "type": "registry:file",
+          "target": "@components/idiom/lib/custom.css"
+        }
+      ]
+    },
+    {
       "name": "id-button",
       "type": "registry:component",
       "title": "Button",

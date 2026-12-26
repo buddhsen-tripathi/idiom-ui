@@ -14,7 +14,7 @@ For machine-readable documentation, start at https://idiom.buddhsen.com/llms.txt
 
 ## Component slugs
 
-activity-heatmap, agent-task-card, api-key-manager, badge, button, card, checkbox, console-sidebar, date-range-picker, deployment-timeline, dialog, dropdown, environment-editor, filter-builder, inline-edit, input-area, input, ledger-sidebar, member-access, membership-pass, parallel-run, particle-chart, postcard-deck, project-panel, radio, report-stack, run-badge, signature-card, switch, table, tabs, task-checklist, week-agenda, workspace-sidebar
+activity-heatmap, agent-task-card, api-key-manager, badge, bill-split, button, card, checkbox, console-sidebar, date-range-picker, deployment-timeline, dialog, dropdown, environment-editor, filter-builder, inline-edit, input-area, input, ledger-sidebar, member-access, membership-pass, parallel-run, particle-chart, postcard-deck, project-panel, radio, report-stack, run-badge, signature-card, switch, table, tabs, task-checklist, week-agenda, workspace-sidebar
 
 ## Animated icons
 

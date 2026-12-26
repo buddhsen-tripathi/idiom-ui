@@ -31,7 +31,7 @@ then edit it like any other file in your app.
 
 | Library                       | Requirements                 | Try it                                                                                                                                                                                               |
 | ----------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **31 React components**       | React 19 and Tailwind CSS v4 | [Membership pass](https://idiom.buddhsen.com/id/membership-pass), [Activity heatmap](https://idiom.buddhsen.com/id/activity-heatmap), [Particle chart](https://idiom.buddhsen.com/id/particle-chart) |
+| **32 React components**       | React 19 and Tailwind CSS v4 | [Membership pass](https://idiom.buddhsen.com/id/membership-pass), [Activity heatmap](https://idiom.buddhsen.com/id/activity-heatmap), [Particle chart](https://idiom.buddhsen.com/id/particle-chart) |
 | **3 React Native components** | React Native or Expo         | [Postcard deck](https://idiom.buddhsen.com/id/postcard-deck), [Week agenda](https://idiom.buddhsen.com/id/week-agenda), [Run badge](https://idiom.buddhsen.com/id/run-badge)                         |
 | **150 SVG icons**             | React 19 in a browser        | [Menu](https://idiom.buddhsen.com/id/icons/menu), [Bell](https://idiom.buddhsen.com/id/icons/bell), [Download](https://idiom.buddhsen.com/id/icons/download)                                         |
 

@@ -122,6 +122,26 @@ export const catalog: ComponentInfo[] = [
     ],
   },
   {
+    slug: "bill-split",
+    title: "BillSplit",
+    group: "Highlights",
+    summary: "Tear off a stub to request each person's share.",
+    description:
+      "Tap initials to change who shared a dish. Pull a stub down to tear it off, or select it to do the same. Select a loose stub to put it back. Changing a dish returns any stub whose amount changed. Prices use the currency's smallest unit, and every cent is assigned. This demo sends nothing. The parent owns the items and the list of requested people.",
+    props: [
+      ["label", "string", "Required"],
+      ["detail", "string", "—"],
+      ["people", "{ id: string, name: string }[]", "Required"],
+      ["payer", "string", "Required"],
+      ["items", "BillItem[]", "Required"],
+      ["onItemsChange", "(items: BillItem[]) => void", "Required"],
+      ["requested", "string[]", "Required"],
+      ["onRequestedChange", "(ids: string[]) => void", "Required"],
+      ["currency", "string", "USD"],
+      ["disabled", "boolean", "false"],
+    ],
+  },
+  {
     slug: "signature-card",
     title: "SignatureCard",
     group: "Highlights",

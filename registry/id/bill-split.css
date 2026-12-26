@@ -1,0 +1,181 @@
+.id-bill {
+  --paper: color-mix(in oklab, var(--id-surface), white 4%);
+  --hole: #0000 1.5px, #000 2px;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 21.5rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding-bottom: 38px;
+  color: var(--id-card-fg);
+  font: 450 14px / 1.4 var(--id-font);
+  text-align: left;
+  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.35)) drop-shadow(0 3px 5px rgb(0 0 0 / 0.09));
+}
+.id-bill-paper,
+.id-bill-stub {
+  position: relative;
+  isolation: isolate;
+}
+/* The paper sits behind the content so its cut edges never clip a focus ring. */
+.id-bill-paper::before,
+.id-bill-stub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  mask-composite: intersect;
+}
+.id-bill-paper {
+  padding: 22px 18px 16px;
+}
+.id-bill-paper::before {
+  mask-image:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg),
+    radial-gradient(circle at 50% 100%, var(--hole));
+  mask-size:
+    9px 100%,
+    7px 100%;
+  mask-position: 50% 0;
+}
+.id-bill-head,
+.id-bill-foot,
+.id-bill-items li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.id-bill-head {
+  align-items: baseline;
+  justify-content: space-between;
+}
+.id-bill strong {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.id-bill-head :is(strong, .tabular-nums) {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.id-bill-items {
+  margin: 14px 0 12px;
+  padding: 8px 0;
+  list-style: none;
+  border-block: 1px dashed var(--id-control);
+}
+.id-bill-items li {
+  min-height: 34px;
+  font-size: 13px;
+}
+.id-bill-price {
+  width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+[data-open] > .id-bill-price {
+  color: var(--id-warning);
+  font-weight: 600;
+}
+.id-bill-person {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.id-bill-person > span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--id-muted);
+  box-shadow: inset 0 0 0 1px var(--id-line);
+}
+.id-bill-person[aria-pressed="true"] > span {
+  color: var(--id-info-fg);
+  background: color-mix(in oklab, var(--id-series) 16%, var(--paper));
+  box-shadow: none;
+}
+.id-bill-person:enabled:hover > span {
+  box-shadow: inset 0 0 0 1px var(--id-series);
+}
+.id-bill :is(.id-bill-person, .id-bill-stub):focus-visible {
+  outline: 2px solid var(--id-focus);
+  outline-offset: -1px;
+}
+.id-bill-stubs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.id-bill-stub {
+  --left: radial-gradient(circle at 0 50%, var(--hole));
+  --right: radial-gradient(circle at 100% 50%, var(--hole));
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-width: 0;
+  height: 76px;
+  padding: 0 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform-origin: 50% 0;
+}
+.id-bill-stub:first-child {
+  --left: linear-gradient(#000 0 0);
+}
+.id-bill-stub:last-child {
+  --right: linear-gradient(#000 0 0);
+}
+.id-bill-stub::before {
+  mask-image: radial-gradient(circle at 50% 0, var(--hole)), var(--left), var(--right);
+  mask-size:
+    7px 100%,
+    100% 7px,
+    100% 7px;
+}
+.id-bill-stub[data-held] {
+  z-index: 1;
+  cursor: grabbing;
+}
+.id-bill-stub:disabled {
+  cursor: not-allowed;
+}
+.id-bill-stub:disabled > * {
+  opacity: 0.5;
+}
+.id-bill-stub strong {
+  font-size: 15px;
+}
+.id-bill-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--id-muted);
+}
+.id-bill-stub[aria-pressed="true"] .id-bill-name {
+  color: var(--id-success);
+}
+@container (max-width: 310px) {
+  .id-bill-items li {
+    flex-wrap: wrap;
+    gap: 0 10px;
+    padding-block: 4px;
+  }
+  .id-bill-items [role="group"] {
+    order: 1;
+    width: 100%;
+    margin-left: -2px;
+  }
+}
