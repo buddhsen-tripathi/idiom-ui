@@ -240,8 +240,8 @@ local registry.
 | `pnpm test:e2e`        | Test the production build in Chromium                                       |
 
 > [!TIP]
-> Before your first browser test, run `pnpm exec playwright install --only-shell chromium`. Run `pnpm build` before each
-> `pnpm test:e2e`.
+> Before your first build, run `pnpm exec playwright install --only-shell chromium`. The build uses Chromium to photograph
+> each component for its link preview. Run `pnpm build` before each `pnpm test:e2e`.
 
 ### Project structure
 

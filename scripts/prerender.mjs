@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { Resvg } from "@resvg/resvg-js";
 import { createServer } from "vite";
+import { socialImages } from "./social.mjs";
 
 // Load the same Vite globs, examples and SVG drawings as the interactive site.
 const server = await createServer({
@@ -37,26 +37,6 @@ async function emit(path, contents) {
   await writeFile(file, contents);
 }
 
-function socialImage({ title, drawing }) {
-  const lines = [""];
-  for (const word of title.split(" ")) {
-    const last = lines.length - 1;
-    const line = `${lines[last]} ${word}`.trim();
-    if (line.length > 17 && lines[last]) lines.push(word);
-    else lines[last] = line;
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif">
-    <rect width="1200" height="630" fill="#101011"/>
-    <g transform="translate(70 56) scale(1.8)" fill="#ff854d"><path d="M6 12 12 8v13l-6 4zm8-4 6-4v20l-6 4zm8 3 5-3v13l-5 3z"/></g>
-    <text x="146" y="99" font-size="38" font-weight="bold" fill="white">Idiom UI</text>
-    ${lines.map((line, i) => `<text x="76" y="${342 + (i - (lines.length - 1) / 2) * 84}" font-size="72" font-weight="bold" letter-spacing="-2" fill="white">${line.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</text>`).join("")}
-    <text x="80" y="546" font-size="28" fill="#b7b7bb">idiom.buddhsen.com</text>
-    <rect x="794" y="151" width="328" height="328" rx="78" fill="#202022" stroke="#38383b" stroke-width="2"/>
-    <g transform="translate(862 219)" color="#ff854d">${drawing}</g>
-  </svg>`;
-  return new Resvg(svg).render().asPng();
-}
-
 const routes = [];
 const sharedPages = new Set([
   "overview",
@@ -88,7 +68,6 @@ for (const page of pages) {
   await emit(`${path}.html`, output);
   if (slug === "overview") await emit("index.html", output);
   await emit(`${path}.md`, page.markdown);
-  await emit(`social/${slug}.png`, socialImage(page));
   for (const anchor of page.anchors) routes.push(`/${path}/${anchor} /${path} 200`);
   if (sharedPages.has(slug) || slug === "date-range-picker") {
     const prefixes =
@@ -146,4 +125,5 @@ await emit(
   ].join("\n"),
 );
 await emit("llms-full.txt", [summary, ...pages.map(({ markdown }) => markdown)].join("\n"));
+await socialImages(pages);
 console.log(`Generated ${pages.length} HTML pages, Markdown documents and social images.`);
