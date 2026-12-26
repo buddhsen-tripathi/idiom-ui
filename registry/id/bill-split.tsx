@@ -1,11 +1,13 @@
 "use client";
 import {
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   forwardRef,
   type PointerEvent,
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
 } from "react";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
@@ -69,6 +71,32 @@ const peel = 150;
 const tear = 44;
 const still = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
 
+/** How long a chip falls before the total it lands on starts to count. */
+const fall = 420;
+
+function Amount({ value, format }: { value: number; format: (value: number) => string }) {
+  const [shown, setShown] = useState(value);
+  const at = useRef(value);
+  useEffect(() => {
+    const from = at.current;
+    if (from === value) return;
+    if (still()) {
+      at.current = value;
+      setShown(value);
+      return;
+    }
+    const start = performance.now() + (value > from ? fall : 0);
+    let frame = requestAnimationFrame(function count(now) {
+      const time = Math.max(0, Math.min(1, (now - start) / 380));
+      at.current = Math.round(from + (value - from) * (1 - (1 - time) ** 3));
+      setShown(at.current);
+      if (time < 1) frame = requestAnimationFrame(count);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <strong>{format(shown)}</strong>;
+}
+
 /** Swing the stub open from one corner. A positive hinge keeps the right corner attached. */
 function open(angle: number, half: number, hinge: number): Pose {
   return { x: 0, y: half * Math.sin((angle * Math.PI) / 180), angle: angle * -hinge };
@@ -108,6 +136,10 @@ export const BillSplit = forwardRef<HTMLDivElement, BillSplitProps>(function Bil
   const frame = useRef(0);
   const torn = useRef(requested);
   const dragged = useRef(false);
+  const chips = useRef<HTMLSpanElement>(null);
+  const ownShare = useRef<HTMLSpanElement>(null);
+  const rows = useRef(new Map<string, HTMLElement>());
+  const before = useRef(items);
 
   function stub(id: string) {
     let value = stubs.current.get(id);
@@ -214,6 +246,59 @@ export const BillSplit = forwardRef<HTMLDivElement, BillSplitProps>(function Bil
     wake();
   }, [requested.join("\n"), guests.length]);
 
+  // Drop a chip from each changed dish to everyone who now owes more for it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Only a new list of items moves money.
+  useLayoutEffect(() => {
+    const old = new Map(before.current.map((item) => [item.id, item.shared]));
+    before.current = items;
+    const layer = chips.current;
+    const root = layer?.parentElement?.getBoundingClientRect();
+    if (!layer?.animate || !root || still()) return;
+    for (const { id, shared } of items) {
+      const last = old.get(id);
+      if (!last) continue;
+      for (const [i, person] of people.entries()) {
+        const more = !last.includes(person.id) || last.length > shared.length;
+        if (!shared.includes(person.id) || !more) continue;
+        const from = rows.current.get(id)?.children[i]?.getBoundingClientRect();
+        const stub = nodes.current.get(person.id);
+        const name = stub?.querySelector<HTMLElement>(".id-bill-name") ?? ownShare.current;
+        const badge = name?.querySelector<HTMLElement>(".id-bill-badge");
+        if (!from || !name || !badge) continue;
+        // Aim for where the stub rests, since it may still be moving back.
+        const end = stub
+          ? {
+              x: stub.offsetLeft + name.offsetLeft + badge.offsetWidth / 2,
+              y: stub.offsetTop + name.offsetTop + name.offsetHeight / 2,
+            }
+          : {
+              x: name.offsetLeft + badge.offsetWidth / 2,
+              y: name.offsetTop + name.offsetHeight / 2,
+            };
+        const x = from.left + from.width / 2 - root.left;
+        const y = from.top + from.height / 2 - root.top;
+        const chip = document.createElement("i");
+        chip.style.setProperty("--turn", `${(i * 360) / people.length}`);
+        layer.append(chip);
+        // A small toss up, then gravity.
+        const path = Array.from({ length: 16 }, (_, step) => {
+          const time = step / 15;
+          const drop = 1.35 * time ** 2 - 0.35 * time;
+          return {
+            transform: `translate(${x + (end.x - x) * time}px, ${y + (end.y - y) * drop}px)`,
+          };
+        });
+        chip.animate(path, { duration: fall, fill: "forwards" }).onfinish = () => {
+          chip.remove();
+          badge.animate([{ scale: 1 }, { scale: 1.35, offset: 0.3 }, { scale: 1 }], {
+            duration: 260,
+            easing: "ease-out",
+          });
+        };
+      }
+    }
+  }, [items]);
+
   function share(item: BillItem, id: string) {
     const shared = item.shared.includes(id)
       ? item.shared.filter((other) => other !== id)
@@ -262,6 +347,20 @@ export const BillSplit = forwardRef<HTMLDivElement, BillSplitProps>(function Bil
     wake();
   }
 
+  // Turn the theme accent so each person keeps one color in every theme.
+  const hue = (i: number) => ({ "--turn": (i * 360) / people.length }) as CSSProperties;
+  const badge = (id: string) => {
+    const i = people.findIndex((person) => person.id === id);
+    return (
+      <span
+        className="id-bill-badge"
+        style={hue(i)}
+        data-initial={people[i]?.name[0]}
+        aria-hidden="true"
+      />
+    );
+  };
+
   return (
     <div ref={ref} className={cn("id-bill", className)} {...props}>
       <div className="id-bill-paper">
@@ -279,19 +378,28 @@ export const BillSplit = forwardRef<HTMLDivElement, BillSplitProps>(function Bil
             <li key={item.id} data-open={!item.shared.length || undefined}>
               <span className="min-w-0 flex-1">{item.name}</span>
               {/* biome-ignore lint/a11y/useSemanticElements: A fieldset cannot sit in this row layout. */}
-              <span role="group" aria-label={`Who shared ${item.name}`} className="flex gap-0.5">
-                {people.map(({ id, name }) => (
+              <span
+                ref={(node) => {
+                  if (node) rows.current.set(item.id, node);
+                  else rows.current.delete(item.id);
+                }}
+                role="group"
+                aria-label={`Who shared ${item.name}`}
+                className="flex gap-0.5"
+              >
+                {people.map(({ id, name }, i) => (
                   <button
                     key={id}
                     type="button"
                     className="id-bill-person"
+                    style={hue(i)}
                     title={name}
                     aria-label={name}
                     aria-pressed={item.shared.includes(id)}
                     disabled={disabled}
                     onClick={() => share(item, id)}
                   >
-                    <span>{name[0]}</span>
+                    <span className="id-bill-badge">{name[0]}</span>
                   </button>
                 ))}
               </span>
@@ -308,8 +416,15 @@ export const BillSplit = forwardRef<HTMLDivElement, BillSplitProps>(function Bil
               </>
             ) : (
               <>
-                <span className="id-note block">Your share</span>
-                <strong>{money(owed[payer] ?? 0)}</strong>
+                <span ref={ownShare} className="id-bill-name">
+                  {badge(payer)}
+                  Your share
+                </span>
+                {/* Announce the final amount once instead of every number on the way. */}
+                <span aria-hidden="true">
+                  <Amount value={owed[payer] ?? 0} format={money} />
+                </span>
+                <span className="sr-only">{money(owed[payer] ?? 0)}</span>
               </>
             )}
           </div>
@@ -375,14 +490,15 @@ export const BillSplit = forwardRef<HTMLDivElement, BillSplitProps>(function Bil
               onLostPointerCapture={() => release(id, true)}
             >
               <span className="id-bill-name">
-                {off && <CheckIcon size={13} strokeWidth={2.25} motion="off" />}
+                {off ? <CheckIcon size={15} strokeWidth={2.25} motion="off" /> : badge(id)}
                 <span className="truncate">{name}</span>
               </span>
-              <strong>{money(owed[id] ?? 0)}</strong>
+              <Amount value={owed[id] ?? 0} format={money} />
             </button>
           );
         })}
       </div>
+      <span ref={chips} className="id-bill-chips" aria-hidden="true" />
     </div>
   );
 });

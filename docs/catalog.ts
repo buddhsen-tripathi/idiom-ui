@@ -127,7 +127,7 @@ export const catalog: ComponentInfo[] = [
     group: "Highlights",
     summary: "Tear off a stub to request each person's share.",
     description:
-      "Tap initials to change who shared a dish. Pull a stub down to tear it off, or select it to do the same. Select a loose stub to put it back. Changing a dish returns any stub whose amount changed. Prices use the currency's smallest unit, and every cent is assigned. This demo sends nothing. The parent owns the items and the list of requested people.",
+      "Tap a badge or dot to change who shared a dish. A chip drops to each person who now owes more, and the totals count to match. Pull a stub down to tear it off, or select it to do the same. Select a loose stub to put it back. Changing a dish returns any stub whose amount changed. Prices use the currency's smallest unit, and every cent is assigned. This demo sends nothing. The parent owns the items and the list of requested people.",
     props: [
       ["label", "string", "Required"],
       ["detail", "string", "—"],
